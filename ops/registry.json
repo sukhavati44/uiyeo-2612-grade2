@@ -1,0 +1,53 @@
+{
+  "repo": "sukhavati44/uiyeo-2612-grade2",
+  "pagesBase": "https://sukhavati44.github.io/uiyeo-2612-grade2/",
+  "grade": 2,
+  "classes": {
+    "7": {
+      "shelf": {
+        "url": "https://padlet.com/naetoms1/2-7-s0269xk7ofwpgfptvhtg",
+        "sections": {
+          "1": "408702260",
+          "2": "408702261",
+          "3": "408702262",
+          "4": "408702263",
+          "5": "408702264",
+          "6": "408702265",
+          "notice": "408702224"
+        }
+      },
+      "teams": {
+        "1": {
+          "workspace": "https://padlet.com/naetoms1/2-7-1-s0269xlr1ysb4zmrqzx1",
+          "result": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team1/",
+          "threadId": "thread:mcp:8577b45c-4d60-4f35-8a29-9fe2046bc2f7:uiyeo-grade2-class7-idle-20261211:0"
+        },
+        "2": {
+          "workspace": "https://padlet.com/naetoms1/2-7-2-s0269xm58ooxxmck5s5y",
+          "result": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team2/",
+          "threadId": "thread:mcp:8577b45c-4d60-4f35-8a29-9fe2046bc2f7:uiyeo-grade2-class7-idle-20261211:1"
+        },
+        "3": {
+          "workspace": "https://padlet.com/naetoms1/2-7-3-s0269xmbiqqh5iwznic4",
+          "result": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team3/",
+          "threadId": "thread:mcp:8577b45c-4d60-4f35-8a29-9fe2046bc2f7:uiyeo-grade2-class7-idle-20261211:2"
+        },
+        "4": {
+          "workspace": "https://padlet.com/naetoms1/2-7-4-s0269xmmjtrrjix8apxj",
+          "result": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team4/",
+          "threadId": "thread:mcp:8577b45c-4d60-4f35-8a29-9fe2046bc2f7:uiyeo-grade2-class7-idle-20261211:3"
+        },
+        "5": {
+          "workspace": "https://padlet.com/naetoms1/2-7-5-s0269xmnxksi9u2tbfkf",
+          "result": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team5/",
+          "threadId": "thread:mcp:8577b45c-4d60-4f35-8a29-9fe2046bc2f7:uiyeo-grade2-class7-idle-20261211:4"
+        },
+        "6": {
+          "workspace": "https://padlet.com/naetoms1/2-7-6-s0269xmli3hswnzcdnhg",
+          "result": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team6/",
+          "threadId": "thread:mcp:8577b45c-4d60-4f35-8a29-9fe2046bc2f7:uiyeo-grade2-class7-idle-20261211:5"
+        }
+      }
+    }
+  }
+}
