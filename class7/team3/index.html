@@ -6,46 +6,55 @@
 <title>조선시대에 간 현대인이 주막에서 알바하기 · 2학년 7반 3모둠</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4ead8;color:#3a2a1c;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.65;font-size:19px}
-main{max-width:640px;margin:auto;padding:22px 16px 60px}
-.top{background:#5b3a22;color:#fff3dc;border-radius:20px;padding:24px 20px;text-align:center}
-.top small{display:block;font-size:16px;opacity:.85}
-.top h1{font-size:clamp(25px,6.5vw,34px);line-height:1.3;margin:8px 0}
-.card{background:#fffaf0;border:2px solid #e2cfa8;border-radius:20px;padding:20px 18px;margin:18px 0}
-.tag{display:inline-block;background:#b5532a;color:#fff;border-radius:999px;padding:2px 14px;font-size:16px;font-weight:700}
-h2{font-size:23px;margin:10px 0 6px}
+body{margin:0;background:#efe0c0;color:#3a2616;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.65;font-size:19px}
+main{max-width:640px;margin:auto;padding:18px 14px 60px}
+.top{background:#5b3a22;color:#fff3dc;border-radius:20px;padding:0 0 18px;text-align:center;overflow:hidden}
+.top svg{display:block;width:100%;height:auto}
+.top small{display:block;font-size:16px;opacity:.85;margin-top:12px}
+.top h1{font-size:clamp(24px,6.3vw,33px);line-height:1.3;margin:6px 12px 0}
+.card{background:#fff7e6;border:2px solid #d9b77e;border-radius:20px;padding:18px 16px;margin:16px 0}
+.tag{display:inline-block;background:#a8582a;color:#fff;border-radius:999px;padding:2px 14px;font-size:16px;font-weight:700}
+h2{font-size:23px;margin:8px 0 6px}
 p{margin:8px 0}
-.say{background:#f6e6c4;border-left:6px solid #b5532a;padding:10px 14px;border-radius:8px;margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:16px}
-.stats div{background:#fff;border:2px solid #e2cfa8;border-radius:14px;padding:8px 4px}
-.stats b{display:block;font-size:22px}
-button.big,.opts button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid #c9ab76;border-radius:14px;padding:14px 16px;margin:10px 0;cursor:pointer;color:inherit}
-button.big{text-align:center;background:#b5532a;color:#fff;border-color:#b5532a;font-weight:700}
-.opts button:active{background:#fbefd3}
-.result{background:#eef3e6;border-radius:12px;padding:12px 14px;margin-top:12px}
-.scold{background:#f7dcd5}
-.secret{background:#e8e0f5;border:2px dashed #7a63b0;border-radius:12px;padding:12px 14px;margin-top:12px}
+.head{display:flex;gap:12px;align-items:center}
+.head svg{flex:0 0 96px;width:96px;height:96px;border-radius:16px;border:2px solid #d9b77e;background:#f3e2bd}
+.say{background:#f3deb0;border-left:6px solid #a8582a;padding:10px 14px;border-radius:8px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:15px}
+.stats div{background:#fff7e6;border:2px solid #d9b77e;border-radius:14px;padding:6px 2px}
+.stats b{display:block;font-size:20px}
+.stats .hearts{color:#b0412a;letter-spacing:1px}
+button.big,.opts button{display:block;width:100%;text-align:left;font:inherit;background:#fffdf6;border:2px solid #c29a5a;border-radius:14px;padding:14px 16px;margin:10px 0;cursor:pointer;color:inherit}
+button.big{text-align:center;background:#a8582a;color:#fff;border-color:#a8582a;font-weight:700}
+.opts button:active{background:#f6e3b8}
+.opts button:disabled{opacity:.55}
+.result{background:#ecefd9;border-radius:12px;padding:12px 14px;margin-top:12px}
+.scold{background:#f5d9cb}
+.fact{background:#f3e6c9;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:17px}
+.secret{background:#e9dff0;border:2px dashed #7a63b0;border-radius:12px;padding:12px 14px;margin-top:12px}
 .note{font-size:15px;color:#6d5a46;margin-top:22px}
 .hide{display:none}
 ul{padding-left:22px}
+.ending svg{width:100%;height:auto;border-radius:14px;border:2px solid #d9b77e}
 </style>
 </head>
 <body>
 <main>
 <div class="top">
+<div id="heroArt"></div>
 <small>2학년 7반 · 3모둠</small>
-<h1>조선시대에 간 현대인이<br>주막에서 알바하기</h1>
+<h1>조선시대에 간 현대인이<br>억지로 주막에서 알바하기</h1>
 </div>
 
 <div id="intro" class="card">
-<span class="tag">시작</span>
+<span class="tag">프롤로그</span>
 <h2>눈 떠 보니 조선시대?!</h2>
-<p>눈을 떠 보니 낯선 길가였어요. 휴대폰은 먹통이고, 가진 돈도 없어요. 살아남으려면 일을 해야 해요. 마침 길가 주막의 주모가 알바생을 구하고 있어요!</p>
-<div class="say">"일을 잘하면 월급을 주마. 손님들과 잘 지내면 좋은 일도 있을 게다. 하지만 일을 잘못하면 꾸중이다!"</div>
+<p>스마트폰을 보며 걷던 어느 날, 눈을 떠 보니 낯선 길가였어요. 휴대폰은 먹통, 주머니엔 돈 한 푼 없어요. 살아남으려면 일을 해야 해요. 마침 길가 주막의 주모가 일손을 구하고 있어요!</p>
+<div class="say">"일을 잘하면 엽전을 주마. 하지만 실수가 쌓이면 믿고 맡길 수 없지. 손님들과 잘 지내면 좋은 일도 있을 게다."</div>
 <ul>
-<li><b>성과</b>: 일을 잘할수록 올라가요. 월급(엽전)에 영향을 줘요.</li>
-<li><b>친밀도</b>: 손님마다 따로 쌓여요. 친해지면 비밀 이야기를 들을 수 있어요.</li>
-<li>선택에 따라 결과가 달라져요. 총 6번 손님을 맞아요.</li>
+<li><b>주문 받고 음식 나르기</b>: 손님마다 선택지를 눌러 처리해요.</li>
+<li><b>돈(엽전)과 신뢰도</b>: 일을 잘하면 오르고, 실수하면 신뢰도가 떨어져요. 신뢰도가 0이 되면 주막에서 나가야 해요.</li>
+<li><b>친밀도</b>: 손님마다 따로 쌓여요. 친해지면 비밀 이야기와 숨겨진 단서를 들을 수 있어요.</li>
+<li>선택에 따라 이야기와 결말이 달라져요. 손님은 모두 6번 와요.</li>
 </ul>
 <button class="big" id="start">알바 시작하기</button>
 </div>
@@ -53,66 +62,127 @@ ul{padding-left:22px}
 <div id="game" class="hide">
 <div class="stats">
 <div>손님<b id="sRound">1/6</b></div>
-<div>성과<b id="sPerf">0</b></div>
-<div>월급(엽전)<b id="sPay">0</b></div>
+<div>신뢰도<b class="hearts" id="sTrust">♥♥♥</b></div>
+<div>엽전<b id="sPay">0</b></div>
 </div>
 <div class="card" id="scene"></div>
 </div>
 
-<p class="note">이 게임은 2학년 7반 3모둠이 정한 이야기를 바탕으로 만든 상상 속 이야기예요. 손님의 이름·대사·비밀 이야기는 지어낸 것이고, 실제 역사 기록이 아니에요. 조선시대 주막은 시대와 지역에 따라 달랐을 수 있어요.</p>
+<p class="note">이 게임은 2학년 7반 3모둠이 정한 이야기를 바탕으로 만든 상상 속 이야기예요. 손님의 이름·대사·비밀 이야기·단서는 지어낸 것이고 실제 역사 기록이 아니에요. 그림은 직접 그린 단순한 삽화예요. 조선시대 주막과 생활은 시대와 지역에 따라 달랐을 수 있어요.</p>
 </main>
 <script>
+/* ===== 삽화 (SVG, 외부 이미지 없음) ===== */
+var SK="#f3d3a8",BR="#6b4226",OC="#c98a3d",BG="#f3e2bd",DK="#3a2616";
+function hero(){
+return '<svg viewBox="0 0 320 170" role="img" aria-label="초가집 지붕과 기와지붕이 있는 주막 마당">'+
+'<rect width="320" height="170" fill="#f1dcae"/>'+
+'<circle cx="268" cy="34" r="20" fill="#f7c873"/>'+
+'<path d="M0 118 Q80 100 160 116 T320 112 V170 H0Z" fill="#d9a85a"/>'+
+'<rect x="0" y="132" width="320" height="38" fill="#c98a3d"/>'+
+/* 한옥 */
+'<rect x="70" y="72" width="140" height="58" fill="#f7ead0" stroke="'+BR+'" stroke-width="3"/>'+
+'<rect x="82" y="84" width="34" height="46" fill="#a8723c" stroke="'+BR+'" stroke-width="2"/>'+
+'<path d="M99 84v46M82 107h34" stroke="'+BR+'" stroke-width="2"/>'+
+'<rect x="128" y="86" width="26" height="30" fill="#e8c88a" stroke="'+BR+'" stroke-width="2"/>'+
+'<path d="M141 86v30M128 101h26" stroke="'+BR+'" stroke-width="1.5"/>'+
+'<rect x="166" y="84" width="34" height="46" fill="#a8723c" stroke="'+BR+'" stroke-width="2"/>'+
+'<path d="M183 84v46M166 107h34" stroke="'+BR+'" stroke-width="2"/>'+
+'<path d="M52 76 Q62 74 70 62 L140 36 L210 62 Q218 74 228 76 Q140 70 52 76Z" fill="#4a3020" stroke="'+DK+'" stroke-width="2"/>'+
+'<path d="M70 62 L140 36 L210 62" fill="none" stroke="#7a5233" stroke-width="3"/>'+
+/* 등롱 */
+'<path d="M62 78v12" stroke="'+BR+'" stroke-width="2"/><ellipse cx="62" cy="98" rx="9" ry="12" fill="#d9533a" stroke="'+BR+'" stroke-width="2"/>'+
+'<path d="M218 78v12" stroke="'+BR+'" stroke-width="2"/><ellipse cx="218" cy="98" rx="9" ry="12" fill="#d9533a" stroke="'+BR+'" stroke-width="2"/>'+
+/* 깃발 */
+'<path d="M242 130V50" stroke="'+BR+'" stroke-width="4"/><rect x="244" y="52" width="40" height="22" fill="#f7ead0" stroke="'+BR+'" stroke-width="2"/>'+
+'<text x="264" y="68" font-size="14" font-weight="700" text-anchor="middle" fill="'+BR+'">주막</text>'+
+/* 초가집 */
+'<rect x="8" y="104" width="46" height="28" fill="#f7ead0" stroke="'+BR+'" stroke-width="2"/>'+
+'<path d="M0 108 Q31 62 62 108Z" fill="#d6a94e" stroke="'+BR+'" stroke-width="2"/>'+
+'<path d="M14 100 Q31 80 48 100M20 92 Q31 82 42 92" fill="none" stroke="#b7852f" stroke-width="2"/>'+
+'<rect x="26" y="116" width="12" height="16" fill="#a8723c"/>'+
+/* 현대인 */
+'<g transform="translate(180,100)"><circle cx="0" cy="8" r="9" fill="'+SK+'" stroke="'+DK+'" stroke-width="1.5"/><path d="M-9 6Q0 -6 9 6Z" fill="'+DK+'"/>'+
+'<rect x="-9" y="17" width="18" height="22" rx="4" fill="#4e7cb8" stroke="'+DK+'" stroke-width="1.5"/><rect x="9" y="22" width="6" height="10" rx="1" fill="#222"/>'+
+'<path d="M-5 39v14M5 39v14" stroke="#2b3f66" stroke-width="5"/></g>'+
+/* 주모 */
+'<g transform="translate(112,102)"><circle cx="0" cy="8" r="9" fill="'+SK+'" stroke="'+DK+'" stroke-width="1.5"/><circle cx="0" cy="-2" r="6" fill="'+DK+'"/>'+
+'<path d="M-9 17 L9 17 L13 36 L-13 36Z" fill="#e0a43a" stroke="'+DK+'" stroke-width="1.5"/><path d="M-13 36 H13 L17 52 H-17Z" fill="#b0412a" stroke="'+DK+'" stroke-width="1.5"/></g>'+
+'</svg>';}
+function face(){return '<circle cx="60" cy="66" r="24" fill="'+SK+'" stroke="'+DK+'" stroke-width="2"/><circle cx="51" cy="66" r="2.5" fill="'+DK+'"/><circle cx="69" cy="66" r="2.5" fill="'+DK+'"/><path d="M52 77Q60 83 68 77" fill="none" stroke="'+DK+'" stroke-width="2"/>';}
+var ART={
+bobusang:function(){return '<svg viewBox="0 0 120 120" role="img" aria-label="큰 짐을 진 보부상"><rect width="120" height="120" fill="'+BG+'"/><rect x="26" y="78" width="68" height="44" rx="10" fill="#5e7a45" stroke="'+DK+'" stroke-width="2"/><rect x="14" y="62" width="30" height="40" rx="6" fill="#a8723c" stroke="'+DK+'" stroke-width="2"/><rect x="76" y="62" width="30" height="40" rx="6" fill="#a8723c" stroke="'+DK+'" stroke-width="2"/>'+face()+'<ellipse cx="60" cy="46" rx="38" ry="8" fill="#c98a3d" stroke="'+DK+'" stroke-width="2"/><path d="M42 46Q60 24 78 46Z" fill="#d6a94e" stroke="'+DK+'" stroke-width="2"/></svg>'},
+seonbi:function(){return '<svg viewBox="0 0 120 120" role="img" aria-label="갓을 쓴 선비"><rect width="120" height="120" fill="'+BG+'"/><path d="M22 122Q60 80 98 122Z" fill="#f7ead0" stroke="'+DK+'" stroke-width="2"/><path d="M50 96L60 112L70 96" fill="none" stroke="#a8582a" stroke-width="3"/>'+face()+'<path d="M52 74Q60 71 68 74" fill="none" stroke="'+DK+'" stroke-width="2"/><ellipse cx="60" cy="46" rx="40" ry="8" fill="#2a1d14" stroke="#000" stroke-width="1.5"/><path d="M44 46L47 22H73L76 46Z" fill="#2a1d14" stroke="#000" stroke-width="1.5"/></svg>'},
+grandpa:function(){return '<svg viewBox="0 0 120 120" role="img" aria-label="지팡이를 짚은 흰 수염 할아버지"><rect width="120" height="120" fill="'+BG+'"/><path d="M22 122Q60 82 98 122Z" fill="#d7c4a0" stroke="'+DK+'" stroke-width="2"/><path d="M104 40V120" stroke="'+BR+'" stroke-width="5"/>'+face()+'<path d="M38 70Q60 112 82 70Q60 86 38 70Z" fill="#fff" stroke="'+DK+'" stroke-width="1.5"/><path d="M38 58Q60 28 82 58Q60 44 38 58Z" fill="#fff" stroke="'+DK+'" stroke-width="1.5"/><circle cx="60" cy="30" r="8" fill="#fff" stroke="'+DK+'" stroke-width="1.5"/></svg>'},
+jumo:function(){return '<svg viewBox="0 0 120 120" role="img" aria-label="주모"><rect width="120" height="120" fill="'+BG+'"/><path d="M24 122Q60 84 96 122Z" fill="#e0a43a" stroke="'+DK+'" stroke-width="2"/><path d="M50 96L60 108L70 96" fill="#b0412a"/>'+face()+'<circle cx="60" cy="38" r="12" fill="'+DK+'"/><path d="M36 60Q60 26 84 60Q60 40 36 60Z" fill="'+DK+'"/></svg>'}
+};
+function endArt(kind){
+ var sky={home:"#f6d98f",stay:"#f1dcae",clue:"#e8d2a6",ok:"#ead7ae",fired:"#cdb890"}[kind];
+ var s='<svg viewBox="0 0 320 130" role="img" aria-label="결말 삽화"><rect width="320" height="130" fill="'+sky+'"/><rect y="96" width="320" height="34" fill="#c98a3d"/>';
+ if(kind==="home"){s+='<circle cx="160" cy="58" r="34" fill="#fff4cf" opacity=".8"/><circle cx="160" cy="58" r="22" fill="#f7c873"/><rect x="146" y="40" width="28" height="56" rx="3" fill="#4e7cb8" opacity=".8"/><path d="M60 96V50M60 70 Q44 50 28 54M60 66Q78 46 96 50" stroke="#6b4226" stroke-width="5" fill="none"/><circle cx="28" cy="54" r="8" fill="#e0792a"/><circle cx="96" cy="50" r="8" fill="#e0792a"/><circle cx="50" cy="60" r="7" fill="#e0792a"/>';}
+ else if(kind==="fired"){s+='<path d="M200 96v-52h70v52z" fill="#f7ead0" stroke="#6b4226" stroke-width="3"/><path d="M190 48Q235 20 280 48Z" fill="#4a3020"/><circle cx="90" cy="72" r="10" fill="'+SK+'" stroke="'+DK+'" stroke-width="2"/><rect x="82" y="82" width="16" height="22" rx="4" fill="#4e7cb8"/><path d="M60 90h-20" stroke="#6b4226" stroke-width="4"/>';}
+ else {s+='<path d="M60 96V54L120 30L180 54V96Z" fill="#f7ead0" stroke="#6b4226" stroke-width="3"/><path d="M44 58L120 24L196 58Z" fill="#4a3020"/><circle cx="240" cy="52" r="10" fill="'+SK+'" stroke="'+DK+'" stroke-width="2"/><rect x="230" y="62" width="20" height="30" rx="5" fill="#b0412a"/>'+(kind==="stay"?'<ellipse cx="270" cy="92" rx="12" ry="5" fill="#e8c26a"/><ellipse cx="270" cy="86" rx="12" ry="5" fill="#f1d37d"/>':'')+(kind==="clue"?'<path d="M280 96V60M280 74Q270 62 262 64" stroke="#6b4226" stroke-width="4" fill="none"/>':'');}
+ return s+'</svg>';
+}
+/* ===== 이야기 데이터 ===== */
 var G={
- bobusang:{name:"보부상 방 씨",icon:"🎒",secret:"“장터마다 소문이 달라. 그런데 이 근처 고개에서 길을 잃는 나그네가 많으니, 해 지기 전에 꼭 큰길로 다니라고 전해 줘.” — 길 위의 소식을 가장 먼저 아는 사람의 비밀 팁이에요."},
- seonbi:{name:"선비 한 씨",icon:"📜",secret:"“사실 나는 과거 시험에서 몇 번 떨어졌다네. 그래도 포기하지 않고 책을 읽는 중이지. 주막은 마음 편히 쉴 수 있는 곳이라 자주 들른다네.” — 겉으론 점잖은 선비의 속마음이에요."},
- grandpa:{name:"할아버지 손님",icon:"👴",secret:"“이 주막 뒤 오래된 감나무 밑에 주모가 힘들 때 혼자 앉아 쉬던 자리가 있단다. 주모도 처음엔 알바생이었지.” — 주막에 얽힌 비밀 이야기예요."}
+ bobusang:{name:"보부상 방 씨",secret:"“장터마다 소문이 달라. 이 근처 고개에서 길을 잃는 나그네가 많으니 해 지기 전에 꼭 큰길로 다니라고 전해 줘.”",clue:"단서 ① 큰길: 안개 낀 고개 말고 ‘큰길’을 따라가야 한다."},
+ seonbi:{name:"선비 한 씨",secret:"“사실 나는 과거 시험에서 몇 번 떨어졌다네. 그래도 포기하지 않고 책을 읽는 중이지. 이 주막에서 이상한 옷을 입은 사람이 나타나 달빛 아래 사라진 이야기를 들은 적이 있네.”",clue:"단서 ② 달빛: 이상한 옷의 사람은 달이 뜰 때 사라졌다는 소문이 있다."},
+ grandpa:{name:"할아버지 손님",secret:"“이 주막 뒤 오래된 감나무 밑이 주모가 힘들 때 혼자 쉬던 자리란다. 주모도 처음엔 알바생이었지. 보름달 밤엔 그 나무 아래가 유난히 환해 보이곤 했어.”",clue:"단서 ③ 감나무: 보름달이 뜨면 감나무 아래가 환해진다."}
 };
 var ROUNDS=[
 {g:"bobusang",title:"점심때, 보부상이 도착!",text:"짐이 큰 보부상이 지친 얼굴로 들어와요. “국밥 한 그릇 빨리 주게!”",
+ fact:"보부상은 장터를 돌며 물건을 팔던 상인을 말해요. 장날을 따라 이동했다고 전해져요.",
  opts:[
- {t:"바로 국밥을 떠서 따끈하게 내간다",perf:2,bond:1,r:"“허, 빠르구먼!” 국물도 따뜻해서 손님이 흐뭇해해요. 주모도 고개를 끄덕여요."},
- {t:"국밥을 내면서 “무거운 짐 여기 두세요” 하고 짐을 받아 준다",perf:1,bond:2,r:"보부상이 깜짝 놀라며 고마워해요. “자네 마음이 좋구먼.” 대신 국밥은 조금 늦게 나갔어요."},
- {t:"휴대폰이 없나 두리번거리다 주문을 놓친다",perf:-1,bond:0,r:"“국밥은 언제 나오나?” 주모의 꾸중이 날아와요. “정신 차려라, 알바야!”"}]},
+ {t:"바로 국밥을 떠서 따끈하게 내간다",short:"국밥을 빨리 내줬다",perf:2,bond:1,r:"“허, 빠르구먼!” 국물도 따뜻해서 손님이 흐뭇해해요. 주모도 고개를 끄덕여요."},
+ {t:"국밥을 내면서 “무거운 짐 여기 두세요” 하고 짐을 받아 준다",short:"보부상의 짐을 받아 줬다",perf:1,bond:2,r:"보부상이 깜짝 놀라며 고마워해요. “자네 마음이 좋구먼.” 대신 국밥은 조금 늦게 나갔어요."},
+ {t:"휴대폰이 없나 두리번거리다 주문을 놓친다",short:"주문을 놓쳤다",perf:-1,bond:0,r:"“국밥은 언제 나오나?” 주모의 꾸중이 날아와요. “정신 차려라, 알바야!”"}]},
 {g:"seonbi",title:"오후, 선비가 조용히 앉았다",text:"책을 든 선비가 구석에 앉아 한숨을 쉬어요. “막걸리 한 사발과 안주를 부탁하네.”",
+ fact:"선비는 책을 읽고 공부하는 사람을 가리키는 말이에요. 모든 선비의 생활이 같았던 건 아니에요.",
  opts:[
- {t:"주문대로 조용히 내고 방해하지 않는다",perf:2,bond:0,r:"주문을 정확히 냈어요. 선비는 책에 집중해요. 할 일은 잘했지만 대화는 없었어요."},
- {t:"음식을 내면서 “무슨 책 읽으세요?” 하고 말을 붙인다",perf:1,bond:2,r:"선비의 얼굴이 환해져요. “오, 관심이 있나?” 잠깐 책 이야기를 나눴어요."},
- {t:"막걸리를 엎어서 선비의 책에 튀게 한다",perf:-2,bond:-1,r:"“이런, 내 책이!” 주모에게 크게 꾸중을 들어요. 선비도 불편해해요."}]},
+ {t:"주문대로 조용히 내고 방해하지 않는다",short:"조용히 주문만 처리했다",perf:2,bond:0,r:"주문을 정확히 냈어요. 선비는 책에 집중해요. 할 일은 잘했지만 대화는 없었어요."},
+ {t:"음식을 내면서 “무슨 책 읽으세요?” 하고 말을 붙인다",short:"선비에게 책 이야기를 물었다",perf:1,bond:2,r:"선비의 얼굴이 환해져요. “오, 관심이 있나?” 잠깐 책 이야기를 나눴어요."},
+ {t:"막걸리를 엎어서 선비의 책에 튀게 한다",short:"선비의 책에 막걸리를 엎었다",perf:-2,bond:-1,r:"“이런, 내 책이!” 주모에게 크게 꾸중을 들어요. 선비도 불편해해요."}]},
 {g:"grandpa",title:"저녁, 할아버지 손님",text:"지팡이를 짚은 할아버지가 천천히 들어와요. “다리가 아파서 좀 쉬었다 가련다.”",
+ fact:"나이 많은 사람을 공경하는 것을 중요하게 여겼다고 알려져 있어요.",
  opts:[
- {t:"자리를 안내하고 따뜻한 물을 드린다",perf:1,bond:2,r:"“착한 알바생이구나.” 할아버지가 환하게 웃어요."},
- {t:"바쁘다며 빈자리에 알아서 앉으시라고 한다",perf:0,bond:-1,r:"할아버지가 조금 서운해하세요. 주모가 눈치를 줘요."},
- {t:"주모에게 달려가 “손님 한 분이 힘드신 것 같아요!” 하고 알린다",perf:2,bond:1,r:"주모가 방을 내어 드렸어요. 일 처리가 빨랐다고 칭찬받아요."}]},
+ {t:"자리를 안내하고 따뜻한 물을 드린다",short:"따뜻한 물을 드렸다",perf:1,bond:2,r:"“착한 알바생이구나.” 할아버지가 환하게 웃어요."},
+ {t:"바쁘다며 빈자리에 알아서 앉으시라고 한다",short:"자리를 알아서 앉으시라고 했다",perf:0,bond:-1,r:"할아버지가 조금 서운해하세요. 주모가 눈치를 줘요."},
+ {t:"주모에게 달려가 “손님 한 분이 힘드신 것 같아요!” 하고 알린다",short:"주모에게 도움을 요청했다",perf:2,bond:1,r:"주모가 방을 내어 드렸어요. 일 처리가 빨랐다고 칭찬받아요."}]},
 {g:"bobusang",title:"밤, 보부상이 다시 왔다",text:"낮에 왔던 보부상이 다시 들어와요. 이번엔 장사를 마치고 한결 여유로운 얼굴이에요.",
+ fact:"엽전은 가운데 구멍이 뚫린 동전이에요. 꿰미에 꿰어 다녔다고 하며, 물건 값은 시기마다 달랐어요.",
  opts:[
- {t:"국밥과 막걸리를 정성껏 낸다",perf:2,bond:1,r:"보부상이 맛있게 먹어요. 실수 없이 마쳤어요."},
- {t:"“오늘 장사는 어땠어요?” 하고 묻는다",perf:1,bond:1,r:"보부상이 장터 이야기를 들려줘요."},
- {t:"계산할 때 엽전을 세다 틀린다",perf:-1,bond:0,r:"주모가 다시 세어 보고 꾸중해요. “셈은 정확히 해야지!”"}],
- unlock:{need:2,t:"“낮에 짐 받아 주셔서 고마웠어요” 하고 따뜻한 차를 직접 챙겨 드린다",perf:2,bond:2,r:"보부상이 감동해서 팁까지 줘요! 처음에 쌓은 친밀도 덕분이에요."}},
+ {t:"국밥과 막걸리를 정성껏 낸다",short:"음식을 정성껏 냈다",perf:2,bond:1,r:"보부상이 맛있게 먹어요. 실수 없이 마쳤어요."},
+ {t:"“오늘 장사는 어땠어요?” 하고 묻는다",short:"장사 이야기를 물었다",perf:1,bond:1,r:"보부상이 장터 이야기를 들려줘요."},
+ {t:"계산할 때 엽전을 세다 틀린다",short:"엽전을 잘못 셌다",perf:-1,bond:0,r:"주모가 다시 세어 보고 꾸중해요. “셈은 정확히 해야지!”"}],
+ unlock:{need:2,t:"“낮에 짐 받아 주셔서 고마웠어요” 하고 따뜻한 차를 직접 챙겨 드린다",short:"낮의 일을 기억하며 차를 드렸다",perf:2,bond:2,r:"보부상이 감동해서 팁까지 줘요! 처음에 쌓은 친밀도 덕분이에요."}},
 {g:"seonbi",title:"밤, 선비의 방",text:"선비가 하룻밤 묵겠다고 해요. 방에 불을 때고 이부자리를 깔아야 해요.",
+ fact:"온돌은 아궁이에 불을 때 방바닥을 데우는 난방 방식이에요.",
  opts:[
- {t:"아궁이에 불을 알맞게 때고 이불을 깔아 드린다",perf:2,bond:1,r:"따뜻한 방이 되었어요. 선비가 만족해해요."},
- {t:"“책 이야기 더 들려주세요” 하고 대화를 이어 간다",perf:0,bond:2,r:"선비가 신나서 말이 길어져요. 일은 조금 밀렸어요."},
- {t:"불을 너무 세게 때서 방이 뜨거워진다",perf:-1,bond:-1,r:"선비가 “앗, 뜨거워!” 하고 놀라요. 주모의 꾸중이 나가요."}],
- unlock:{need:2,t:"낮에 나눈 책 이야기를 떠올리며 직접 읽던 책을 골라 이야기를 건넨다",perf:2,bond:2,r:"선비가 크게 반가워해요. “이런 알바생은 처음이군!”"}},
+ {t:"아궁이에 불을 알맞게 때고 이불을 깔아 드린다",short:"방을 알맞게 데웠다",perf:2,bond:1,r:"따뜻한 방이 되었어요. 선비가 만족해해요."},
+ {t:"“책 이야기 더 들려주세요” 하고 대화를 이어 간다",short:"선비와 책 이야기를 더 나눴다",perf:0,bond:2,r:"선비가 신나서 말이 길어져요. 일은 조금 밀렸어요."},
+ {t:"불을 너무 세게 때서 방이 뜨거워진다",short:"방을 너무 뜨겁게 했다",perf:-1,bond:-1,r:"선비가 “앗, 뜨거워!” 하고 놀라요. 주모의 꾸중이 나가요."}],
+ unlock:{need:2,t:"낮에 나눈 책 이야기를 떠올리며 읽던 책 이야기를 건넨다",short:"낮의 책 이야기를 기억해 건넸다",perf:2,bond:2,r:"선비가 크게 반가워해요. “이런 알바생은 처음이군!”"}},
 {g:"grandpa",title:"새벽, 할아버지가 떠나기 전",text:"날이 밝아 와요. 할아버지가 떠날 채비를 해요.",
+ fact:"주막은 길손이 쉬며 소식을 주고받던 곳이었다고 해요.",
  opts:[
- {t:"짐을 챙겨 드리고 인사한다",perf:2,bond:1,r:"할아버지가 고개를 끄덕여요."},
- {t:"“주모는 어떤 분이세요?” 하고 묻는다",perf:1,bond:1,r:"할아버지가 빙그레 웃어요."},
- {t:"졸려서 인사를 못 하고 하품만 한다",perf:-1,bond:-1,r:"주모에게 꾸중을 들어요. “손님 가시는데 인사부터!”"}],
- unlock:{need:2,t:"처음에 따뜻한 물을 드렸던 일을 떠올리며 지팡이를 챙겨 드린다",perf:2,bond:2,r:"할아버지가 “고맙구나, 이건 보답이란다” 하며 마음을 열어요."}}
+ {t:"짐을 챙겨 드리고 인사한다",short:"짐을 챙겨 드렸다",perf:2,bond:1,r:"할아버지가 고개를 끄덕여요."},
+ {t:"“주모는 어떤 분이세요?” 하고 묻는다",short:"주모에 대해 물었다",perf:1,bond:1,r:"할아버지가 빙그레 웃어요."},
+ {t:"졸려서 인사를 못 하고 하품만 한다",short:"인사를 못 했다",perf:-1,bond:-1,r:"주모에게 꾸중을 들어요. “손님 가시는데 인사부터!”"}],
+ unlock:{need:2,t:"처음에 따뜻한 물을 드렸던 일을 떠올리며 지팡이를 챙겨 드린다",short:"처음의 일을 기억하며 지팡이를 챙겼다",perf:2,bond:2,r:"할아버지가 “고맙구나, 이건 보답이란다” 하며 마음을 열어요."}}
 ];
 var st;
 function $(i){return document.getElementById(i)}
-function reset(){st={i:0,perf:0,pay:0,bond:{bobusang:0,seonbi:0,grandpa:0},secrets:[],scolds:0}}
-function hud(){$("sRound").textContent=Math.min(st.i+1,6)+"/6";$("sPerf").textContent=st.perf;$("sPay").textContent=st.pay}
-function esc(s){return s}
+function reset(){st={i:0,trust:3,pay:0,bond:{bobusang:0,seonbi:0,grandpa:0},secrets:[],scolds:0,log:[]}}
+function hearts(){var s="";for(var k=0;k<5;k++)s+=k<st.trust?"♥":"♡";return s}
+function hud(){$("sRound").textContent=Math.min(st.i+1,6)+"/6";$("sTrust").textContent=hearts();$("sPay").textContent=st.pay}
+function lastOf(key){return ROUNDS.filter(function(x,idx){return x.g===key&&idx>st.i}).length===0}
 function show(){
  hud();
  var r=ROUNDS[st.i],g=G[r.g],sc=$("scene"),opts=r.opts.slice();
- if(r.unlock&&st.bond[r.g]>=r.unlock.need)opts.push(r.unlock);
- var h='<span class="tag">손님 '+(st.i+1)+'</span><h2>'+g.icon+' '+r.title+'</h2><p>'+r.text+'</p><p><small>'+g.name+' 친밀도: '+st.bond[r.g]+'</small></p>';
- if(opts.length>3)h+='<div class="secret">✨ 이전에 쌓은 친밀도 덕분에 새로운 선택지가 생겼어요!</div>';
+ var unlocked=r.unlock&&st.bond[r.g]>=r.unlock.need;
+ if(unlocked)opts.push(r.unlock);
+ var h='<span class="tag">손님 '+(st.i+1)+'</span><div class="head">'+ART[r.g]()+'<div><h2>'+r.title+'</h2><small>'+g.name+' · 친밀도 '+st.bond[r.g]+'</small></div></div><p>'+r.text+'</p>';
+ if(unlocked)h+='<div class="secret">✨ 이전에 쌓은 친밀도 덕분에 새로운 선택지가 생겼어요!</div>';
  h+='<p><b>어떻게 할까요?</b></p><div class="opts" id="opts"></div><div id="out"></div>';
  sc.innerHTML=h;
  var box=$("opts");
@@ -121,38 +191,42 @@ function show(){
 }
 function pick(o){
  var r=ROUNDS[st.i],key=r.g;
- var btns=document.querySelectorAll("#opts button");btns.forEach(function(b){b.disabled=true});
- st.perf+=o.perf;st.bond[key]+=o.bond;
+ document.querySelectorAll("#opts button").forEach(function(b){b.disabled=true});
+ st.bond[key]+=o.bond;st.log.push({g:key,s:o.short,bad:o.perf<0});
  var pay=0,html='<div class="result'+(o.perf<0?' scold':'')+'">'+o.r+'</div>';
- if(o.perf>=2)pay=3;else if(o.perf===1)pay=1;
- if(o.perf<0){st.scolds++;html+='<div class="result scold">꾸중을 들었어요. 이번 월급은 없어요. (체벌 같은 건 없고, 주모의 잔소리만 들었어요!)</div>'}
- else html+='<div class="result">이번 월급: 엽전 '+pay+'개</div>';
- if(st.bond[key]>=3&&ROUNDS.filter(function(x,idx){return x.g===key&&idx>st.i}).length===0&&st.secrets.indexOf(key)<0){
-   st.secrets.push(key);html+='<div class="secret"><b>🔓 비밀 이야기 해금!</b><br>'+G[key].secret+'</div>';
- }else if(ROUNDS.filter(function(x,idx){return x.g===key&&idx>st.i}).length===0&&st.secrets.indexOf(key)<0){
-   html+='<div class="secret">🔒 '+G[key].name+'은(는) 아직 마음을 다 열지 않았어요. (친밀도 3 이상이면 비밀 이야기를 들을 수 있어요.)</div>';
+ if(o.perf>=2){pay=3;st.trust=Math.min(5,st.trust+1)}else if(o.perf===1)pay=1;
+ if(o.perf<0){st.scolds++;st.trust=Math.max(0,st.trust+(o.perf<=-2?-2:-1));html+='<div class="result scold">실수! 신뢰도가 떨어졌고 이번 엽전은 없어요. (주모의 꾸중만 들었어요.)</div>'}
+ else html+='<div class="result">이번에 번 엽전: '+pay+'개'+(o.perf>=2?' · 신뢰도 ▲':'')+'</div>';
+ html+='<div class="fact">📖 조선 생활 한 줄: '+r.fact+'</div>';
+ if(lastOf(key)&&st.secrets.indexOf(key)<0){
+  if(st.bond[key]>=3){st.secrets.push(key);html+='<div class="secret"><b>🔓 비밀 이야기 해금!</b><br>'+G[key].secret+'<br><b>'+G[key].clue+'</b></div>'}
+  else html+='<div class="secret">🔒 '+G[key].name+'은(는) 아직 마음을 다 열지 않았어요. (친밀도 3 이상이면 비밀 이야기와 단서를 들을 수 있어요.)</div>';
  }
- st.pay+=pay;
- hud();
- var last=st.i===ROUNDS.length-1;
- html+='<button class="big" id="next">'+(last?'알바 마무리하기':'다음 손님')+'</button>';
+ st.pay+=pay;hud();
+ var over=st.trust<=0,last=st.i===ROUNDS.length-1;
+ if(over)html+='<div class="result scold"><b>신뢰도가 0이 되었어요…</b> 주모가 한숨을 쉬어요.</div>';
+ html+='<button class="big" id="next">'+((over||last)?'이야기의 결말 보기':'다음 손님')+'</button>';
  $("out").innerHTML=html;
- $("next").onclick=function(){st.i++;last?end():show()};
+ $("next").onclick=function(){if(over||last)end();else{st.i++;show()}};
  $("next").scrollIntoView({block:"center"});
 }
 function end(){
- hud();
- var s=st.secrets.length,p=st.pay,msg;
- if(p>=12&&s>=2)msg="최고의 알바생! 월급도 두둑하고 손님들과도 친해졌어요. 주모가 정식으로 일해 보라며 웃어요. 살아남기에 충분해요!";
- else if(p>=6)msg="무난하게 살아남았어요. 월급은 모았지만 손님과 더 친해지면 더 많은 이야기를 들을 수 있었을 거예요.";
- else if(s>=1)msg="월급은 적지만 손님과의 인연으로 이야기를 얻었어요. 이제 일을 더 잘 익히면 되겠어요!";
- else msg="아직 서툰 알바생이에요. 월급도 적고 비밀 이야기도 못 들었어요. 다시 도전해 볼까요?";
- var h='<span class="tag">결과</span><h2>하루 알바 끝!</h2><p>'+msg+'</p><ul><li>월급: 엽전 '+p+'개</li><li>성과 점수: '+st.perf+'</li><li>꾸중 들은 횟수: '+st.scolds+'번</li><li>들은 비밀 이야기: '+s+'/3</li></ul>';
- st.secrets.forEach(function(k){h+='<div class="secret"><b>'+G[k].icon+' '+G[k].name+'</b><br>'+G[k].secret+'</div>'});
- h+='<button class="big" id="again">다시 하기 (다른 선택으로!)</button>';
+ st.i=Math.min(st.i,5);hud();
+ var s=st.secrets.length,p=st.pay,t=st.trust,kind,title,msg;
+ if(t<=0){kind="fired";title="결말 ④ 쫓겨난 알바생";msg="실수가 쌓여 주모의 신뢰를 잃고 말았어요. 주모는 마지막 국밥 한 그릇을 건네며 말해요. “다음엔 손님 마음부터 살펴라.” 아직 조선에서 살아남는 법을 배우는 중이에요."}
+ else if(s>=3&&t>=3){kind="home";title="결말 ① 달빛 아래 감나무";msg="세 손님의 단서를 모아 보니 ‘큰길’, ‘달빛’, ‘감나무’가 이어져요. 보름달이 뜬 밤, 주모의 신뢰 덕분에 뒷마당 감나무로 갈 수 있었어요. 환한 빛이 번지고… 현대인은 자기 방으로 돌아간 것 같아요. (이야기 속 상상이에요!)"}
+ else if(p>=12&&t>=3){kind="stay";title="결말 ② 주막의 새 식구";msg="엽전도 두둑하고 신뢰도도 높아요. 주모는 알바생에게 정식으로 일해 보라며 웃어요. 돌아가는 길은 아직 모르지만, 이곳에서 살아남을 힘이 생겼어요."}
+ else if(s>=1){kind="clue";title="결말 ③ 단서를 쥔 나그네";msg="손님들의 비밀 이야기로 단서를 얻었지만 아직 퍼즐이 다 맞춰지지 않았어요. 더 많은 손님과 친해지면 돌아가는 길이 보일지도 몰라요."}
+ else{kind="ok";title="결말 ⑤ 아직은 서툰 알바생";msg="큰 사고 없이 하루를 마쳤지만 단서도 월급도 아쉬워요. 손님과 조금 더 이야기해 보면 어떨까요? 다시 도전해 볼까요?"}
+ var h='<span class="tag">결과</span><h2>'+title+'</h2><div class="ending">'+endArt(kind)+'</div><p>'+msg+'</p><ul><li>엽전: '+p+'개</li><li>신뢰도: '+hearts()+'</li><li>꾸중 들은 횟수: '+st.scolds+'번</li><li>얻은 단서: '+s+'/3</li></ul>';
+ st.secrets.forEach(function(k){h+='<div class="secret"><b>'+G[k].name+'</b><br>'+G[k].clue+'</div>'});
+ h+='<p><b>내 선택 돌아보기</b></p><ul>';
+ st.log.forEach(function(l){h+='<li>'+G[l.g].name+': '+l.s+(l.bad?' (실수)':'')+'</li>'});
+ h+='</ul><button class="big" id="again">다시 하기 (다른 선택으로!)</button>';
  $("scene").innerHTML=h;$("again").onclick=function(){reset();show()};
  window.scrollTo(0,0);
 }
+$("heroArt").innerHTML=hero();
 $("start").onclick=function(){$("intro").classList.add("hide");$("game").classList.remove("hide");reset();show()};
 </script>
 </body>
