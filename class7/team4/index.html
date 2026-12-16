@@ -3,32 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2학년 7반 4 모둠 · 활동 안내</title>
+<title>2학년 7반 4모둠 · 태양변의신 방탈출</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#1d2d44;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.65}
-main{max-width:720px;margin:auto;padding:48px 22px 60px}.label{color:#3765a3;font-weight:700;font-size:16px;letter-spacing:.04em}
-h1{font-size:clamp(28px,6vw,40px);line-height:1.25;margin:8px 0 12px}.intro{font-size:18px;color:#53657c;margin:0 0 32px}
-ol{list-style:none;padding:0;margin:0;counter-reset:step}li{position:relative;padding:22px 22px 22px 76px;margin:0 0 18px;background:white;border:1px solid #dce5f0;border-radius:18px;counter-increment:step}
-li:before{content:counter(step);position:absolute;left:22px;top:24px;width:34px;height:34px;display:grid;place-items:center;background:#e7efff;color:#245ab1;border-radius:50%;font-weight:800}
-li:not(:last-child):after{content:"↓";position:absolute;left:36px;bottom:-23px;color:#7d95b3;z-index:1}
-h2{font-size:21px;margin:0 0 5px}li p{font-size:17px;color:#526176;margin:0}.note{font-size:16px;color:#526176;margin:24px 4px 0}
-@media(max-width:420px){main{padding:30px 16px}li{padding:20px 16px 20px 64px}li:before{left:16px}li:not(:last-child):after{left:30px}}
+*{box-sizing:border-box}
+body{margin:0;background:#14111f;color:#f1ecff;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.7;font-size:19px}
+main{max-width:640px;margin:auto;padding:28px 18px 70px}
+.tag{color:#ffcf6b;font-weight:700;font-size:15px;letter-spacing:.05em}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.25;margin:6px 0 10px}
+h2{font-size:26px;margin:4px 0 10px}
+.card{background:#231d38;border:1px solid #3d3360;border-radius:16px;padding:20px;margin:18px 0}
+.story{color:#d8cff5}
+.props{background:#1b1630;border-left:4px solid #ffcf6b;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:17px;color:#e9e2ff}
+.props b{color:#ffcf6b}
+button{font:inherit;cursor:pointer}
+.start,.next{display:block;width:100%;background:#ffcf6b;color:#2a2008;border:0;border-radius:12px;padding:16px;font-weight:700;font-size:20px;margin-top:16px}
+.choice{display:block;width:100%;text-align:left;background:#2d2547;color:#f1ecff;border:2px solid #4a3f78;border-radius:12px;padding:14px 16px;margin:10px 0}
+.choice:disabled{cursor:default}
+.choice.right{border-color:#5fd68a;background:#1e3b2c}
+.choice.wrong{border-color:#ff7b8a;background:#3f1f2a}
+.why{margin-top:14px;padding:14px 16px;border-radius:12px;background:#1b1630;display:none}
+.why.show{display:block}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.key{border:2px dashed #4a3f78;border-radius:10px;padding:6px 12px;font-size:16px;color:#8d82b5}
+.key.got{border-style:solid;border-color:#ffcf6b;color:#ffcf6b;font-weight:700}
+.progress{font-size:15px;color:#b5a9de}
+.seq{min-height:52px;border:2px dashed #4a3f78;border-radius:12px;padding:10px;margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.seq span{background:#ffcf6b;color:#2a2008;border-radius:8px;padding:4px 12px;font-weight:700}
+.pool button{background:#2d2547;color:#f1ecff;border:2px solid #4a3f78;border-radius:10px;padding:10px 14px;margin:4px}
+.pool button:disabled{opacity:.35}
+.reset{background:none;color:#b5a9de;border:1px solid #4a3f78;border-radius:10px;padding:8px 14px;margin-top:6px}
+.note{font-size:15px;color:#a99fd0}
 </style>
 </head>
 <body>
-<main>
-<div class="label">2학년 7반 · 4 모둠</div>
-<h1>우리 모둠 역사 탐구</h1>
-<p class="intro">주제를 정하고, 설계하고, 결과물을 확인해요.</p>
-<ol aria-label="활동 순서">
-<li><h2>역사 주제 정하기</h2><p>궁금한 역사 주제를 자유롭게 고르고, 누구에게 무엇을 알려 줄지 이야기해요.</p></li>
-<li><h2>아이디어와 콘티 만들기</h2><p>우리 모둠 작업장에서 아이디어를 모아요. 장면마다 들어갈 내용과 순서를 정해요.</p></li>
-<li><h2>설계서 올리기</h2><p>탐구 주제·만들 것·기획 방향·장면 순서·스타일을 적어요. 기존 역사 패들렛의 2-7 4 모둠 열에 설계서 게시물 1건을 올려요.</p></li>
-<li><h2>선생님 확인 후 제작 기다리기</h2><p>선생님이 설계서를 확인하면 제작을 시작해요. 업로드만으로 자동 제작되지는 않아요.</p></li>
-<li><h2>결과물 확인하고 검수하기</h2><p>바로 이 페이지에서 결과물을 확인해요. 콘티와 같은 점·다른 점·고쳐 달라고 할 것·확정 여부를 설계서 게시물 댓글에 적어요.</p></li>
-<li><h2>한 번 수정하고 완성하기</h2><p>선생님이 전달한 검수 의견을 한 번 반영해요. 수정된 결과물을 살펴보고 모둠의 탐구를 나눠요.</p></li>
-</ol>
-<p class="note">이름·연락처 등 개인정보는 쓰지 않아요. 다른 모둠의 설계서를 베끼지 않고, 우리 모둠의 생각과 출처를 담아요.</p>
-</main>
+<main id="app"></main>
+<script>
+var ROOMS=[
+{key:"태",name:"태평천국 운동",title:"제1방 · 낡은 서당의 교실",
+ story:"눈을 떠 보니 문이 잠겨 있다. 칠판에는 '기말고사 범위, 태양변의신'이라고 쓰여 있다. 첫 번째 방의 열쇠를 찾아야 한다.",
+ props:"책상 위 소품: <b>십자가가 그려진 작은 책</b>, <b>'멸만흥한'이라고 쓴 깃발</b>, <b>토지를 나눈 그림</b>",
+ q:"책상 위 소품이 가리키는 운동은 무엇일까? 이 운동을 이끈 사람과 맞게 짝지은 것을 고르자.",
+ c:["홍수전이 이끈 태평천국 운동","캉유웨이가 이끈 변법자강 운동","쑨원이 이끈 신해혁명","이홍장이 이끈 양무운동"],
+ a:0,
+ why:"태평천국 운동(1851~1864)은 홍수전이 기독교의 영향을 받은 상제회를 바탕으로 일으킨 농민 중심 봉기예요. 만주족 왕조인 청을 몰아내자는 '멸만흥한'을 내세웠고 난징을 도읍으로 삼았어요. 아편전쟁 뒤 어려워진 백성의 삶이 배경이었다고 설명하는 경우가 많아요."},
+{key:"양",name:"양무운동",title:"제2방 · 무기 공장 창고",
+ story:"첫 번째 열쇠 '태'를 얻고 문이 열렸다. 다음 방은 먼지 낀 창고다. 벽에는 '중체서용'이라는 글씨가 걸려 있다.",
+ props:"주변 소품: <b>증기기관 모형</b>, <b>서양식 총과 대포 그림</b>, <b>'중체서용'이라고 쓴 두루마리</b>",
+ q:"'중체서용'은 어떤 생각일까? 먼저 골라 보자.",
+ c:["서양 제도를 모두 받아들여 나라를 완전히 바꾸자","중국의 전통 정신과 제도는 지키고 서양의 기술과 무기를 받아들이자","외국 세력을 모두 몰아내자","황제를 없애고 공화국을 세우자"],
+ a:1,
+ why:"양무운동(1860년대~)은 증국번, 이홍장 같은 관료들이 중심이 되어 서양의 무기·기계·기술을 들여온 개혁이에요. 제도는 그대로 두고 기술만 배우려 했기 때문에 한계가 있었고, 청일전쟁(1894)에서 패하면서 그 한계가 드러났다고 평가해요."},
+{key:"변",name:"변법자강 운동",title:"제3방 · 황궁 서재",
+ story:"두 번째 열쇠 '양'을 손에 넣었다. 세 번째 방은 화려한 서재인데, 책상 위 개혁 상소문이 반쯤 찢겨 있다.",
+ props:"주변 소품: <b>'헌법과 의회'라고 적힌 책</b>, <b>광서제의 옥새</b>, <b>찢긴 상소문과 급히 쓴 편지</b>",
+ q:"변법자강 운동(1898)은 어떻게 끝났을까?",
+ c:["외국 군대가 들어와 곧바로 성공했다","약 100일 만에 서태후 등 보수파의 정변으로 중단되었다","황제가 스스로 개혁을 그만두었다","전국 농민이 일어나 개혁을 이어 갔다"],
+ a:1,
+ why:"캉유웨이·량치차오 등이 광서제와 함께 제도 자체를 바꾸는 개혁(입헌 군주제 방향)을 추진했어요. 하지만 서태후를 중심으로 한 보수파가 정변(무술정변)을 일으켜 약 100일 만에 끝나서 '백일천하'라고도 불러요."},
+{key:"의",name:"의화단 운동",title:"제4방 · 불타는 거리",
+ story:"세 번째 열쇠 '변'을 얻었다. 문 너머는 연기 자욱한 거리다. 벽에는 '부청멸양'이라는 구호가 붙어 있다.",
+ props:"주변 소품: <b>'부청멸양' 깃발</b>, <b>부서진 서양식 교회 그림</b>, <b>8개 나라 깃발이 그려진 지도</b>",
+ q:"'부청멸양'의 뜻과 이 운동의 결과로 가장 알맞은 것은?",
+ c:["청을 도와 서양 세력을 물리치자는 뜻이며, 결과적으로 8개국 연합군에 진압되고 큰 배상금을 물게 되었다","청을 무너뜨리고 한족 나라를 세우자는 뜻이며, 청이 곧바로 멸망했다","서양 기술을 배우자는 뜻이며, 청이 강해졌다","황제의 권한을 줄이자는 뜻이며, 의회가 만들어졌다"],
+ a:0,
+ why:"의화단 운동(1899~1901)은 산둥 지방에서 시작해 서양 세력과 기독교를 배척하며 '청을 도와 서양을 멸하자(부청멸양)'를 내세웠어요. 8개국 연합군에 진압된 뒤 신축조약(1901)으로 막대한 배상금을 물게 되어 청의 위신이 크게 떨어졌어요."},
+{key:"신",name:"신해혁명",title:"제5방 · 마지막 문 앞 광장",
+ story:"네 번째 열쇠 '의'까지 모았다. 마지막 방에는 낡은 용 깃발과 새로운 깃발이 함께 놓여 있다.",
+ props:"주변 소품: <b>'삼민주의'라고 적힌 책</b>, <b>우창에서 온 전보</b>, <b>1912년이라고 적힌 달력</b>",
+ q:"신해혁명(1911)의 결과로 알맞은 것은?",
+ c:["쑨원 등이 중심이 된 혁명으로 청이 무너지고 중화민국이 세워졌다","서태후가 개혁을 허락해 청이 오래 이어졌다","홍수전이 난징에서 새 왕조를 세웠다","8개국 연합군이 베이징에 새 정부를 세웠다"],
+ a:0,
+ why:"1911년 우창에서 시작된 봉기가 여러 지방으로 퍼지며 신해혁명이 되었고, 1912년 중화민국이 세워졌어요. 쑨원은 민족·민권·민생의 '삼민주의'를 내세웠고, 청의 마지막 황제가 물러나며 2000년 넘게 이어진 황제 체제가 끝났어요."}
+];
+var ORDER=["태평천국 운동","양무운동","변법자강 운동","의화단 운동","신해혁명"];
+var app=document.getElementById("app");
+var state={room:-1,keys:[],seq:[]};
+
+function esc(s){return s}
+function keysHtml(){
+ var h='<div class="keys">';
+ ROOMS.forEach(function(r){h+='<div class="key'+(state.keys.indexOf(r.key)>=0?' got':'')+'">'+(state.keys.indexOf(r.key)>=0?'🔑 '+r.key:'🔒 ?')+'</div>'});
+ return h+'</div>';
+}
+function intro(){
+ app.innerHTML='<div class="tag">2학년 7반 4모둠</div><h1>청나라 근대화 운동<br>태양변의신 방탈출</h1>'+
+ '<div class="card story">기말고사 범위였던 <b>태양변의신</b>을 주제로 만든 방탈출이에요. 방마다 놓인 소품을 살펴보고 퀴즈를 풀어 열쇠를 모으세요. 공부를 한 사람이라면 쉽게 깰 수 있어요!<br><br><span class="note">태(태평천국) · 양(양무운동) · 변(변법자강 운동) · 의(의화단 운동) · 신(신해혁명) — 총 5개 방</span></div>'+
+ '<button class="start" id="go">방탈출 시작하기</button>';
+ document.getElementById("go").onclick=function(){state.room=0;room()};
+}
+function room(){
+ var r=ROOMS[state.room];
+ var h='<div class="progress">'+(state.room+1)+' / 5 방</div>'+keysHtml()+
+ '<div class="card"><div class="tag">'+r.title+'</div><h2>'+r.name+'</h2><div class="story">'+r.story+'</div><div class="props">'+r.props+'</div></div>'+
+ '<div class="card"><b>'+r.q+'</b><div id="choices">';
+ r.c.forEach(function(t,i){h+='<button class="choice" data-i="'+i+'">'+(i+1)+'. '+t+'</button>'});
+ h+='</div><div class="why" id="why"></div></div>';
+ app.innerHTML=h;
+ var btns=app.querySelectorAll(".choice");
+ btns.forEach(function(b){b.onclick=function(){pick(+b.getAttribute("data-i"),btns)}});
+}
+function pick(i,btns){
+ var r=ROOMS[state.room],ok=(i===r.a);
+ btns[i].classList.add(ok?"right":"wrong");
+ var why=document.getElementById("why");
+ if(ok){
+  btns.forEach(function(b){b.disabled=true});
+  btns[r.a].classList.add("right");
+  if(state.keys.indexOf(r.key)<0)state.keys.push(r.key);
+  why.innerHTML='<b>✅ 정답! 열쇠 \''+r.key+'\'를 얻었다.</b><br>'+r.why+'<button class="next" id="nx">'+(state.room<4?'다음 방으로':'마지막 문으로')+'</button>';
+  why.classList.add("show");
+  document.getElementById("nx").onclick=function(){if(state.room<4){state.room++;room()}else finale()};
+ }else{
+  btns[i].disabled=true;
+  why.innerHTML='<b>❌ 아쉬워요. 다른 답을 골라 보세요.</b><br>'+r.why;
+  why.classList.add("show");
+ }
+}
+function finale(){
+ state.seq=[];draw();
+}
+function draw(){
+ var h=keysHtml()+'<div class="card"><div class="tag">마지막 문</div><h2>시간 순서 자물쇠</h2><div class="story">모은 열쇠 다섯 개를 <b>일어난 순서대로</b> 눌러야 문이 열린다. 먼저 일어난 운동부터 차례로 눌러 보자.</div>'+
+ '<div class="seq">'+state.seq.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div><div class="pool">';
+ ORDER.slice().sort(function(a,b){return a.length-b.length||a.localeCompare(b)}).forEach(function(n){h+='<button data-n="'+n+'"'+(state.seq.indexOf(n)>=0?' disabled':'')+'>'+n+'</button>'});
+ h+='</div><button class="reset" id="rs">다시 고르기</button><div class="why" id="msg"></div></div>';
+ app.innerHTML=h;
+ app.querySelectorAll(".pool button").forEach(function(b){b.onclick=function(){state.seq.push(b.getAttribute("data-n"));check()}});
+ document.getElementById("rs").onclick=function(){state.seq=[];draw()};
+}
+function check(){
+ var i=state.seq.length-1;
+ if(state.seq[i]!==ORDER[i]){
+  draw();var m=document.getElementById("msg");
+  m.innerHTML='<b>🔒 자물쇠가 열리지 않았다.</b> 순서가 맞지 않아요. 다시 골라 보세요.<br>힌트: 농민 봉기와 서양 기술 도입이 먼저, 그다음 제도 개혁 시도와 외세 배척, 마지막이 청의 멸망이에요.';
+  m.classList.add("show");state.seq=[];setTimeout(function(){},0);return;
+ }
+ if(state.seq.length===5){end();return}
+ draw();
+}
+function end(){
+ app.innerHTML='<div class="tag">탈출 성공!</div><h1>🎉 방탈출 성공</h1>'+keysHtml()+
+ '<div class="card"><b>태평천국(1851) → 양무운동(1860년대) → 변법자강 운동(1898) → 의화단 운동(1899~1901) → 신해혁명(1911)</b><br><br>청나라는 안팎의 위기 속에서 여러 방식으로 나라를 바꾸려 했지만, 결국 1911년 신해혁명으로 무너지고 중화민국이 세워졌어요. 각 운동의 시기는 책마다 조금씩 다르게 설명할 수 있어요.</div>'+
+ '<button class="start" id="again">처음부터 다시 도전</button>';
+ document.getElementById("again").onclick=function(){state={room:0,keys:[],seq:[]};intro()};
+}
+intro();
+</script>
 </body>
 </html>
