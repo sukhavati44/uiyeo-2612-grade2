@@ -3,32 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2학년 7반 2 모둠 · 활동 안내</title>
+<title>세계 여러 음식 만들기 체험 · 2학년 7반 2모둠</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#1d2d44;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.65}
-main{max-width:720px;margin:auto;padding:48px 22px 60px}.label{color:#3765a3;font-weight:700;font-size:16px;letter-spacing:.04em}
-h1{font-size:clamp(28px,6vw,40px);line-height:1.25;margin:8px 0 12px}.intro{font-size:18px;color:#53657c;margin:0 0 32px}
-ol{list-style:none;padding:0;margin:0;counter-reset:step}li{position:relative;padding:22px 22px 22px 76px;margin:0 0 18px;background:white;border:1px solid #dce5f0;border-radius:18px;counter-increment:step}
-li:before{content:counter(step);position:absolute;left:22px;top:24px;width:34px;height:34px;display:grid;place-items:center;background:#e7efff;color:#245ab1;border-radius:50%;font-weight:800}
-li:not(:last-child):after{content:"↓";position:absolute;left:36px;bottom:-23px;color:#7d95b3;z-index:1}
-h2{font-size:21px;margin:0 0 5px}li p{font-size:17px;color:#526176;margin:0}.note{font-size:16px;color:#526176;margin:24px 4px 0}
-@media(max-width:420px){main{padding:30px 16px}li{padding:20px 16px 20px 64px}li:before{left:16px}li:not(:last-child):after{left:30px}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff7ec;color:#3a2a1c;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.6;font-size:18px}
+main{max-width:640px;margin:auto;padding:24px 16px 60px}
+.label{color:#b4531b;font-weight:800;font-size:16px}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.25;margin:6px 0 10px}
+.intro{margin:0 0 20px;color:#6b5240}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.menu button{font:inherit;font-weight:800;padding:14px 8px;border-radius:16px;border:2px solid #f0c9a0;background:#fff;color:#3a2a1c;min-height:60px;cursor:pointer}
+.menu button:last-child{grid-column:span 2}
+.menu button.on{background:#ff8a3d;border-color:#ff8a3d;color:#fff}
+.menu button.done::after{content:" ✅"}
+.card{background:#fff;border:2px solid #f0c9a0;border-radius:22px;padding:18px 16px}
+.card h2{margin:0;font-size:26px}
+.country{color:#b4531b;font-weight:700;font-size:16px}
+.step{margin:14px 0 6px;font-weight:800;font-size:19px;background:#fff1de;border-radius:12px;padding:10px 12px}
+.hint{margin:0 0 10px;color:#6b5240;font-size:16px}
+.pot{margin:12px 0;min-height:130px;border-radius:20px;background:#fbe3c4;border:3px dashed #e0a56b;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:12px;font-size:36px}
+.pot .item{animation:pop .3s}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button,.act{font:inherit;font-size:17px;font-weight:700;padding:12px 8px;min-height:56px;border-radius:14px;border:2px solid #e0a56b;background:#fff;color:#3a2a1c;cursor:pointer}
+.opts button:disabled{opacity:.4}
+.opts button.wrong{background:#ffe3df;border-color:#e57a6c}
+.act{width:100%;background:#ff8a3d;border-color:#ff8a3d;color:#fff;font-size:20px;min-height:64px}
+.bar{height:16px;background:#f2dcc0;border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:#4caf6a;transition:width .15s}
+.msg{margin:10px 0;padding:12px;border-radius:12px;background:#eaf6ec;color:#23552f;font-size:17px;min-height:26px}
+.msg.bad{background:#ffe9e5;color:#8a2c20}
+.result{margin-top:14px;padding:16px;border-radius:18px;background:#fff1de;border:2px solid #ff8a3d}
+.result h3{margin:0 0 6px;font-size:22px}
+.result p{margin:6px 0;font-size:17px}
+.again{margin-top:12px}
+.shake{animation:sh .25s infinite}
+@keyframes sh{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.note{font-size:15px;color:#7b6552;margin-top:22px}
 </style>
 </head>
 <body>
 <main>
-<div class="label">2학년 7반 · 2 모둠</div>
-<h1>우리 모둠 역사 탐구</h1>
-<p class="intro">주제를 정하고, 설계하고, 결과물을 확인해요.</p>
-<ol aria-label="활동 순서">
-<li><h2>역사 주제 정하기</h2><p>궁금한 역사 주제를 자유롭게 고르고, 누구에게 무엇을 알려 줄지 이야기해요.</p></li>
-<li><h2>아이디어와 콘티 만들기</h2><p>우리 모둠 작업장에서 아이디어를 모아요. 장면마다 들어갈 내용과 순서를 정해요.</p></li>
-<li><h2>설계서 올리기</h2><p>탐구 주제·만들 것·기획 방향·장면 순서·스타일을 적어요. 기존 역사 패들렛의 2-7 2 모둠 열에 설계서 게시물 1건을 올려요.</p></li>
-<li><h2>선생님 확인 후 제작 기다리기</h2><p>선생님이 설계서를 확인하면 제작을 시작해요. 업로드만으로 자동 제작되지는 않아요.</p></li>
-<li><h2>결과물 확인하고 검수하기</h2><p>바로 이 페이지에서 결과물을 확인해요. 콘티와 같은 점·다른 점·고쳐 달라고 할 것·확정 여부를 설계서 게시물 댓글에 적어요.</p></li>
-<li><h2>한 번 수정하고 완성하기</h2><p>선생님이 전달한 검수 의견을 한 번 반영해요. 수정된 결과물을 살펴보고 모둠의 탐구를 나눠요.</p></li>
-</ol>
-<p class="note">이름·연락처 등 개인정보는 쓰지 않아요. 다른 모둠의 설계서를 베끼지 않고, 우리 모둠의 생각과 출처를 담아요.</p>
+<div class="label">2학년 7반 · 2모둠</div>
+<h1>세계 여러 음식 만들기 체험</h1>
+<p class="intro">다섯 나라의 음식을 직접 눌러서 만들어 봐요. 음식을 고르고, 안내에 따라 재료를 넣거나 눌러 보세요.</p>
+<nav class="menu" id="menu" aria-label="음식 고르기"></nav>
+<section class="card" id="stage" aria-live="polite"></section>
+<p class="note">이 체험은 대표적인 만드는 방법 하나를 간단히 보여 줘요. 같은 음식도 지역과 집마다 재료와 방법이 달라요.</p>
 </main>
+<script>
+(function(){
+"use strict";
+/* 단계 종류: pick = 순서대로 재료 고르기(order 지정), tap = 여러 번 누르기, choose = 하나 고르기 */
+var FOODS=[
+{id:"tomyum",icon:"🍲",name:"똠얌꿍",country:"태국",
+ steps:[
+ {t:"pick",title:"1단계 · 냄비에 국물 재료 넣기",hint:"물부터 차례대로 넣어 보세요. (아래 순서대로 누르면 돼요)",
+  items:[["💧","물"],["🌿","레몬그라스"],["🫚","갈랑가(생강과 비슷한 뿌리)"],["🍄","버섯"]]},
+ {t:"tap",title:"2단계 · 보글보글 끓이기",hint:"버튼을 눌러 불을 올려요.",btn:"🔥 불 올리기",n:6,emoji:"♨️"},
+ {t:"pick",title:"3단계 · 새우와 양념 넣기",hint:"순서대로 눌러 주세요.",
+  items:[["🦐","새우"],["🌶️","고추"],["🐟","피시소스"],["🍋","라임즙"]]}
+ ],
+ result:"새콤하고 매콤한 똠얌꿍 완성! 🍲",
+ fact:"똠얌꿍은 새콤·매콤한 맛이 특징인 태국의 대표적인 수프로 알려져 있어요. 집마다 코코넛밀크를 넣기도 하고 넣지 않기도 해요."},
+{id:"bibim",icon:"🍚",name:"비빔밥",country:"한국",
+ steps:[
+ {t:"pick",title:"1단계 · 그릇에 담기",hint:"밥을 먼저 담고 나물을 올려요.",
+  items:[["🍚","따뜻한 밥"],["🥕","당근"],["🥬","시금치"],["🥒","애호박"],["🍳","달걀 프라이"]]},
+ {t:"pick",title:"2단계 · 양념 올리기",hint:"고추장을 올려요.",items:[["🌶️","고추장"],["🫒","참기름"]]},
+ {t:"tap",title:"3단계 · 쓱쓱 비비기",hint:"버튼을 여러 번 눌러 비벼 주세요.",btn:"🥄 비비기",n:8,emoji:"🥄"}
+ ],
+ result:"고소하고 알록달록한 비빔밥 완성! 🍚",
+ fact:"비빔밥은 밥 위에 여러 재료를 올려 비벼 먹는 한국 음식이에요. 지역마다 올리는 재료가 다양해요."},
+{id:"mandu",icon:"🥟",name:"만두",country:"중국",
+ steps:[
+ {t:"tap",title:"1단계 · 반죽 치대기",hint:"밀가루 반죽을 눌러 주세요.",btn:"👐 반죽 치대기",n:5,emoji:"⚪"},
+ {t:"choose",title:"2단계 · 속(소) 고르기",hint:"어떤 속을 넣을까요? 하나를 골라요.",
+  options:[["🐖","돼지고기 부추 소"],["🥬","채소 소"],["🦐","새우 소"]]},
+ {t:"tap",title:"3단계 · 빚어서 접기",hint:"눌러서 주름을 잡아요.",btn:"🤏 주름 잡기",n:6,emoji:"🥟"},
+ {t:"tap",title:"4단계 · 찜기에 찌기",hint:"불을 켜고 김이 올라올 때까지 눌러요.",btn:"♨️ 쪄 내기",n:5,emoji:"♨️"}
+ ],
+ result:"김이 모락모락 나는 만두 완성! 🥟",
+ fact:"만두는 중국을 비롯해 여러 나라에서 즐기는 음식이에요. 찌거나 삶거나 구워서 먹는 등 방법이 다양해요."},
+{id:"naeng",icon:"🍜",name:"평양냉면",country:"북한",
+ steps:[
+ {t:"tap",title:"1단계 · 면 삶기",hint:"끓는 물에 면을 삶아요.",btn:"🔥 면 삶기",n:5,emoji:"🍜"},
+ {t:"tap",title:"2단계 · 찬물에 헹구기",hint:"차가운 물에 여러 번 헹궈 쫄깃하게 만들어요.",btn:"🧊 찬물에 헹구기",n:4,emoji:"💧"},
+ {t:"pick",title:"3단계 · 그릇에 담고 육수 붓기",hint:"순서대로 눌러 주세요.",items:[["🍜","면"],["🥣","차가운 육수"]]},
+ {t:"pick",title:"4단계 · 고명 올리기",hint:"올리고 싶은 고명을 눌러요.",items:[["🥒","오이"],["🍐","배"],["🥩","편육"],["🥚","삶은 달걀"]]}
+ ],
+ result:"시원한 평양냉면 완성! 🍜",
+ fact:"평양냉면은 차갑게 먹는 메밀면 요리로 알려져 있어요. 먹는 사람에 따라 식초나 겨자를 곁들이기도 해요."},
+{id:"pho",icon:"🍜",name:"쌀국수",country:"베트남",
+ steps:[
+ {t:"pick",title:"1단계 · 쌀국수 면 담기",hint:"면을 먼저 담아요.",items:[["🍜","쌀국수 면"]]},
+ {t:"tap",title:"2단계 · 뜨거운 육수 붓기",hint:"국자로 육수를 부어요.",btn:"🥄 육수 붓기",n:4,emoji:"♨️"},
+ {t:"pick",title:"3단계 · 고기와 채소 올리기",hint:"순서대로 눌러 주세요.",items:[["🥩","소고기"],["🧅","양파"],["🌱","숙주"],["🌿","허브(고수·바질)"]]},
+ {t:"choose",title:"4단계 · 마지막 맛내기",hint:"무엇을 더할까요? 하나를 골라요.",
+  options:[["🍋","라임 즙 짜기"],["🌶️","고추 올리기"],["🫙","소스 곁들이기"]]}
+ ],
+ result:"따뜻하고 향긋한 쌀국수 완성! 🍜",
+ fact:"쌀국수는 쌀로 만든 면을 쓰는 베트남의 대표적인 국수 요리로 알려져 있어요. 지역마다 곁들이는 채소와 소스가 달라요."}
+];
+
+var menu=document.getElementById("menu"),stage=document.getElementById("stage");
+var doneSet={},cur=0;
+
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function renderMenu(){
+ menu.innerHTML="";
+ FOODS.forEach(function(f,i){
+  var b=el("button",(i===cur?"on ":"")+(doneSet[f.id]?"done":""),f.icon+" "+f.name);
+  b.type="button";b.onclick=function(){cur=i;start()};
+  menu.appendChild(b);
+ });
+}
+
+function start(){renderMenu();runStep(0,[])}
+
+function runStep(si,pot){
+ var f=FOODS[cur];stage.innerHTML="";
+ var h=el("h2",null,f.icon+" "+f.name);stage.appendChild(h);
+ stage.appendChild(el("div","country",f.country+" · "+(si<f.steps.length?(si+1)+" / "+f.steps.length+" 단계":"완성")));
+ if(si>=f.steps.length){finish(f,pot);return}
+ var s=f.steps[si];
+ stage.appendChild(el("div","step",s.title));
+ stage.appendChild(el("p","hint",s.hint));
+ var potEl=el("div","pot");potEl.setAttribute("aria-label","만드는 중인 그릇");
+ pot.forEach(function(p){potEl.appendChild(el("span","item",p))});
+ if(!pot.length)potEl.appendChild(el("span",null,"🥣"));
+ stage.appendChild(potEl);
+ var msg=el("div","msg","");stage.appendChild(msg);
+ if(s.t==="pick")doPick(s,si,pot,potEl,msg);
+ else if(s.t==="tap")doTap(s,si,pot,potEl,msg);
+ else doChoose(s,si,pot,potEl,msg);
+}
+
+function doPick(s,si,pot,potEl,msg){
+ var idx=0,box=el("div","opts");
+ /* 보기는 섞어서 보여 주고, 순서대로 눌러야 함 */
+ var order=s.items.map(function(_,i){return i});
+ if(order.length>1)order=order.slice(1).concat(order.slice(0,1)); /* 간단한 순서 바꿈 */
+ msg.textContent="먼저 넣을 재료를 골라 보세요.";
+ order.forEach(function(k){
+  var it=s.items[k],b=el("button",null,it[0]+" "+it[1]);b.type="button";
+  b.onclick=function(){
+   if(k===idx){
+    b.disabled=true;idx++;
+    if(potEl.firstChild&&!potEl.firstChild.classList.contains("item")&&!pot.length&&potEl.children.length===1&&potEl.firstChild.textContent==="🥣")potEl.innerHTML="";
+    var sp=el("span","item",it[0]);potEl.appendChild(sp);pot.push(it[0]);
+    msg.className="msg";
+    if(idx>=s.items.length){
+     msg.textContent="좋아요! 이 단계 완성 ✔";
+     var nx=el("button","act","다음 단계 ▶");nx.type="button";nx.onclick=function(){runStep(si+1,pot)};
+     stage.appendChild(nx);
+    }else msg.textContent=it[1]+" 넣었어요! 다음 재료를 골라요.";
+   }else{
+    b.classList.add("wrong");msg.className="msg bad";
+    msg.textContent="앗, 이건 조금 이따가 넣어요. 다른 재료를 눌러 보세요.";
+    setTimeout(function(){b.classList.remove("wrong")},500);
+   }
+  };
+  box.appendChild(b);
+ });
+ stage.insertBefore(box,msg.nextSibling);
+}
+
+function doTap(s,si,pot,potEl,msg){
+ var n=0,bar=el("div","bar"),fill=el("i");bar.appendChild(fill);
+ stage.appendChild(bar);
+ var b=el("button","act",s.btn);b.type="button";stage.appendChild(b);
+ msg.textContent="버튼을 "+s.n+"번 눌러요.";
+ b.onclick=function(){
+  n++;fill.style.width=Math.round(n/s.n*100)+"%";
+  potEl.classList.remove("shake");void potEl.offsetWidth;potEl.classList.add("shake");
+  var sp=el("span","item",s.emoji);potEl.appendChild(sp);
+  msg.textContent=n<s.n?(n+" / "+s.n+" 번 했어요!"):"다 됐어요! ✔";
+  if(n>=s.n){
+   b.disabled=true;pot.push(s.emoji);
+   var nx=el("button","act","다음 단계 ▶");nx.type="button";nx.style.marginTop="10px";
+   nx.onclick=function(){runStep(si+1,pot)};stage.appendChild(nx);
+  }
+ };
+}
+
+function doChoose(s,si,pot,potEl,msg){
+ var box=el("div","opts");msg.textContent="하나를 골라 보세요.";
+ s.options.forEach(function(o){
+  var b=el("button",null,o[0]+" "+o[1]);b.type="button";
+  b.onclick=function(){
+   Array.prototype.forEach.call(box.children,function(x){x.disabled=true});
+   potEl.appendChild(el("span","item",o[0]));pot.push(o[0]);
+   msg.textContent=o[1]+" — 좋은 선택이에요! ✔";
+   var nx=el("button","act","다음 단계 ▶");nx.type="button";nx.style.marginTop="10px";
+   nx.onclick=function(){runStep(si+1,pot)};stage.appendChild(nx);
+  };
+  box.appendChild(b);
+ });
+ stage.insertBefore(box,msg.nextSibling);
+}
+
+function finish(f,pot){
+ doneSet[f.id]=true;renderMenu();
+ var potEl=el("div","pot");pot.forEach(function(p){potEl.appendChild(el("span","item",p))});
+ stage.appendChild(potEl);
+ var r=el("div","result");
+ r.appendChild(el("h3",null,"🎉 "+f.result));
+ r.appendChild(el("p",null,f.fact));
+ stage.appendChild(r);
+ var n=Object.keys(doneSet).length;
+ var tot=el("p","hint","만든 음식: "+n+" / "+FOODS.length+(n===FOODS.length?" — 다섯 음식을 모두 만들었어요! 🏆":""));
+ tot.style.marginTop="12px";stage.appendChild(tot);
+ var a=el("button","act again","🔁 다시 만들기");a.type="button";a.onclick=function(){runStep(0,[])};stage.appendChild(a);
+ if(n<FOODS.length){
+  var nextI=-1;for(var i=1;i<=FOODS.length;i++){var j=(cur+i)%FOODS.length;if(!doneSet[FOODS[j].id]){nextI=j;break}}
+  var nb=el("button","act again","다음 음식 만들러 가기 ▶");nb.type="button";nb.style.background="#4caf6a";nb.style.borderColor="#4caf6a";
+  nb.onclick=function(){cur=nextI;start()};stage.appendChild(nb);
+ }
+}
+
+start();
+})();
+</script>
 </body>
 </html>
