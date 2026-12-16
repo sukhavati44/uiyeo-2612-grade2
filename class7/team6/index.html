@@ -42,6 +42,9 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .msg{font-weight:700;margin:10px 0 0;min-height:28px}
 .good{color:#2f6b1e}.bad{color:#a02a1a}
 .hidden{display:none}
+.alert{background:#ffe0d6;border:3px solid #a02a1a;color:#6b1608;border-radius:8px;padding:8px 12px;margin:8px 0;font-weight:700;font-size:17px}
+.snd{flex:none;width:96px;padding:4px;min-height:0;font-size:14px;background:#2a1a0e;border-color:#7a5530}
+.sfx{font-size:15px;color:#7a2a1a;font-style:italic}
 .score-list{padding-left:20px}
 .foot{color:#c9b58a;text-align:center;font-size:14px;margin:14px}
 @media (max-width:420px){body{font-size:17px}.shelf{grid-template-columns:repeat(3,1fr)}}
@@ -60,10 +63,11 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 <section id="start" class="card">
   <h2>게임 방법</h2>
   <ol>
-    <li>환자가 오면 <b>일대일로 대화</b>해서 증상을 들어요.</li>
-    <li>증상에 맞는 <b>처방 쪽지</b>를 쪽지함에서 찾아요.</li>
-    <li>쪽지에 적힌 대로 재료를 넣고 <b>만드는 방법</b>을 골라 약을 조제해요.</li>
-    <li><b>120초</b> 안에 더 많은 점수를 모으세요! 빨리 맞힐수록 보너스.</li>
+    <li>환자가 오면 <b>일대일로 대화</b>해요. 환자는 증상 이름을 말하지 않고 <b>단서</b>만 말해요. 추리해 보세요!</li>
+    <li>한 환자에게 <b>증상이 두 가지 이상</b> 겹칠 수 있어요. 증상마다 약을 따로 만들어요.</li>
+    <li>단서에 맞는 <b>처방 쪽지</b>를 쪽지함에서 찾고, 재료와 <b>만드는 방법</b>을 골라 조제해요.</li>
+    <li>잘못 처방하면 환자가 <b>합병증</b>으로 다시 찾아와요. 재방문 환자가 <b>3명 될 때마다 -100점</b>!</li>
+    <li><b>180초</b> 안에 더 많은 점수를 모으세요. 빨리 만들수록 보너스.</li>
   </ol>
   <button class="big" id="startBtn">약방 문 열기</button>
 </section>
@@ -73,13 +77,15 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
   <div class="hud">
     <div>남은 시간<b id="time">120</b></div>
     <div>점수<b id="score">0</b></div>
-    <div>맞힌 환자<b id="cured">0</b></div>
+    <div>치료<b id="cured">0</b></div>
+    <button class="snd" id="sndBtn" title="효과음 켜기/끄기">🔊 효과음<br>켬</button>
   </div>
   <div class="bar"><i id="bar"></i></div>
 
   <div class="card" id="talk">
     <h2>환자와의 대화</h2>
     <div class="patient"><div class="face" id="face">🙂</div><div><div class="who" id="who">환자</div><div id="symptomTag"></div></div></div>
+    <div class="alert hidden" id="alertBox"></div>
     <div class="bubble" id="pSay"></div>
     <div class="bubble me hidden" id="mSay"></div>
     <div class="bubble hidden" id="pSay2"></div>
@@ -120,49 +126,79 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 <script>
 (function(){
 "use strict";
-var TOTAL = 120;
+var TOTAL = 180;
 
-/* 상상의 재료 (실제 약재가 아님) */
+/* 상상 속 재료 20종 (실제 약재가 아님) */
 var ING = {
   moss:{n:"달빛이끼",e:"🌙"}, berry:{n:"붉은산열매",e:"🍒"}, water:{n:"맑은샘물",e:"💧"},
   honey:{n:"별꿀",e:"🍯"}, dust:{n:"은빛가루",e:"✨"}, petal:{n:"노란꽃잎",e:"🌼"},
   coal:{n:"숯가루",e:"⚫"}, leaf:{n:"푸른잎",e:"🍃"}, salt:{n:"눈꽃소금",e:"🧂"},
-  root:{n:"불꽃뿌리",e:"🔥"}, mush:{n:"구름버섯",e:"🍄"}, dew:{n:"이슬방울",e:"🫧"}
+  root:{n:"불꽃뿌리",e:"🔥"}, mush:{n:"구름버섯",e:"🍄"}, dew:{n:"이슬방울",e:"💠"},
+  feather:{n:"바람깃털",e:"🪶"}, shell:{n:"호박조개",e:"🐚"}, pepper:{n:"용의고추",e:"🌶️"},
+  lily:{n:"안개백합",e:"🌸"}, acorn:{n:"황금도토리",e:"🌰"}, ice:{n:"얼음수정",e:"🧊"},
+  thorn:{n:"가시선인장",e:"🌵"}, pearl:{n:"달무리구슬",e:"🔮"}
 };
 var METHODS = ["빻기","끓이기","섞기"];
 
-/* 증상별 처방 쪽지 (모두 게임 속 설정) */
+/* 증상별 처방 쪽지 + 환자가 말하는 단서 (모두 게임 속 설정, 증상 이름은 말하지 않음) */
 var RECIPES = [
-  {id:"cough", sym:"기침", who:"빵집 주인", face:"🧑‍🍳", say:"콜록콜록… 약사님, 밀가루 먼지 때문인지 목이 간질간질하고 기침이 나와요.", more:"밤새 빵 반죽을 하느라 목이 말랐나 봐요. 부드럽게 넘어가는 약이면 좋겠어요.", ing:["honey","water","petal"], m:"끓이기"},
-  {id:"head", sym:"두통", who:"견습 기사", face:"🛡️", say:"투구를 오래 썼더니 머리가 지끈지끈해요. 훈련은 해야 하는데…", more:"투구가 좀 꽉 끼는 것 같아요. 머리가 시원해지는 약이 필요해요!", ing:["leaf","salt","water"], m:"빻기"},
-  {id:"sleepy", sym:"졸림", who:"양치기", face:"🐑", say:"하암… 밤새 양을 지키느라 낮에 자꾸 졸려요. 정신이 번쩍 들게 해 주세요.", more:"양들이 도망가면 큰일이에요. 눈이 확 떠지는 약이면 좋겠어요.", ing:["root","leaf","berry"], m:"섞기"},
-  {id:"belly", sym:"배탈", who:"장터 상인", face:"🧺", say:"아이고, 장터에서 먹은 국이 이상했나… 배가 꾸르륵거려요.", more:"속이 차갑고 불편해요. 배를 편안하게 달래 주는 약을 부탁드려요.", ing:["coal","water","honey"], m:"끓이기"},
-  {id:"fever", sym:"열", who:"직조공", face:"🧵", say:"몸이 후끈후끈 뜨거워요. 이마를 짚어 보니 열이 있는 것 같아요.", more:"베틀 앞에 앉아 있으니 더 덥네요. 몸을 시원하게 식혀 주는 약이 필요해요.", ing:["moss","dew","water"], m:"섞기"},
-  {id:"tired", sym:"기운 없음", who:"대장장이", face:"🔨", say:"하루 종일 망치질을 했더니 팔에 힘이 하나도 없어요.", more:"내일도 일해야 하는데 몸이 축 처져요. 힘이 나는 약이 있을까요?", ing:["berry","honey","root"], m:"빻기"},
-  {id:"itch", sym:"가려움", who:"정원사", face:"🌿", say:"풀숲에서 일하다 왔는데 팔이 간질간질 가려워서 못 참겠어요.", more:"긁으면 더 가려워요. 가라앉혀 주는 약을 발라야 해요.", ing:["moss","mush","salt"], m:"빻기"},
-  {id:"sleepless", sym:"잠이 안 옴", who:"성문 파수꾼", face:"🗼", say:"밤마다 성문을 지키다 보니 낮에도 잠이 안 와요. 푹 자고 싶어요.", more:"눈은 피곤한데 머리가 말똥말똥해요. 마음이 편안해지는 약을 주세요.", ing:["moss","petal","dew"], m:"끓이기"},
-  {id:"bruise", sym:"멍", who:"방앗간 집 아이", face:"🧒", say:"밀가루 자루에 부딪혀서 다리에 멍이 들었어요. 아파요…", more:"파랗게 변했어요. 멍이 빨리 옅어지게 해 주세요!", ing:["mush","dust","water"], m:"섞기"},
-  {id:"voice", sym:"목소리 쉼", who:"떠돌이 악사", face:"🎻", say:"어젯밤 광장에서 너무 노래를 불렀더니 목소리가 쉬어 버렸어요.", more:"오늘 밤에도 공연이 있어요. 목이 맑아지는 약을 부탁해요!", ing:["honey","dust","leaf"], m:"끓이기"}
+  {id:"cough", sym:"기침", c1:"켁켁… 목에 뭐가 걸린 것처럼 자꾸 간질거려요.", c2:"말을 길게 하면 숨이 차고 콜록 소리가 계속 나요.", ing:["honey","water","petal"], m:"끓이기"},
+  {id:"head", sym:"두통", c1:"머릿속에서 종이 댕댕 울리는 것 같아요.", c2:"이마 양쪽이 쿵쿵 뛰고 밝은 곳이 싫어요.", ing:["leaf","salt","ice"], m:"빻기"},
+  {id:"sleepy", sym:"졸림", c1:"눈꺼풀이 자꾸 무거워져서 일에 집중이 안 돼요.", c2:"서 있는데도 고개가 꾸벅꾸벅 떨어져요.", ing:["root","leaf","pepper"], m:"섞기"},
+  {id:"belly", sym:"배탈", c1:"속에서 꾸르륵 소리가 나서 부끄러워요.", c2:"아랫배가 살살 아프고 자꾸 화장실이 생각나요.", ing:["coal","water","honey","acorn"], m:"끓이기"},
+  {id:"fever", sym:"열", c1:"몸이 난로 옆에 있는 것처럼 후끈후끈해요.", c2:"이마를 짚으면 뜨겁고 얼굴이 빨개요.", ing:["moss","dew","ice","water"], m:"섞기"},
+  {id:"tired", sym:"기운 없음", c1:"팔다리가 젖은 자루처럼 무거워요.", c2:"계단 몇 개만 올라도 주저앉고 싶어요.", ing:["berry","honey","root","acorn"], m:"빻기"},
+  {id:"itch", sym:"가려움", c1:"피부 위로 작은 벌레가 기어 다니는 것 같아요.", c2:"자꾸 긁게 되고 붉게 부풀어 올랐어요.", ing:["moss","mush","salt"], m:"빻기"},
+  {id:"sleepless", sym:"잠이 안 옴", c1:"눈은 따가운데 이불 속에서 뒤척이기만 해요.", c2:"닭이 울 때까지도 눈이 말똥말똥해요.", ing:["moss","petal","lily"], m:"끓이기"},
+  {id:"bruise", sym:"멍", c1:"어디에 부딪혔는지 피부 색이 이상해졌어요.", c2:"푸르스름하고 보랏빛인 얼룩이 퍼졌어요.", ing:["mush","dust","thorn"], m:"섞기"},
+  {id:"voice", sym:"목소리 쉼", c1:"말을 하려는데 목에서 바람 빠지는 소리만 나요.", c2:"노래하면 갈라지고 속삭이는 소리밖에 안 나와요.", ing:["honey","dust","feather"], m:"끓이기"},
+  {id:"dizzy", sym:"어지럼", c1:"세상이 빙글빙글 돌아가는 것 같아요.", c2:"일어서려면 휘청해서 벽을 짚어야 해요.", ing:["feather","pearl","water"], m:"섞기"},
+  {id:"chill", sym:"오한", c1:"이불을 덮어도 어깨가 덜덜 떨려요.", c2:"손발이 얼음장 같고 이가 딱딱 부딪혀요.", ing:["pepper","shell","root","honey"], m:"끓이기"}
 ];
+var ROLES = [
+  {who:"빵집 주인",face:"🧑‍🍳"},{who:"견습 기사",face:"🛡️"},{who:"양치기",face:"🐑"},{who:"장터 상인",face:"🧺"},
+  {who:"직조공",face:"🧵"},{who:"대장장이",face:"🔨"},{who:"정원사",face:"🌿"},{who:"성문 파수꾼",face:"🗼"},
+  {who:"방앗간 집 아이",face:"🧒"},{who:"떠돌이 악사",face:"🎻"}
+];
+/* 잘못 처방했을 때의 게임 속 상상 합병증 */
+var COMPS = ["손끝에서 반짝이 가루가 자꾸 묻어나요","귀에서 작은 종소리가 울려요","혀가 보랏빛으로 변했어요","머리카락이 꼬불꼬불해졌어요"];
+var BY_ID = {}; RECIPES.forEach(function(r){BY_ID[r.id]=r});
 
 var $ = function(id){return document.getElementById(id)};
 var st = {};
+var soundOn = true, actx = null;
 
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function ingNames(list){return list.map(function(k){return ING[k].n}).join(" + ")}
+
+/* 효과음: 파일 없이 브라우저가 만드는 짧고 낮은 음량의 비명 느낌 소리 */
+function scream(){
+  if(!soundOn) return;
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!actx) actx = new AC();
+    if(actx.state==="suspended") actx.resume();
+    var t = actx.currentTime, o = actx.createOscillator(), lfo = actx.createOscillator(),
+        lg = actx.createGain(), f = actx.createBiquadFilter(), g = actx.createGain();
+    o.type="sawtooth"; o.frequency.setValueAtTime(900,t); o.frequency.exponentialRampToValueAtTime(420,t+0.7);
+    lfo.frequency.value=14; lg.gain.value=45; lfo.connect(lg); lg.connect(o.frequency);
+    f.type="lowpass"; f.frequency.value=1800;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.05,t+0.05); g.gain.exponentialRampToValueAtTime(0.0001,t+0.75);
+    o.connect(f); f.connect(g); g.connect(actx.destination);
+    o.start(t); lfo.start(t); o.stop(t+0.8); lfo.stop(t+0.8);
+  }catch(e){}
+}
+function renderSound(){ $("sndBtn").innerHTML = soundOn ? "🔊 효과음<br>켬" : "🔇 효과음<br>끔"; }
+$("sndBtn").onclick=function(){ soundOn=!soundOn; renderSound(); if(soundOn) scream(); };
 
 function startGame(){
-  st = {left:TOTAL, score:0, cured:0, queue:[], cur:null, bowl:[], method:null, t0:0, log:[], timer:null, over:false, phase:"talk"};
+  st = {left:TOTAL, score:0, cured:0, rev:0, roles:[], pend:[], cur:null, bowl:[], method:null, tp:TOTAL, log:[], timer:null, over:false, phase:"talk"};
   $("start").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");
-  buildShelf();buildMethods();
+  buildShelf();buildMethods();renderSound();
   updateHud();
   nextPatient();
   st.timer = setInterval(tick,1000);
 }
-function tick(){
-  st.left--; updateHud();
-  if(st.left<=0){endGame()}
-}
+function tick(){ st.left--; updateHud(); if(st.left<=0){endGame()} }
 function updateHud(){
   $("time").textContent = Math.max(0,st.left);
   $("score").textContent = st.score;
@@ -170,23 +206,48 @@ function updateHud(){
   $("bar").style.width = (Math.max(0,st.left)/TOTAL*100)+"%";
 }
 
+function lines(p,key){
+  var list = p.remaining.map(function(id){return BY_ID[id][key]});
+  if(list.length===1) return list[0];
+  return list.map(function(t,i){return (i===0?"첫째, ":"둘째, ")+t}).join(" ");
+}
+
 function nextPatient(){
-  if(st.queue.length===0) st.queue = shuffle(RECIPES);
-  st.cur = st.queue.pop();
-  st.bowl = []; st.method = null; st.t0 = st.left; st.phase="talk"; st.tries=0;
-  var r = st.cur;
-  $("face").textContent = r.face;
-  $("who").textContent = r.who;
+  var due=null;
+  st.pend.forEach(function(x){x.wait--});
+  for(var i=0;i<st.pend.length;i++){ if(st.pend[i].wait<=0){due=st.pend.splice(i,1)[0];break} }
+  var ab=$("alertBox"); ab.classList.add("hidden"); ab.textContent="";
+  var p;
+  if(due){
+    p = due.pt; p.revisit=true;
+    st.rev++;
+    var msg = "🔔 합병증으로 재방문한 환자 "+st.rev+"번째!";
+    if(st.rev%3===0){ st.score=Math.max(0,st.score-100); msg += " 재방문 3명이 되어 -100점!"; updateHud(); }
+    else msg += " ("+(3-st.rev%3)+"명 더 오면 -100점)";
+    ab.textContent=msg; ab.classList.remove("hidden");
+  }else{
+    if(st.roles.length===0) st.roles = shuffle(ROLES);
+    var role = st.roles.pop();
+    var n = Math.random()<0.4 ? 2 : 1;
+    var ids = shuffle(RECIPES).slice(0,n).map(function(r){return r.id});
+    p = {who:role.who, face:role.face, remaining:ids, revisit:false, comp:null};
+  }
+  st.cur = p; st.bowl=[]; st.method=null; st.tp=st.left; st.phase="talk";
+  $("face").textContent = p.face;
+  $("who").textContent = p.who + (p.revisit?" (재방문)":"");
   $("symptomTag").textContent = "";
-  $("pSay").textContent = "“"+r.say+"”";
+  var first;
+  if(p.revisit){ first = "“약사님! 그 약을 먹고 나니 "+p.comp+"! (게임 속 상상의 합병증) 그리고 아직도… "+lines(p,"c1")+"”"; }
+  else first = "“"+lines(p,"c1")+"”";
+  $("pSay").textContent = first;
   $("mSay").classList.add("hidden");$("pSay2").classList.add("hidden");
   $("notebox").classList.add("hidden");$("bench").classList.add("hidden");
   $("msg").textContent="";$("msg").className="msg";
   renderBowl();renderMethods();
   var ch = $("choices"); ch.innerHTML="";
   var opts = [
-    "어디가 어떻게 불편하신지 더 말씀해 주세요.",
-    "증상을 알겠어요. 쪽지를 찾아볼게요!",
+    "어디가 어떻게 불편하신지 더 자세히 말씀해 주세요.",
+    "알겠어요. 쪽지를 찾아볼게요!",
     "어서 오세요. 앉아서 조금만 기다려 주세요."
   ];
   opts.forEach(function(t,i){
@@ -196,18 +257,19 @@ function nextPatient(){
   });
 }
 function answer(i,text){
-  var r = st.cur;
+  var p = st.cur;
   $("mSay").textContent = "약사: “"+text+"”";$("mSay").classList.remove("hidden");
   var p2 = $("pSay2");
-  p2.textContent = i===0 ? "“"+r.more+"”" : "“네, 잘 부탁드립니다, 약사님.”";
+  p2.textContent = i===0 ? "“"+lines(p,"c2")+"”" : "“네, 잘 부탁드립니다, 약사님.”";
   p2.classList.remove("hidden");
-  $("symptomTag").textContent = "증상: "+r.sym;
+  $("symptomTag").textContent = "불편한 곳: 약 "+p.remaining.length+"가지 (무슨 증상인지는 단서로 추리!)";
   $("choices").innerHTML="";
   var go = document.createElement("button");go.textContent="📜 쪽지함 열기";go.className="big";
   go.onclick = openNotes;$("choices").appendChild(go);
 }
 function openNotes(){
   $("choices").innerHTML="";
+  st.phase="work";
   $("notebox").classList.remove("hidden");$("bench").classList.remove("hidden");
   var tabs = $("tabs");tabs.innerHTML="";
   RECIPES.forEach(function(r){
@@ -232,7 +294,7 @@ function buildShelf(){
   Object.keys(ING).forEach(function(k){
     var b=document.createElement("button");
     b.innerHTML="<span>"+ING[k].e+"</span>"+ING[k].n;
-    b.onclick=function(){ if(st.over) return; if(st.bowl.length<6){st.bowl.push(k);renderBowl()} };
+    b.onclick=function(){ if(st.over||st.phase!=="work") return; if(st.bowl.length<6){st.bowl.push(k);renderBowl()} };
     s.appendChild(b);
   });
 }
@@ -240,58 +302,79 @@ function buildMethods(){
   var m=$("methods");m.innerHTML="";
   METHODS.forEach(function(x){
     var b=document.createElement("button");b.textContent=x;
-    b.onclick=function(){st.method=x;renderMethods()};
+    b.onclick=function(){ if(st.phase!=="work") return; st.method=x;renderMethods()};
     m.appendChild(b);
   });
 }
 function renderMethods(){
-  Array.prototype.forEach.call($("methods").children,function(b){
-    b.classList.toggle("on",b.textContent===st.method);
-  });
+  Array.prototype.forEach.call($("methods").children,function(b){ b.classList.toggle("on",b.textContent===st.method); });
 }
 function renderBowl(){
   $("bowl").textContent = st.bowl && st.bowl.length ? st.bowl.map(function(k){return ING[k].e+ING[k].n}).join("  ") : "비어 있음";
 }
-$("clearBtn").onclick=function(){ if(st.over) return; st.bowl=[];st.method=null;renderBowl();renderMethods();$("msg").textContent="";$("msg").className="msg"; };
+$("clearBtn").onclick=function(){ if(st.over||st.phase!=="work") return; st.bowl=[];st.method=null;renderBowl();renderMethods();$("msg").textContent="";$("msg").className="msg"; };
+
+function nextButton(){
+  var nb=document.createElement("button");nb.className="big";nb.textContent="다음 환자 부르기 ▶";
+  nb.onclick=function(){nextPatient();$("talk").scrollIntoView({behavior:"smooth"})};
+  $("choices").innerHTML="";$("choices").appendChild(nb);
+  nb.scrollIntoView({behavior:"smooth",block:"center"});
+}
 
 $("brewBtn").onclick=function(){
-  if(st.over||!st.cur) return;
-  var r=st.cur, msg=$("msg");
+  if(st.over||!st.cur||st.phase!=="work") return;
+  var p=st.cur, msg=$("msg");
   if(st.bowl.length===0){msg.textContent="그릇이 비어 있어요. 재료를 먼저 넣어 보세요.";msg.className="msg bad";return}
   if(!st.method){msg.textContent="만드는 방법(빻기·끓이기·섞기)을 골라 주세요.";msg.className="msg bad";return}
-  var a=st.bowl.slice().sort().join(","), b=r.ing.slice().sort().join(",");
-  var ok = a===b && st.method===r.m;
-  if(ok){
-    var used = st.t0 - st.left, bonus = used<=25?50:(used<=45?25:0);
-    var pts = 100 + bonus - st.tries*20; if(pts<30) pts=30;
-    st.score += pts; st.cured++;
-    st.log.push(r.sym+" · "+r.who+" +"+pts+"점");
+  var a=st.bowl.slice().sort().join(",");
+  var hit=-1;
+  for(var i=0;i<p.remaining.length;i++){
+    var r=BY_ID[p.remaining[i]];
+    if(r.ing.slice().sort().join(",")===a && r.m===st.method){hit=i;break}
+  }
+  if(hit>=0){
+    var r2=BY_ID[p.remaining[hit]];
+    p.remaining.splice(hit,1);
+    var used=st.tp-st.left, bonus=used<=30?50:(used<=60?25:0), pts=100+bonus;
+    st.score+=pts; st.tp=st.left;
+    st.log.push(r2.sym+" · "+p.who+(p.revisit?"(재방문)":"")+" +"+pts+"점");
     msg.className="msg good";
-    msg.textContent="✅ 성공! 환자: “고맙습니다, 약사님! 한결 나아졌어요.” (+"+pts+"점"+(bonus?" · 빠른 조제 보너스 "+bonus:"")+")";
-    updateHud();
-    st.phase="done";
-    var nb=document.createElement("button");nb.className="big";nb.textContent="다음 환자 부르기 ▶";
-    nb.onclick=function(){nb.remove();nextPatient();$("talk").scrollIntoView({behavior:"smooth"})};
-    $("choices").innerHTML="";$("choices").appendChild(nb);
-    nb.scrollIntoView({behavior:"smooth",block:"center"});
+    if(p.remaining.length===0){
+      st.cured++; st.phase="done";
+      msg.textContent="✅ 성공! 환자: “고맙습니다, 약사님! 한결 나아졌어요.” (+"+pts+"점"+(bonus?" · 빠른 조제 보너스 "+bonus:"")+")";
+      updateHud(); nextButton();
+    }else{
+      msg.textContent="✅ 한 가지 해결! (+"+pts+"점) 환자: “고마워요. 그런데 아직 불편한 곳이 "+p.remaining.length+"가지 남았어요.” 남은 단서를 다시 떠올려 보세요.";
+      st.bowl=[];st.method=null;renderBowl();renderMethods();
+      $("symptomTag").textContent="불편한 곳: 아직 "+p.remaining.length+"가지 남음";
+      $("pSay2").textContent="“"+lines(p,"c1")+"”";$("pSay2").classList.remove("hidden");
+      updateHud();
+    }
   }else{
-    st.tries++; st.score=Math.max(0,st.score-10);
-    var why = [];
-    if(a!==b) why.push("재료가 쪽지와 달라요");
-    if(st.method!==r.m) why.push("만드는 방법이 쪽지와 달라요");
+    /* 잘못 처방: 합병증, 나중에 재방문 */
+    st.score=Math.max(0,st.score-20); st.phase="done";
+    var again="";
+    if(!p.revisit){
+      p.comp = COMPS[Math.floor(Math.random()*COMPS.length)];
+      st.pend.push({pt:{who:p.who,face:p.face,remaining:p.remaining.slice(),revisit:true,comp:p.comp},wait:2});
+      again=" 이 환자는 곧 합병증으로 다시 찾아올 거예요.";
+    }else{
+      again=" 환자는 화가 나서 다른 마을 약방으로 가 버렸어요.";
+    }
+    st.log.push("처방 실패 · "+p.who+(p.revisit?"(재방문)":"")+" -20점");
     msg.className="msg bad";
-    msg.textContent="❌ 환자: “음… 뭔가 이상한데요?” ("+why.join(", ")+" · -10점) 쪽지를 다시 확인하고 그릇을 비운 뒤 다시 만들어 보세요.";
-    updateHud();
+    msg.innerHTML="❌ 환자: “으악, 약이 이상해요! 몸이 더 이상해졌어요…” (-20점)"+again+"<div class=\"sfx\">🔊 (멀리 병원 쪽에서 비명 소리가 들려요! ~아악~)</div>";
+    updateHud(); scream(); nextButton();
   }
 };
 
 function endGame(){
   st.over=true;clearInterval(st.timer);
   $("game").classList.add("hidden");$("end").classList.remove("hidden");
-  var rank = st.score>=700?"전설의 약사 🏆":st.score>=400?"솜씨 좋은 약사 🥈":st.score>=150?"견습 약사 🥉":"새내기 약사 🌱";
-  $("endText").textContent = "총점 "+st.score+"점 · 맞힌 환자 "+st.cured+"명 · "+rank;
+  var rank = st.score>=800?"전설의 약사 🏆":st.score>=450?"솜씨 좋은 약사 🥈":st.score>=150?"견습 약사 🥉":"새내기 약사 🌱";
+  $("endText").textContent = "총점 "+st.score+"점 · 치료한 환자 "+st.cured+"명 · 합병증 재방문 "+st.rev+"명 · "+rank;
   var l=$("endList");l.innerHTML="";
-  if(st.log.length===0){var li=document.createElement("li");li.textContent="이번에는 성공한 조제가 없어요. 쪽지를 잘 읽고 다시 도전해 보세요!";l.appendChild(li)}
+  if(st.log.length===0){var li=document.createElement("li");li.textContent="이번에는 기록이 없어요. 단서를 잘 읽고 다시 도전해 보세요!";l.appendChild(li)}
   st.log.forEach(function(t){var li=document.createElement("li");li.textContent=t;l.appendChild(li)});
   window.scrollTo(0,0);
 }
