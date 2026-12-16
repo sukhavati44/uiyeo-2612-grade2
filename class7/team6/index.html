@@ -3,32 +3,302 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2학년 7반 6 모둠 · 활동 안내</title>
+<title>중세 약국 (가상 게임) · 2학년 7반 6모둠</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#1d2d44;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.65}
-main{max-width:720px;margin:auto;padding:48px 22px 60px}.label{color:#3765a3;font-weight:700;font-size:16px;letter-spacing:.04em}
-h1{font-size:clamp(28px,6vw,40px);line-height:1.25;margin:8px 0 12px}.intro{font-size:18px;color:#53657c;margin:0 0 32px}
-ol{list-style:none;padding:0;margin:0;counter-reset:step}li{position:relative;padding:22px 22px 22px 76px;margin:0 0 18px;background:white;border:1px solid #dce5f0;border-radius:18px;counter-increment:step}
-li:before{content:counter(step);position:absolute;left:22px;top:24px;width:34px;height:34px;display:grid;place-items:center;background:#e7efff;color:#245ab1;border-radius:50%;font-weight:800}
-li:not(:last-child):after{content:"↓";position:absolute;left:36px;bottom:-23px;color:#7d95b3;z-index:1}
-h2{font-size:21px;margin:0 0 5px}li p{font-size:17px;color:#526176;margin:0}.note{font-size:16px;color:#526176;margin:24px 4px 0}
-@media(max-width:420px){main{padding:30px 16px}li{padding:20px 16px 20px 64px}li:before{left:16px}li:not(:last-child):after{left:30px}}
+*{box-sizing:border-box}
+body{margin:0;background:#3b2a1d;color:#2b1d12;font-family:Georgia,"Batang","Malgun Gothic",serif;line-height:1.55;font-size:18px}
+main{max-width:640px;margin:auto;padding:0 0 40px}
+.sign{background:repeating-linear-gradient(90deg,#5a3b24 0 38px,#4d3220 38px 40px);color:#f6e7c1;text-align:center;padding:22px 16px 16px;border-bottom:8px solid #2a1a0e}
+.sign h1{margin:0;font-size:clamp(28px,7vw,40px);letter-spacing:.04em}
+.sign p{margin:4px 0 0;font-size:16px;color:#e8d3a2}
+.notice{background:#fff3c4;color:#4a3410;border:3px dashed #a8741a;margin:14px;padding:12px 14px;font-size:16px;border-radius:8px}
+.card{background:#f1e2bd;background-image:linear-gradient(#f5e9c8,#ead8ab);margin:14px;padding:16px;border:4px double #7a5530;border-radius:10px;box-shadow:0 3px 0 #1f130a}
+h2{margin:0 0 8px;font-size:22px;color:#5a2f12}
+button{font:inherit;cursor:pointer;border:3px solid #5a3b24;background:#8b5a2b;color:#fff6dc;border-radius:10px;padding:12px 14px;min-height:50px;font-weight:700}
+button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
+.big{display:block;width:100%;font-size:20px;margin-top:10px}
+.hud{display:flex;gap:8px;margin:14px;position:sticky;top:0;z-index:5}
+.hud div{flex:1;background:#2a1a0e;color:#f6e7c1;border:3px solid #7a5530;border-radius:10px;padding:6px 8px;text-align:center;font-size:16px}
+.hud b{display:block;font-size:26px;color:#ffd467}
+.bar{height:10px;background:#2a1a0e;margin:0 14px;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#d99a2b;transition:width .25s linear}
+.patient{display:flex;gap:12px;align-items:center}
+.face{font-size:54px;line-height:1;background:#d9c28f;border:3px solid #7a5530;border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;flex:none}
+.who{font-weight:700;color:#5a2f12}
+.bubble{background:#fffaf0;border:3px solid #7a5530;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:19px}
+.bubble.me{background:#e5f0db;border-color:#4e7a3a}
+.choices button{display:block;width:100%;margin-top:8px;text-align:left;background:#6b4a2a}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{padding:8px 10px;min-height:44px;font-size:16px;background:#7b6a4a}
+.tabs button.on{background:#8b2a1d;border-color:#4b140c}
+.note{background:#fffbe8;border:2px solid #b89a5a;padding:12px 14px;border-radius:4px;transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.25);font-size:19px}
+.note h3{margin:0 0 6px;color:#8b2a1d}.note ul{margin:6px 0 0;padding-left:22px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shelf button{background:#e4cf9c;color:#3a2410;border-color:#8b6a3b;padding:8px 4px;font-size:15px;line-height:1.25}
+.shelf button span{display:block;font-size:30px}
+.shelf button:hover{background:#f0dfb5}
+.bowl{min-height:64px;background:#4a3a2c;border:4px solid #2a1a0e;border-radius:6px 6px 40px 40px;padding:8px 12px;color:#fff6dc;font-size:19px}
+.methods{display:flex;gap:8px;margin:10px 0}.methods button{flex:1;background:#6c7a52}.methods button.on{background:#8b2a1d;border-color:#4b140c}
+.row{display:flex;gap:8px}.row button{flex:1}
+.msg{font-weight:700;margin:10px 0 0;min-height:28px}
+.good{color:#2f6b1e}.bad{color:#a02a1a}
+.hidden{display:none}
+.score-list{padding-left:20px}
+.foot{color:#c9b58a;text-align:center;font-size:14px;margin:14px}
+@media (max-width:420px){body{font-size:17px}.shelf{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <main>
-<div class="label">2학년 7반 · 6 모둠</div>
-<h1>우리 모둠 역사 탐구</h1>
-<p class="intro">주제를 정하고, 설계하고, 결과물을 확인해요.</p>
-<ol aria-label="활동 순서">
-<li><h2>역사 주제 정하기</h2><p>궁금한 역사 주제를 자유롭게 고르고, 누구에게 무엇을 알려 줄지 이야기해요.</p></li>
-<li><h2>아이디어와 콘티 만들기</h2><p>우리 모둠 작업장에서 아이디어를 모아요. 장면마다 들어갈 내용과 순서를 정해요.</p></li>
-<li><h2>설계서 올리기</h2><p>탐구 주제·만들 것·기획 방향·장면 순서·스타일을 적어요. 기존 역사 패들렛의 2-7 6 모둠 열에 설계서 게시물 1건을 올려요.</p></li>
-<li><h2>선생님 확인 후 제작 기다리기</h2><p>선생님이 설계서를 확인하면 제작을 시작해요. 업로드만으로 자동 제작되지는 않아요.</p></li>
-<li><h2>결과물 확인하고 검수하기</h2><p>바로 이 페이지에서 결과물을 확인해요. 콘티와 같은 점·다른 점·고쳐 달라고 할 것·확정 여부를 설계서 게시물 댓글에 적어요.</p></li>
-<li><h2>한 번 수정하고 완성하기</h2><p>선생님이 전달한 검수 의견을 한 번 반영해요. 수정된 결과물을 살펴보고 모둠의 탐구를 나눠요.</p></li>
-</ol>
-<p class="note">이름·연락처 등 개인정보는 쓰지 않아요. 다른 모둠의 설계서를 베끼지 않고, 우리 모둠의 생각과 출처를 담아요.</p>
+<header class="sign">
+  <h1>🏰 중세 약국</h1>
+  <p>중세 유럽 장터 마을의 작은 약방 · 약사가 되어 보세요</p>
+</header>
+
+<div class="notice"><b>가상의 게임입니다.</b> 이 게임의 재료·약·쪽지는 모두 상상으로 만든 것이며, 실제 의약품이나 처방, 용량과는 관계없습니다. 몸이 아프면 어른에게 알리고 병원이나 약국에 가세요.</div>
+
+<!-- 시작 화면 -->
+<section id="start" class="card">
+  <h2>게임 방법</h2>
+  <ol>
+    <li>환자가 오면 <b>일대일로 대화</b>해서 증상을 들어요.</li>
+    <li>증상에 맞는 <b>처방 쪽지</b>를 쪽지함에서 찾아요.</li>
+    <li>쪽지에 적힌 대로 재료를 넣고 <b>만드는 방법</b>을 골라 약을 조제해요.</li>
+    <li><b>120초</b> 안에 더 많은 점수를 모으세요! 빨리 맞힐수록 보너스.</li>
+  </ol>
+  <button class="big" id="startBtn">약방 문 열기</button>
+</section>
+
+<!-- 게임 화면 -->
+<section id="game" class="hidden">
+  <div class="hud">
+    <div>남은 시간<b id="time">120</b></div>
+    <div>점수<b id="score">0</b></div>
+    <div>맞힌 환자<b id="cured">0</b></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+
+  <div class="card" id="talk">
+    <h2>환자와의 대화</h2>
+    <div class="patient"><div class="face" id="face">🙂</div><div><div class="who" id="who">환자</div><div id="symptomTag"></div></div></div>
+    <div class="bubble" id="pSay"></div>
+    <div class="bubble me hidden" id="mSay"></div>
+    <div class="bubble hidden" id="pSay2"></div>
+    <div class="choices" id="choices"></div>
+  </div>
+
+  <div class="card hidden" id="notebox">
+    <h2>📜 쪽지함 (증상별 처방 쪽지)</h2>
+    <p style="margin:0 0 8px;font-size:16px">환자의 증상과 같은 이름의 쪽지를 열어 보세요.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="note" id="noteView">쪽지를 골라 주세요.</div>
+  </div>
+
+  <div class="card hidden" id="bench">
+    <h2>⚗️ 조제대</h2>
+    <p style="margin:0 0 8px;font-size:16px">재료 선반 (누르면 그릇에 들어가요)</p>
+    <div class="shelf" id="shelf"></div>
+    <p style="margin:12px 0 4px;font-size:16px">그릇</p>
+    <div class="bowl" id="bowl">비어 있음</div>
+    <p style="margin:12px 0 4px;font-size:16px">만드는 방법</p>
+    <div class="methods" id="methods"></div>
+    <div class="row"><button id="clearBtn">그릇 비우기</button><button id="brewBtn">조제 완료!</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+</section>
+
+<!-- 끝 화면 -->
+<section id="end" class="card hidden">
+  <h2>🌙 약방 문 닫는 시간</h2>
+  <div class="bubble" id="endText"></div>
+  <ul class="score-list" id="endList"></ul>
+  <button class="big" id="againBtn">다시 시작</button>
+</section>
+
+<p class="foot">2학년 7반 6모둠 · 중세 약국 (가상 게임)</p>
 </main>
+
+<script>
+(function(){
+"use strict";
+var TOTAL = 120;
+
+/* 상상의 재료 (실제 약재가 아님) */
+var ING = {
+  moss:{n:"달빛이끼",e:"🌙"}, berry:{n:"붉은산열매",e:"🍒"}, water:{n:"맑은샘물",e:"💧"},
+  honey:{n:"별꿀",e:"🍯"}, dust:{n:"은빛가루",e:"✨"}, petal:{n:"노란꽃잎",e:"🌼"},
+  coal:{n:"숯가루",e:"⚫"}, leaf:{n:"푸른잎",e:"🍃"}, salt:{n:"눈꽃소금",e:"🧂"},
+  root:{n:"불꽃뿌리",e:"🔥"}, mush:{n:"구름버섯",e:"🍄"}, dew:{n:"이슬방울",e:"🫧"}
+};
+var METHODS = ["빻기","끓이기","섞기"];
+
+/* 증상별 처방 쪽지 (모두 게임 속 설정) */
+var RECIPES = [
+  {id:"cough", sym:"기침", who:"빵집 주인", face:"🧑‍🍳", say:"콜록콜록… 약사님, 밀가루 먼지 때문인지 목이 간질간질하고 기침이 나와요.", more:"밤새 빵 반죽을 하느라 목이 말랐나 봐요. 부드럽게 넘어가는 약이면 좋겠어요.", ing:["honey","water","petal"], m:"끓이기"},
+  {id:"head", sym:"두통", who:"견습 기사", face:"🛡️", say:"투구를 오래 썼더니 머리가 지끈지끈해요. 훈련은 해야 하는데…", more:"투구가 좀 꽉 끼는 것 같아요. 머리가 시원해지는 약이 필요해요!", ing:["leaf","salt","water"], m:"빻기"},
+  {id:"sleepy", sym:"졸림", who:"양치기", face:"🐑", say:"하암… 밤새 양을 지키느라 낮에 자꾸 졸려요. 정신이 번쩍 들게 해 주세요.", more:"양들이 도망가면 큰일이에요. 눈이 확 떠지는 약이면 좋겠어요.", ing:["root","leaf","berry"], m:"섞기"},
+  {id:"belly", sym:"배탈", who:"장터 상인", face:"🧺", say:"아이고, 장터에서 먹은 국이 이상했나… 배가 꾸르륵거려요.", more:"속이 차갑고 불편해요. 배를 편안하게 달래 주는 약을 부탁드려요.", ing:["coal","water","honey"], m:"끓이기"},
+  {id:"fever", sym:"열", who:"직조공", face:"🧵", say:"몸이 후끈후끈 뜨거워요. 이마를 짚어 보니 열이 있는 것 같아요.", more:"베틀 앞에 앉아 있으니 더 덥네요. 몸을 시원하게 식혀 주는 약이 필요해요.", ing:["moss","dew","water"], m:"섞기"},
+  {id:"tired", sym:"기운 없음", who:"대장장이", face:"🔨", say:"하루 종일 망치질을 했더니 팔에 힘이 하나도 없어요.", more:"내일도 일해야 하는데 몸이 축 처져요. 힘이 나는 약이 있을까요?", ing:["berry","honey","root"], m:"빻기"},
+  {id:"itch", sym:"가려움", who:"정원사", face:"🌿", say:"풀숲에서 일하다 왔는데 팔이 간질간질 가려워서 못 참겠어요.", more:"긁으면 더 가려워요. 가라앉혀 주는 약을 발라야 해요.", ing:["moss","mush","salt"], m:"빻기"},
+  {id:"sleepless", sym:"잠이 안 옴", who:"성문 파수꾼", face:"🗼", say:"밤마다 성문을 지키다 보니 낮에도 잠이 안 와요. 푹 자고 싶어요.", more:"눈은 피곤한데 머리가 말똥말똥해요. 마음이 편안해지는 약을 주세요.", ing:["moss","petal","dew"], m:"끓이기"},
+  {id:"bruise", sym:"멍", who:"방앗간 집 아이", face:"🧒", say:"밀가루 자루에 부딪혀서 다리에 멍이 들었어요. 아파요…", more:"파랗게 변했어요. 멍이 빨리 옅어지게 해 주세요!", ing:["mush","dust","water"], m:"섞기"},
+  {id:"voice", sym:"목소리 쉼", who:"떠돌이 악사", face:"🎻", say:"어젯밤 광장에서 너무 노래를 불렀더니 목소리가 쉬어 버렸어요.", more:"오늘 밤에도 공연이 있어요. 목이 맑아지는 약을 부탁해요!", ing:["honey","dust","leaf"], m:"끓이기"}
+];
+
+var $ = function(id){return document.getElementById(id)};
+var st = {};
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function ingNames(list){return list.map(function(k){return ING[k].n}).join(" + ")}
+
+function startGame(){
+  st = {left:TOTAL, score:0, cured:0, queue:[], cur:null, bowl:[], method:null, t0:0, log:[], timer:null, over:false, phase:"talk"};
+  $("start").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");
+  buildShelf();buildMethods();
+  updateHud();
+  nextPatient();
+  st.timer = setInterval(tick,1000);
+}
+function tick(){
+  st.left--; updateHud();
+  if(st.left<=0){endGame()}
+}
+function updateHud(){
+  $("time").textContent = Math.max(0,st.left);
+  $("score").textContent = st.score;
+  $("cured").textContent = st.cured;
+  $("bar").style.width = (Math.max(0,st.left)/TOTAL*100)+"%";
+}
+
+function nextPatient(){
+  if(st.queue.length===0) st.queue = shuffle(RECIPES);
+  st.cur = st.queue.pop();
+  st.bowl = []; st.method = null; st.t0 = st.left; st.phase="talk"; st.tries=0;
+  var r = st.cur;
+  $("face").textContent = r.face;
+  $("who").textContent = r.who;
+  $("symptomTag").textContent = "";
+  $("pSay").textContent = "“"+r.say+"”";
+  $("mSay").classList.add("hidden");$("pSay2").classList.add("hidden");
+  $("notebox").classList.add("hidden");$("bench").classList.add("hidden");
+  $("msg").textContent="";$("msg").className="msg";
+  renderBowl();renderMethods();
+  var ch = $("choices"); ch.innerHTML="";
+  var opts = [
+    "어디가 어떻게 불편하신지 더 말씀해 주세요.",
+    "증상을 알겠어요. 쪽지를 찾아볼게요!",
+    "어서 오세요. 앉아서 조금만 기다려 주세요."
+  ];
+  opts.forEach(function(t,i){
+    var b = document.createElement("button");b.textContent = "💬 "+t;
+    b.onclick = function(){ answer(i,t) };
+    ch.appendChild(b);
+  });
+}
+function answer(i,text){
+  var r = st.cur;
+  $("mSay").textContent = "약사: “"+text+"”";$("mSay").classList.remove("hidden");
+  var p2 = $("pSay2");
+  p2.textContent = i===0 ? "“"+r.more+"”" : "“네, 잘 부탁드립니다, 약사님.”";
+  p2.classList.remove("hidden");
+  $("symptomTag").textContent = "증상: "+r.sym;
+  $("choices").innerHTML="";
+  var go = document.createElement("button");go.textContent="📜 쪽지함 열기";go.className="big";
+  go.onclick = openNotes;$("choices").appendChild(go);
+}
+function openNotes(){
+  $("choices").innerHTML="";
+  $("notebox").classList.remove("hidden");$("bench").classList.remove("hidden");
+  var tabs = $("tabs");tabs.innerHTML="";
+  RECIPES.forEach(function(r){
+    var b = document.createElement("button");b.textContent = r.sym;
+    b.onclick = function(){showNote(r,b)};
+    tabs.appendChild(b);
+  });
+  $("noteView").innerHTML = "쪽지를 골라 주세요.";
+  $("notebox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showNote(r,btn){
+  Array.prototype.forEach.call($("tabs").children,function(x){x.classList.remove("on")});
+  btn.classList.add("on");
+  var html = "<h3>📜 "+r.sym+" 쪽지</h3>재료:<ul>";
+  r.ing.forEach(function(k){html += "<li>"+ING[k].e+" "+ING[k].n+"</li>"});
+  html += "</ul>방법: <b>"+r.m+"</b><br><small>(상상 속 재료입니다)</small>";
+  $("noteView").innerHTML = html;
+}
+
+function buildShelf(){
+  var s=$("shelf");s.innerHTML="";
+  Object.keys(ING).forEach(function(k){
+    var b=document.createElement("button");
+    b.innerHTML="<span>"+ING[k].e+"</span>"+ING[k].n;
+    b.onclick=function(){ if(st.over) return; if(st.bowl.length<6){st.bowl.push(k);renderBowl()} };
+    s.appendChild(b);
+  });
+}
+function buildMethods(){
+  var m=$("methods");m.innerHTML="";
+  METHODS.forEach(function(x){
+    var b=document.createElement("button");b.textContent=x;
+    b.onclick=function(){st.method=x;renderMethods()};
+    m.appendChild(b);
+  });
+}
+function renderMethods(){
+  Array.prototype.forEach.call($("methods").children,function(b){
+    b.classList.toggle("on",b.textContent===st.method);
+  });
+}
+function renderBowl(){
+  $("bowl").textContent = st.bowl && st.bowl.length ? st.bowl.map(function(k){return ING[k].e+ING[k].n}).join("  ") : "비어 있음";
+}
+$("clearBtn").onclick=function(){ if(st.over) return; st.bowl=[];st.method=null;renderBowl();renderMethods();$("msg").textContent="";$("msg").className="msg"; };
+
+$("brewBtn").onclick=function(){
+  if(st.over||!st.cur) return;
+  var r=st.cur, msg=$("msg");
+  if(st.bowl.length===0){msg.textContent="그릇이 비어 있어요. 재료를 먼저 넣어 보세요.";msg.className="msg bad";return}
+  if(!st.method){msg.textContent="만드는 방법(빻기·끓이기·섞기)을 골라 주세요.";msg.className="msg bad";return}
+  var a=st.bowl.slice().sort().join(","), b=r.ing.slice().sort().join(",");
+  var ok = a===b && st.method===r.m;
+  if(ok){
+    var used = st.t0 - st.left, bonus = used<=25?50:(used<=45?25:0);
+    var pts = 100 + bonus - st.tries*20; if(pts<30) pts=30;
+    st.score += pts; st.cured++;
+    st.log.push(r.sym+" · "+r.who+" +"+pts+"점");
+    msg.className="msg good";
+    msg.textContent="✅ 성공! 환자: “고맙습니다, 약사님! 한결 나아졌어요.” (+"+pts+"점"+(bonus?" · 빠른 조제 보너스 "+bonus:"")+")";
+    updateHud();
+    st.phase="done";
+    var nb=document.createElement("button");nb.className="big";nb.textContent="다음 환자 부르기 ▶";
+    nb.onclick=function(){nb.remove();nextPatient();$("talk").scrollIntoView({behavior:"smooth"})};
+    $("choices").innerHTML="";$("choices").appendChild(nb);
+    nb.scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
+    st.tries++; st.score=Math.max(0,st.score-10);
+    var why = [];
+    if(a!==b) why.push("재료가 쪽지와 달라요");
+    if(st.method!==r.m) why.push("만드는 방법이 쪽지와 달라요");
+    msg.className="msg bad";
+    msg.textContent="❌ 환자: “음… 뭔가 이상한데요?” ("+why.join(", ")+" · -10점) 쪽지를 다시 확인하고 그릇을 비운 뒤 다시 만들어 보세요.";
+    updateHud();
+  }
+};
+
+function endGame(){
+  st.over=true;clearInterval(st.timer);
+  $("game").classList.add("hidden");$("end").classList.remove("hidden");
+  var rank = st.score>=700?"전설의 약사 🏆":st.score>=400?"솜씨 좋은 약사 🥈":st.score>=150?"견습 약사 🥉":"새내기 약사 🌱";
+  $("endText").textContent = "총점 "+st.score+"점 · 맞힌 환자 "+st.cured+"명 · "+rank;
+  var l=$("endList");l.innerHTML="";
+  if(st.log.length===0){var li=document.createElement("li");li.textContent="이번에는 성공한 조제가 없어요. 쪽지를 잘 읽고 다시 도전해 보세요!";l.appendChild(li)}
+  st.log.forEach(function(t){var li=document.createElement("li");li.textContent=t;l.appendChild(li)});
+  window.scrollTo(0,0);
+}
+
+$("startBtn").onclick=startGame;
+$("againBtn").onclick=startGame;
+})();
+</script>
 </body>
 </html>
