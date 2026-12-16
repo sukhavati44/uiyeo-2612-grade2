@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;background:#16213e;color:#f4efe2;font-family:system-ui,"Malgun Gothic",sans-serif;font-size:18px;line-height:1.7}
+.hero{background:linear-gradient(#1f3f8f,#16213e);text-align:center;padding:32px 20px 24px;border-bottom:4px solid #d9b24c}
+.tag{color:#d9b24c;font-weight:700;margin:0 0 8px;font-size:16px}
+h1{font-family:Georgia,"Batang",serif;font-size:clamp(30px,8vw,44px);line-height:1.25;margin:0 0 12px;color:#f6e2a0}
+.lead{margin:0 auto 18px;max-width:520px}
+.portrait{width:min(240px,70%);height:auto;border:4px solid #d9b24c;border-radius:6px;box-shadow:0 6px 20px #0008}
+.cap{font-size:14px;color:#c9c2b0;margin:8px auto 0;max-width:420px}
+main{max-width:640px;margin:0 auto;padding:20px 18px 40px}
+.steps{margin-bottom:14px;font-size:15px;color:#d9b24c}
+.bar{height:8px;background:#2b3a66;border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:20%;background:#d9b24c;transition:width .3s}
+.scene{background:#1d2b52;border:2px solid #d9b24c;border-radius:12px;padding:22px 18px}
+h2{font-family:Georgia,"Batang",serif;color:#f6e2a0;font-size:24px;line-height:1.35;margin:0 0 12px}
+h3{color:#f6e2a0;margin:0 0 6px}
+.choices{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:52px;padding:12px 16px}
+.choice{background:#2b3a66;color:#f4efe2;border:2px solid #d9b24c;text-align:left}
+.choice:hover,.choice:focus-visible{background:#3a4c85}
+.choice.done{background:#3d4a2a;border-color:#9bd26b}
+.choice.right{background:#2f6b3a;border-color:#9bd26b}
+.choice.wrong{background:#6b2f35;border-color:#e08a93}
+.next{display:block;width:100%;background:#d9b24c;color:#1a1a2e;border:0;font-weight:700;margin-top:16px}
+.result{background:#16213e;border-left:5px solid #d9b24c;border-radius:6px;padding:12px 14px;margin:12px 0}
+.fiction{background:#7b1e2b;border-radius:8px;padding:10px 12px}
+.note,.hint{font-size:15px;color:#c9c2b0}
+.sum{padding-left:20px}
+[hidden]{display:none!important}
+footer{text-align:center;color:#8f98b5;font-size:14px;padding:16px 0 30px}
