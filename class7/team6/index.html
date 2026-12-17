@@ -46,6 +46,9 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .sfx{font-size:15px;color:#7a2a1a;font-style:italic}
 .score-list{padding-left:20px}
 .srcbox{font-size:15px}.srcbox li{margin-bottom:4px}.srcbox a{color:#2a5a7a;word-break:break-all}
+.modeinfo{margin:4px 0 8px;font-size:15px;color:#5a4a2a}
+.hint{background:#e5f0db;border:3px solid #4e7a3a;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:16px}
+.plant.off{opacity:.4}
 .foot{color:#c9b58a;text-align:center;font-size:14px;margin:14px}
 </style>
 </head>
@@ -62,13 +65,17 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 <section id="start" class="card">
   <h2>게임 방법</h2>
   <ol>
-    <li>환자가 오면 <b>일대일로 대화</b>해요. 환자는 증상 이름을 말하지 않고 <b>단서</b>만 말해요. 추리해 보세요!</li>
+    <li>(보통 모드) 환자가 오면 <b>일대일로 대화</b>해요. 환자는 증상 이름을 말하지 않고 <b>단서</b>만 말해요. 추리해 보세요!</li>
     <li>한 환자에게 <b>증상이 두 가지 이상</b> 겹칠 수 있어요. 증상마다 약을 따로 골라요.</li>
     <li>약 선반의 <b>실제 약용 식물</b> 카드마다 이름·학명·기능 설명이 있어요. 단서에 맞는 약을 골라 조제해요.</li>
     <li>잘못 고르면 환자가 <b>합병증</b>(게임 속 상상)으로 다시 찾아와요. 재방문 환자가 <b>3명 될 때마다 -100점</b>!</li>
-    <li><b>180초</b> 안에 더 많은 점수를 모으세요. 빨리 고를수록 보너스.</li>
+    <li><b>180초</b>(쉬움 모드는 240초) 안에 더 많은 점수를 모으세요. 빨리 고를수록 보너스.</li>
   </ol>
-  <button class="big" id="startBtn">약방 문 열기</button>
+  <p style="margin:10px 0 0"><b>난이도를 골라요</b></p>
+  <button class="big" id="easyBtn" style="background:#4e7a3a">🌱 쉬움 모드 (처음이라면 추천)</button>
+  <p class="modeinfo">환자는 한 번에 증상 하나, 약 후보는 4가지만 나와요. 증상 이름과 단서를 모두 알려 주고, 틀려도 다시 고를 수 있어요. 시간은 240초.</p>
+  <button class="big" id="startBtn">⚔️ 보통 모드 (기존 게임)</button>
+  <p class="modeinfo">증상 이름 없이 단서만 나오고, 14가지 약 중에서 골라요. 증상이 두 개 겹칠 수 있고, 틀리면 합병증으로 재방문해요. 시간은 180초.</p>
 </section>
 
 <!-- 게임 화면 -->
@@ -93,6 +100,7 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 
   <div class="card hidden" id="bench">
     <h2>🌿 약 선반 (실제 약용 식물)</h2>
+    <div class="hint hidden" id="easyHint"></div>
     <p style="margin:0 0 10px;font-size:15px">카드 아래의 설명을 읽고, 환자의 단서에 맞는 약을 골라요. 약 하나를 골라 조제해요.</p>
     <div id="shelf"></div>
     <p style="margin:12px 0 4px;font-size:16px">고른 약</p>
@@ -107,7 +115,8 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
   <h2>🌙 약방 문 닫는 시간</h2>
   <div class="bubble" id="endText"></div>
   <ul class="score-list" id="endList"></ul>
-  <button class="big" id="againBtn">다시 시작</button>
+  <button class="big" id="againBtn">같은 난이도로 다시 시작</button>
+  <button class="big" id="menuBtn" style="background:#6b4a2a">난이도 다시 고르기</button>
 </section>
 
 <section class="card srcbox">
@@ -123,6 +132,7 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 (function(){
 "use strict";
 var TOTAL = 180;
+var EASY_TOTAL = 240;
 var EMA = "https://www.ema.europa.eu/en/medicines/herbal/";
 
 /* 실제 약용 식물 14종: 일반명·학명·전통적 쓰임(EMA 요약)과 게임 효과(게임 설정)를 분리해서 표시 */
@@ -202,10 +212,12 @@ function buildSources(){
   });
 }
 
-function startGame(){
-  st = {left:TOTAL, score:0, cured:0, rev:0, roles:[], pend:[], cur:null, pick:null, tp:TOTAL, log:[], timer:null, over:false, phase:"talk"};
+function startGame(mode){
+  mode = mode==="easy" ? "easy" : "normal";
+  var tt = mode==="easy" ? EASY_TOTAL : TOTAL;
+  st = {mode:mode, total:tt, tries:0, left:tt, score:0, cured:0, rev:0, roles:[], pend:[], cur:null, pick:null, tp:tt, log:[], timer:null, over:false, phase:"talk"};
   $("start").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");
-  buildShelf();renderSound();
+  renderSound();
   updateHud();
   nextPatient();
   st.timer = setInterval(tick,1000);
@@ -215,7 +227,7 @@ function updateHud(){
   $("time").textContent = Math.max(0,st.left);
   $("score").textContent = st.score;
   $("cured").textContent = st.cured;
-  $("bar").style.width = (Math.max(0,st.left)/TOTAL*100)+"%";
+  $("bar").style.width = (Math.max(0,st.left)/st.total*100)+"%";
 }
 
 function lines(p,key){
@@ -240,22 +252,26 @@ function nextPatient(){
   }else{
     if(st.roles.length===0) st.roles = shuffle(ROLES);
     var role = st.roles.pop();
-    var n = Math.random()<0.4 ? 2 : 1;
+    var n = (st.mode==="normal" && Math.random()<0.4) ? 2 : 1;
     var ids = shuffle(SYMS).slice(0,n).map(function(s){return s.id});
     p = {who:role.who, face:role.face, remaining:ids, revisit:false, comp:null};
   }
-  st.cur = p; st.pick=null; st.tp=st.left; st.phase="talk";
+  st.cur = p; st.pick=null; st.tp=st.left; st.phase="talk"; st.tries=0;
+  buildShelf(candidates(p));
   $("face").textContent = p.face;
   $("who").textContent = p.who + (p.revisit?" (재방문)":"");
-  $("symptomTag").textContent = "";
+  $("symptomTag").textContent = st.mode==="easy" ? "쉬운 힌트 · 증상: "+SBY[p.remaining[0]].sym : "";
   var first;
   if(p.revisit){ first = "“약사님! 그 약을 먹고 나니 "+p.comp+"! (게임 속 상상의 합병증) 그리고 아직도… "+lines(p,"c1")+"”"; }
+  else if(st.mode==="easy") first = "“"+lines(p,"c1")+" "+lines(p,"c2")+"”";
   else first = "“"+lines(p,"c1")+"”";
   $("pSay").textContent = first;
   $("mSay").classList.add("hidden");$("pSay2").classList.add("hidden");
   $("bench").classList.add("hidden");
   $("msg").textContent="";$("msg").className="msg";
   renderBowl();
+  var eh=$("easyHint");
+  if(st.mode==="easy"){eh.textContent="💡 쉬움 힌트: 카드 4장 중, \""+SBY[p.remaining[0]].sym+"\" 단서에 잘 맞는다고 적힌 🎮 게임 효과를 찾아요. 틀려도 다시 고를 수 있어요!";eh.classList.remove("hidden")}else eh.classList.add("hidden");
   var ch = $("choices"); ch.innerHTML="";
   var opts = [
     "어디가 어떻게 불편하신지 더 자세히 말씀해 주세요.",
@@ -274,7 +290,7 @@ function answer(i,text){
   var p2 = $("pSay2");
   p2.textContent = i===0 ? "“"+lines(p,"c2")+"”" : "“네, 잘 부탁드립니다, 약사님.”";
   p2.classList.remove("hidden");
-  $("symptomTag").textContent = "불편한 곳: 약 "+p.remaining.length+"가지 (무슨 증상인지는 단서로 추리!)";
+  if(st.mode==="normal") $("symptomTag").textContent = "불편한 곳: 약 "+p.remaining.length+"가지 (무슨 증상인지는 단서로 추리!)";
   $("choices").innerHTML="";
   var go = document.createElement("button");go.textContent="🌿 약 선반 열기";go.className="big";
   go.onclick = openShelf;$("choices").appendChild(go);
@@ -286,9 +302,16 @@ function openShelf(){
   $("bench").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function buildShelf(){
+function candidates(p){
+  if(st.mode!=="easy") return PLANTS;
+  var sym=p.remaining[0];
+  var good=shuffle(PLANTS.filter(function(x){return x.fx.indexOf(sym)>=0}))[0];
+  var decoys=shuffle(PLANTS.filter(function(x){return x.fx.indexOf(sym)<0})).slice(0,3);
+  return shuffle([good].concat(decoys));
+}
+function buildShelf(list){
   var s=$("shelf");s.innerHTML="";
-  PLANTS.forEach(function(p){
+  (list||PLANTS).forEach(function(p){
     var d=document.createElement("div");d.className="plant";d.id="pl_"+p.id;
     d.innerHTML =
       "<h3><span>"+p.e+"</span>"+esc(p.n)+"</h3>"+
@@ -327,7 +350,7 @@ $("brewBtn").onclick=function(){
   if(hit>=0){
     var sym=SBY[p.remaining[hit]];
     p.remaining.splice(hit,1);
-    var used=st.tp-st.left, bonus=used<=30?50:(used<=60?25:0), pts=100+bonus;
+    var used=st.tp-st.left, bonus=used<=30?50:(used<=60?25:0), pts=Math.max(30,100+bonus-(st.mode==="easy"?st.tries*20:0));
     st.score+=pts; st.tp=st.left;
     st.log.push(sym.sym+" · "+p.who+(p.revisit?"(재방문)":"")+" · "+plant.n+" +"+pts+"점");
     msg.className="msg good";
@@ -342,6 +365,11 @@ $("brewBtn").onclick=function(){
       $("pSay2").textContent="“"+lines(p,"c1")+"”";$("pSay2").classList.remove("hidden");
       updateHud();
     }
+  }else if(st.mode==="easy"){
+    st.tries++; st.pick=null; renderBowl();
+    var el=$("pl_"+plant.id); if(el){el.classList.add("off");el.querySelector("button").disabled=true}
+    msg.className="msg bad";
+    msg.textContent="🙂 환자: “음, 이 약은 제 증상과 조금 달라요. 다시 골라 주세요!” (감점 없이 다시 도전, 정답 점수만 조금 줄어요) 힌트: \""+SBY[p.remaining[0]].sym+"\" 단서와 🎮 게임 효과를 비교해 보세요.";
   }else{
     /* 잘못 골랐을 때: 게임 속 합병증, 나중에 재방문 */
     st.score=Math.max(0,st.score-20); st.phase="done";
@@ -372,8 +400,11 @@ function endGame(){
 }
 
 buildSources();
-$("startBtn").onclick=startGame;
-$("againBtn").onclick=startGame;
+var lastMode="normal";
+$("startBtn").onclick=function(){lastMode="normal";startGame("normal")};
+$("easyBtn").onclick=function(){lastMode="easy";startGame("easy")};
+$("againBtn").onclick=function(){startGame(lastMode)};
+$("menuBtn").onclick=function(){$("end").classList.add("hidden");$("start").classList.remove("hidden");window.scrollTo(0,0)};
 })();
 </script>
 </body>
