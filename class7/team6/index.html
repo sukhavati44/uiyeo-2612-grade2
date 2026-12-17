@@ -24,31 +24,27 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .patient{display:flex;gap:12px;align-items:center}
 .face{font-size:54px;line-height:1;background:#d9c28f;border:3px solid #7a5530;border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;flex:none}
 .who{font-weight:700;color:#5a2f12}
+.symkw{font-size:20px;margin-top:2px}
+.symkw span,.kw span{display:inline-block;background:#ffe9a8;border:2px solid #b8861a;border-radius:16px;padding:2px 10px;margin:0 4px 4px 0;font-weight:700;color:#5a3a08}
 .bubble{background:#fffaf0;border:3px solid #7a5530;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:19px}
-.bubble.me{background:#e5f0db;border-color:#4e7a3a}
-.choices button{display:block;width:100%;margin-top:8px;text-align:left;background:#6b4a2a}
-.plant{background:#fffbe8;border:2px solid #b89a5a;border-radius:8px;padding:12px 14px;margin:0 0 10px;font-size:16px}
+.hint{background:#e5f0db;border:3px solid #4e7a3a;border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:16px}
+.plant{background:#fffbe8;border:2px solid #b89a5a;border-radius:8px;padding:10px 14px;margin:0 0 10px;font-size:16px}
 .plant.sel{border-color:#8b2a1d;background:#fff0d6;box-shadow:0 0 0 3px #8b2a1d}
-.plant h3{margin:0;font-size:20px;color:#5a2f12}.plant h3 span{font-size:26px;margin-right:4px}
-.plant .sci{font-style:italic;color:#6a5a3a;font-size:15px;margin:0 0 6px}
-.plant p{margin:6px 0}
-.plant .hist b{color:#2a5a7a}.plant .fx b{color:#8b2a1d}
-.plant .src{font-size:14px;color:#6a5a3a}
-.plant .src a{color:#2a5a7a}
+.plant.off{opacity:.4}
+.plant h3{margin:0;font-size:21px;color:#5a2f12}.plant h3 span{font-size:26px;margin-right:4px}
+.kw{margin:6px 0 2px;font-size:18px}
 .plant button{width:100%;margin-top:6px;background:#6c7a52}
+.plant details{margin-top:6px;font-size:14px;color:#4a3a22}
+.plant summary{cursor:pointer;color:#2a5a7a;font-weight:700;padding:4px 0}
+.plant details p{margin:4px 0}
+.plant a{color:#2a5a7a}
 .bowl{min-height:56px;background:#4a3a2c;border:4px solid #2a1a0e;border-radius:6px 6px 40px 40px;padding:8px 12px;color:#fff6dc;font-size:19px;margin:6px 0}
 .row{display:flex;gap:8px}.row button{flex:1}
 .msg{font-weight:700;margin:10px 0 0;min-height:28px}
 .good{color:#2f6b1e}.bad{color:#a02a1a}
 .hidden{display:none}
-.alert{background:#ffe0d6;border:3px solid #a02a1a;color:#6b1608;border-radius:8px;padding:8px 12px;margin:8px 0;font-weight:700;font-size:17px}
-.snd{flex:none;width:96px;padding:4px;min-height:0;font-size:14px;background:#2a1a0e;border-color:#7a5530}
-.sfx{font-size:15px;color:#7a2a1a;font-style:italic}
 .score-list{padding-left:20px}
-.srcbox{font-size:15px}.srcbox li{margin-bottom:4px}.srcbox a{color:#2a5a7a;word-break:break-all}
-.modeinfo{margin:4px 0 8px;font-size:15px;color:#5a4a2a}
-.hint{background:#e5f0db;border:3px solid #4e7a3a;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:16px}
-.plant.off{opacity:.4}
+.srcbox{font-size:15px}
 .foot{color:#c9b58a;text-align:center;font-size:14px;margin:14px}
 </style>
 </head>
@@ -59,49 +55,39 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
   <p>중세 유럽 장터 마을의 작은 약방 · 약사가 되어 보세요</p>
 </header>
 
-<div class="notice"><b>가상의 게임입니다.</b> 증상과 환자는 모두 상상이고, 약초의 "전통적 쓰임"은 유럽의약품청(EMA)의 요약 자료를 참고한 <b>소개</b>일 뿐 의학적 조언이 아닙니다. 이 게임에는 복용법·용량·만드는 법이 없습니다. 몸이 아프면 어른에게 알리고 병원이나 약국에 가세요.</div>
+<div class="notice"><b>가상의 게임입니다.</b> 환자와 증상은 모두 상상이에요. 약 카드의 낱말은 게임용이고, 의학적 조언이 아니에요. 몸이 아프면 어른에게 알리고 병원이나 약국에 가세요.</div>
 
 <!-- 시작 화면 -->
 <section id="start" class="card">
   <h2>게임 방법</h2>
   <ol>
-    <li>(보통 모드) 환자가 오면 <b>일대일로 대화</b>해요. 환자는 증상 이름을 말하지 않고 <b>단서</b>만 말해요. 추리해 보세요!</li>
-    <li>한 환자에게 <b>증상이 두 가지 이상</b> 겹칠 수 있어요. 증상마다 약을 따로 골라요.</li>
-    <li>약 선반의 <b>실제 약용 식물</b> 카드마다 이름·학명·기능 설명이 있어요. 단서에 맞는 약을 골라 조제해요.</li>
-    <li>잘못 고르면 환자가 <b>합병증</b>(게임 속 상상)으로 다시 찾아와요. 재방문 환자가 <b>3명 될 때마다 -100점</b>!</li>
-    <li><b>180초</b>(쉬움 모드는 240초) 안에 더 많은 점수를 모으세요. 빨리 고를수록 보너스.</li>
+    <li>환자의 말을 듣고 <b>🔑 증상 낱말</b>을 확인해요.</li>
+    <li>약 선반에서 <b>같은 🔑 낱말</b>이 적힌 약을 골라요.</li>
+    <li>틀려도 괜찮아요. <b>다시 고르면</b> 돼요!</li>
+    <li><b>240초</b> 안에 환자를 많이 도와요. 빠를수록 보너스!</li>
   </ol>
-  <p style="margin:10px 0 0"><b>난이도를 골라요</b></p>
-  <button class="big" id="easyBtn" style="background:#4e7a3a">🌱 쉬움 모드 (처음이라면 추천)</button>
-  <p class="modeinfo">환자는 한 번에 증상 하나, 약 후보는 4가지만 나와요. 증상 이름과 단서를 모두 알려 주고, 틀려도 다시 고를 수 있어요. 시간은 240초.</p>
-  <button class="big" id="startBtn">⚔️ 보통 모드 (기존 게임)</button>
-  <p class="modeinfo">증상 이름 없이 단서만 나오고, 14가지 약 중에서 골라요. 증상이 두 개 겹칠 수 있고, 틀리면 합병증으로 재방문해요. 시간은 180초.</p>
+  <button class="big" id="startBtn">약방 문 열기</button>
 </section>
 
 <!-- 게임 화면 -->
 <section id="game" class="hidden">
   <div class="hud">
-    <div>시간<b id="time">180</b></div>
+    <div>시간<b id="time">240</b></div>
     <div>점수<b id="score">0</b></div>
-    <div>치료<b id="cured">0</b></div>
-    <button class="snd" id="sndBtn" title="효과음 켜기/끄기">🔊 효과음<br>켬</button>
+    <div>도운 환자<b id="cured">0</b></div>
   </div>
   <div class="bar"><i id="bar"></i></div>
 
   <div class="card" id="talk">
-    <h2>환자와의 대화</h2>
-    <div class="patient"><div class="face" id="face">🙂</div><div><div class="who" id="who">환자</div><div id="symptomTag"></div></div></div>
-    <div class="alert hidden" id="alertBox"></div>
+    <h2>환자</h2>
+    <div class="patient"><div class="face" id="face">🙂</div><div><div class="who" id="who">환자</div><div class="symkw" id="symkw"></div></div></div>
     <div class="bubble" id="pSay"></div>
-    <div class="bubble me hidden" id="mSay"></div>
-    <div class="bubble hidden" id="pSay2"></div>
-    <div class="choices" id="choices"></div>
+    <div id="choices"></div>
   </div>
 
   <div class="card hidden" id="bench">
-    <h2>🌿 약 선반 (실제 약용 식물)</h2>
-    <div class="hint hidden" id="easyHint"></div>
-    <p style="margin:0 0 10px;font-size:15px">카드 아래의 설명을 읽고, 환자의 단서에 맞는 약을 골라요. 약 하나를 골라 조제해요.</p>
+    <h2>🌿 약 선반</h2>
+    <div class="hint">💡 환자의 🔑 낱말과 같은 낱말이 적힌 약을 골라요.</div>
     <div id="shelf"></div>
     <p style="margin:12px 0 4px;font-size:16px">고른 약</p>
     <div class="bowl" id="bowl">아직 고르지 않았어요</div>
@@ -115,14 +101,12 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
   <h2>🌙 약방 문 닫는 시간</h2>
   <div class="bubble" id="endText"></div>
   <ul class="score-list" id="endList"></ul>
-  <button class="big" id="againBtn">같은 난이도로 다시 시작</button>
-  <button class="big" id="menuBtn" style="background:#6b4a2a">난이도 다시 고르기</button>
+  <button class="big" id="againBtn">다시 시작</button>
 </section>
 
 <section class="card srcbox">
   <h2>📚 자료 출처</h2>
-  <p>약초의 이름·학명과 "전통적 쓰임" 설명은 유럽의약품청(EMA) 약초위원회(HMPC)의 식물별 요약 페이지(2026-12 확인)를 참고했어요. "전통적 사용"은 오랜 사용 경험에 근거한다는 뜻이며, 임상시험으로 효과가 입증됐다는 뜻이 아니에요. 게임 효과는 이 게임 안에서만 쓰는 설정이에요.</p>
-  <ul id="srcList"></ul>
+  <p>카드의 "더 알아보기"에 적힌 약초 이름·학명·"전통적 쓰임"은 유럽의약품청(EMA) 약초위원회(HMPC)의 식물별 요약 페이지(2026-12 확인)를 참고했어요. "전통적 사용"은 오랜 사용 경험에 근거한다는 뜻이며, 효과가 입증됐다는 뜻이 아니에요. 카드의 🔑 낱말은 이 게임 안에서만 쓰는 설정이에요. 복용법·용량·만드는 법은 없어요.</p>
 </section>
 
 <p class="foot">2학년 7반 6모둠 · 중세 약국 (가상 게임)</p>
@@ -131,93 +115,57 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 <script>
 (function(){
 "use strict";
-var TOTAL = 180;
-var EASY_TOTAL = 240;
+var TOTAL = 240;
 var EMA = "https://www.ema.europa.eu/en/medicines/herbal/";
 
-/* 실제 약용 식물 14종: 일반명·학명·전통적 쓰임(EMA 요약)과 게임 효과(게임 설정)를 분리해서 표시 */
+/* 실제 약용 식물 14종. kw는 게임용 낱말, hist·학명·출처는 '더 알아보기'에 접어 둠 */
 var PLANTS = [
-  {id:"thyme", n:"타임(백리향)", e:"🌿", sci:"Thymus vulgaris L.", part:"잎·꽃", hist:"EMA는 오랜 사용 경험(전통적 사용)을 근거로, 감기에 동반된 가래 낀 기침에 쓰여 온 약초로 정리했어요.", fxText:"목이 간질거리고 기침 소리가 나는 단서에 잘 맞아요.", fx:["cough"], src:"thymi-herba"},
-  {id:"marsh", n:"마시멜로(양아욱)", e:"🌱", sci:"Althaea officinalis L.", part:"뿌리", hist:"EMA는 오랜 사용을 근거로, 입·목의 자극감과 그에 따른 마른기침에 쓰여 온 약초로 정리했어요.", fxText:"목이 따갑고 마른기침이 나는 단서에 잘 맞아요.", fx:["cough"], src:"althaeae-radix"},
-  {id:"lico", n:"감초", e:"🪵", sci:"Glycyrrhiza glabra L.", part:"뿌리", hist:"EMA 최신 요약(개정 1)은 전통적 사용을 근거로, 감기에 동반된 기침에서 가래를 돕는 용도로 정리했어요.", fxText:"켁켁 간질거리는 기침 단서에 잘 맞아요.", fx:["cough"], src:"liquiritiae-radix"},
-  {id:"willow", n:"버드나무 껍질", e:"🌳", sci:"Salix purpurea L., S. daphnoides Vill., S. fragilis L. 등", part:"껍질", hist:"EMA는 오랜 사용을 근거로, 감기에 동반된 열과 두통에 쓰여 온 약초로 정리했어요(성인용 설명이며 일부는 제한이 있어요).", fxText:"머리가 울리거나 몸이 후끈한 단서에 잘 맞아요.", fx:["head","fever"], src:"salicis-cortex"},
-  {id:"cham", n:"카모마일(독일캐모마일)", e:"🌼", sci:"Matricaria recutita L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 배가 빵빵한 느낌이나 가벼운 배앓이 같은 경미한 소화 불편에 쓰여 온 약초로 정리했어요.", fxText:"속이 더부룩하고 배에 가스가 찬 단서에 잘 맞아요.", fx:["belly"], src:"matricariae-flos"},
-  {id:"mint", n:"페퍼민트(서양박하)", e:"🍃", sci:"Mentha × piperita L.", part:"잎", hist:"EMA는 전통적 사용을 근거로, 소화불량과 가스 참 같은 소화 불편의 증상 완화에 쓰여 온 약초로 정리했어요.", fxText:"더부룩하고 가스가 찬 단서에 잘 맞아요.", fx:["belly"], src:"menthae-piperitae-folium"},
-  {id:"ginger", n:"생강", e:"🍠", sci:"Zingiber officinale Roscoe", part:"뿌리줄기", hist:"EMA 최신 요약(개정 1)은 멀미로 인한 메스꺼움·구토의 예방(근거가 확립된 사용)과 멀미 증상 완화(전통적 사용)를 정리했어요.", fxText:"탈것을 타고 속이 울렁거리는 단서에 잘 맞아요.", fx:["nausea"], src:"zingiberis-rhizoma"},
-  {id:"valer", n:"발레리안(쥐오줌풀)", e:"💐", sci:"Valeriana officinalis L.", part:"뿌리", hist:"EMA는 가벼운 정신적 스트레스 증상 완화와 수면을 돕는 용도로, 오랜 사용(전통적 사용)과 일부 제품의 근거를 정리했어요. 12세 미만에게는 쓰지 않아요.", fxText:"눈은 피곤한데 잠이 오지 않는 단서에 잘 맞아요.", fx:["sleepless"], src:"valerianae-radix"},
-  {id:"balm", n:"레몬밤", e:"🍋", sci:"Melissa officinalis L.", part:"잎", hist:"EMA는 오랜 사용을 근거로, 가벼운 스트레스 증상 완화와 수면을 돕는 용도로 정리했어요(12세 초과).", fxText:"마음이 어수선해서 잠이 안 오는 단서에 잘 맞아요.", fx:["sleepless"], src:"melissae-folium"},
-  {id:"lav", n:"라벤더", e:"💜", sci:"Lavandula angustifolia Mill.", part:"꽃·정유", hist:"EMA 자료에서 라벤더는 수면 장애·정신적 스트레스 분야로 분류돼요. 라벤더 정유는 오랜 사용을 근거로, 가벼운 정신적 스트레스와 수면을 돕는 용도로 정리했어요.", fxText:"뒤척이며 잠들지 못하는 단서에 잘 맞아요.", fx:["sleepless"], src:"lavandulae-flos"},
-  {id:"arnica", n:"아르니카", e:"🌻", sci:"Arnica montana L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 멍·삠·근육통 같은 가벼운 증상에 피부에 바르는 형태로 쓰여 온 것으로 정리했어요(겉에만 쓰며 알레르기가 생길 수 있어요).", fxText:"피부가 푸르게 멍든 단서에 잘 맞아요.", fx:["bruise"], src:"arnicae-flos"},
-  {id:"calen", n:"카렌듈라(금잔화)", e:"🏵️", sci:"Calendula officinalis L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 햇볕에 덴 것 같은 가벼운 피부 염증과 작은 상처가 낫는 것을 돕는 용도로 정리했어요.", fxText:"피부가 따끔하고 빨갛게 달아오른 단서에 잘 맞아요.", fx:["skin"], src:"calendulae-flos"},
-  {id:"gins", n:"인삼", e:"🥕", sci:"Panax ginseng C.A. Meyer", part:"뿌리", hist:"EMA는 전통적 사용을 근거로, 피로와 쇠약 같은 무기력 증상에 쓰여 온 약초로 정리했어요(18세 미만은 자료가 부족해요).", fxText:"몸이 축 처지고 힘이 안 나는 단서에 잘 맞아요.", fx:["tired"], src:"ginseng-radix"},
-  {id:"elder", n:"엘더(서양딱총나무)", e:"🌸", sci:"Sambucus nigra L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 감기 초기 증상의 완화에 쓰여 온 약초로 정리했어요(12세 초과).", fxText:"으슬으슬하고 감기가 올 것 같은 단서에 잘 맞아요.", fx:["cold"], src:"sambuci-flos"}
+  {id:"thyme", n:"타임(백리향)", e:"🌿", kw:["기침"], sci:"Thymus vulgaris L.", part:"잎·꽃", hist:"EMA는 오랜 사용 경험(전통적 사용)을 근거로, 감기에 동반된 가래 낀 기침에 쓰여 온 약초로 정리했어요.", fx:["cough"], src:"thymi-herba"},
+  {id:"marsh", n:"마시멜로(양아욱)", e:"🌱", kw:["기침","목"], sci:"Althaea officinalis L.", part:"뿌리", hist:"EMA는 오랜 사용을 근거로, 입·목의 자극감과 그에 따른 마른기침에 쓰여 온 약초로 정리했어요.", fx:["cough"], src:"althaeae-radix"},
+  {id:"lico", n:"감초", e:"🪵", kw:["기침"], sci:"Glycyrrhiza glabra L.", part:"뿌리", hist:"EMA 최신 요약(개정 1)은 전통적 사용을 근거로, 감기에 동반된 기침에서 가래를 돕는 용도로 정리했어요.", fx:["cough"], src:"liquiritiae-radix"},
+  {id:"willow", n:"버드나무 껍질", e:"🌳", kw:["두통","열"], sci:"Salix purpurea L., S. daphnoides Vill., S. fragilis L. 등", part:"껍질", hist:"EMA는 오랜 사용을 근거로, 감기에 동반된 열과 두통에 쓰여 온 약초로 정리했어요(성인용 설명이며 일부는 제한이 있어요).", fx:["head","fever"], src:"salicis-cortex"},
+  {id:"cham", n:"카모마일(독일캐모마일)", e:"🌼", kw:["배 더부룩"], sci:"Matricaria recutita L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 배가 빵빵한 느낌이나 가벼운 배앓이 같은 경미한 소화 불편에 쓰여 온 약초로 정리했어요.", fx:["belly"], src:"matricariae-flos"},
+  {id:"mint", n:"페퍼민트(서양박하)", e:"🍃", kw:["배 더부룩","가스"], sci:"Mentha × piperita L.", part:"잎", hist:"EMA는 전통적 사용을 근거로, 소화불량과 가스 참 같은 소화 불편의 증상 완화에 쓰여 온 약초로 정리했어요.", fx:["belly"], src:"menthae-piperitae-folium"},
+  {id:"ginger", n:"생강", e:"🍠", kw:["멀미"], sci:"Zingiber officinale Roscoe", part:"뿌리줄기", hist:"EMA 최신 요약(개정 1)은 멀미로 인한 메스꺼움·구토의 예방(근거가 확립된 사용)과 멀미 증상 완화(전통적 사용)를 정리했어요.", fx:["nausea"], src:"zingiberis-rhizoma"},
+  {id:"valer", n:"발레리안(쥐오줌풀)", e:"💐", kw:["잠"], sci:"Valeriana officinalis L.", part:"뿌리", hist:"EMA는 가벼운 정신적 스트레스 증상 완화와 수면을 돕는 용도로, 오랜 사용(전통적 사용)과 일부 제품의 근거를 정리했어요. 12세 미만에게는 쓰지 않아요.", fx:["sleepless"], src:"valerianae-radix"},
+  {id:"balm", n:"레몬밤", e:"🍋", kw:["잠","마음 진정"], sci:"Melissa officinalis L.", part:"잎", hist:"EMA는 오랜 사용을 근거로, 가벼운 스트레스 증상 완화와 수면을 돕는 용도로 정리했어요(12세 초과).", fx:["sleepless"], src:"melissae-folium"},
+  {id:"lav", n:"라벤더", e:"💜", kw:["잠","편안함"], sci:"Lavandula angustifolia Mill.", part:"꽃·정유", hist:"EMA 자료에서 라벤더는 수면 장애·정신적 스트레스 분야로 분류돼요. 라벤더 정유는 오랜 사용을 근거로, 가벼운 정신적 스트레스와 수면을 돕는 용도로 정리했어요.", fx:["sleepless"], src:"lavandulae-flos"},
+  {id:"arnica", n:"아르니카", e:"🌻", kw:["멍"], sci:"Arnica montana L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 멍·삠·근육통 같은 가벼운 증상에 피부에 바르는 형태로 쓰여 온 것으로 정리했어요(겉에만 쓰며 알레르기가 생길 수 있어요).", fx:["bruise"], src:"arnicae-flos"},
+  {id:"calen", n:"카렌듈라(금잔화)", e:"🏵️", kw:["피부"], sci:"Calendula officinalis L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 햇볕에 덴 것 같은 가벼운 피부 염증과 작은 상처가 낫는 것을 돕는 용도로 정리했어요.", fx:["skin"], src:"calendulae-flos"},
+  {id:"gins", n:"인삼", e:"🥕", kw:["기운"], sci:"Panax ginseng C.A. Meyer", part:"뿌리", hist:"EMA는 전통적 사용을 근거로, 피로와 쇠약 같은 무기력 증상에 쓰여 온 약초로 정리했어요(18세 미만은 자료가 부족해요).", fx:["tired"], src:"ginseng-radix"},
+  {id:"elder", n:"엘더(서양딱총나무)", e:"🌸", kw:["감기 초기"], sci:"Sambucus nigra L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 감기 초기 증상의 완화에 쓰여 온 약초로 정리했어요(12세 초과).", fx:["cold"], src:"sambuci-flos"}
 ];
 var PBY = {}; PLANTS.forEach(function(p){PBY[p.id]=p});
 
-/* 가상 증상 10가지 (게임 설정) + 환자가 말하는 단서. 증상 이름은 말하지 않아요. */
+/* 가상 증상 10가지(게임 설정). kw는 약 카드의 🔑 낱말과 같은 글자 */
 var SYMS = [
-  {id:"cough", sym:"간질거리는 기침", c1:"켁켁… 목에 뭐가 걸린 것처럼 자꾸 간질거려요.", c2:"말을 길게 하면 숨이 차고 콜록 소리가 계속 나요."},
-  {id:"head", sym:"머리 울림", c1:"머릿속에서 종이 댕댕 울리는 것 같아요.", c2:"이마 양쪽이 쿵쿵 뛰고 밝은 곳이 싫어요."},
-  {id:"fever", sym:"후끈함", c1:"몸이 난로 옆에 있는 것처럼 후끈후끈해요.", c2:"이마를 짚으면 뜨겁고 얼굴이 빨개요."},
-  {id:"belly", sym:"더부룩함", c1:"배가 빵빵해서 허리띠가 답답해요.", c2:"속에 가스가 찬 것처럼 꾸르륵거리고 아랫배가 살살 아파요."},
-  {id:"nausea", sym:"속 울렁임", c1:"마차를 오래 탔더니 세상이 출렁출렁해요.", c2:"속이 울렁거려서 침이 고이고 토할 것 같아요."},
-  {id:"sleepless", sym:"잠이 안 옴", c1:"눈은 따가운데 이불 속에서 뒤척이기만 해요.", c2:"닭이 울 때까지도 눈이 말똥말똥해요."},
-  {id:"bruise", sym:"멍", c1:"어디에 부딪혔는지 피부 색이 이상해졌어요.", c2:"푸르스름하고 보랏빛인 얼룩이 퍼졌어요."},
-  {id:"skin", sym:"따끔한 피부", c1:"볕을 오래 쬤더니 피부가 따끔따끔해요.", c2:"붉게 달아올랐고 작게 긁힌 곳도 쓰려요."},
-  {id:"tired", sym:"기운 없음", c1:"팔다리가 젖은 자루처럼 무거워요.", c2:"계단 몇 개만 올라도 주저앉고 싶어요."},
-  {id:"cold", sym:"으슬으슬함", c1:"이불을 덮어도 어깨가 으슬으슬 떨려요.", c2:"코가 간질거리고 감기가 막 시작되는 느낌이에요."}
+  {id:"cough", kw:"기침", say:"켁켁… 목이 간질거리고 기침이 나와요."},
+  {id:"head", kw:"두통", say:"머릿속에서 종이 댕댕 울리는 것 같아요. 머리가 아파요."},
+  {id:"fever", kw:"열", say:"몸이 난로 옆에 있는 것처럼 후끈후끈해요. 열이 나는 것 같아요."},
+  {id:"belly", kw:"배 더부룩", say:"배가 빵빵하고 속이 더부룩해요."},
+  {id:"nausea", kw:"멀미", say:"마차를 오래 탔더니 속이 울렁울렁… 멀미가 나요."},
+  {id:"sleepless", kw:"잠", say:"눈은 따가운데 이불 속에서 뒤척이기만 해요. 잠이 안 와요."},
+  {id:"bruise", kw:"멍", say:"어디에 부딪혔는지 다리에 푸른 멍이 들었어요."},
+  {id:"skin", kw:"피부", say:"볕을 오래 쬤더니 피부가 따끔따끔 붉어졌어요."},
+  {id:"tired", kw:"기운", say:"팔다리가 무거워서 기운이 하나도 없어요."},
+  {id:"cold", kw:"감기 초기", say:"으슬으슬 추워요. 감기가 막 시작되는 느낌이에요."}
 ];
-var SBY = {}; SYMS.forEach(function(s){SBY[s.id]=s});
+var SBY = {}; SYMS.forEach(function(x){SBY[x.id]=x});
 var ROLES = [
   {who:"빵집 주인",face:"🧑‍🍳"},{who:"견습 기사",face:"🛡️"},{who:"양치기",face:"🐑"},{who:"장터 상인",face:"🧺"},
   {who:"직조공",face:"🧵"},{who:"대장장이",face:"🔨"},{who:"정원사",face:"🌿"},{who:"성문 파수꾼",face:"🗼"},
   {who:"방앗간 집 아이",face:"🧒"},{who:"떠돌이 악사",face:"🎻"}
 ];
-/* 잘못 골랐을 때의 게임 속 상상 합병증 */
-var COMPS = ["손끝에서 반짝이 가루가 자꾸 묻어나요","귀에서 작은 종소리가 울려요","혀가 보랏빛으로 변했어요","머리카락이 꼬불꼬불해졌어요"];
 
 var $ = function(id){return document.getElementById(id)};
 var st = {};
-var soundOn = true, actx = null;
 
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
-/* 효과음: 파일 없이 브라우저가 만드는 짧고 낮은 음량의 소리 */
-function scream(){
-  if(!soundOn) return;
-  try{
-    var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
-    if(!actx) actx = new AC();
-    if(actx.state==="suspended") actx.resume();
-    var t = actx.currentTime, o = actx.createOscillator(), lfo = actx.createOscillator(),
-        lg = actx.createGain(), f = actx.createBiquadFilter(), g = actx.createGain();
-    o.type="sawtooth"; o.frequency.setValueAtTime(900,t); o.frequency.exponentialRampToValueAtTime(420,t+0.7);
-    lfo.frequency.value=14; lg.gain.value=45; lfo.connect(lg); lg.connect(o.frequency);
-    f.type="lowpass"; f.frequency.value=1800;
-    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.05,t+0.05); g.gain.exponentialRampToValueAtTime(0.0001,t+0.75);
-    o.connect(f); f.connect(g); g.connect(actx.destination);
-    o.start(t); lfo.start(t); o.stop(t+0.8); lfo.stop(t+0.8);
-  }catch(e){}
-}
-function renderSound(){ $("sndBtn").innerHTML = soundOn ? "🔊 효과음<br>켬" : "🔇 효과음<br>끔"; }
-$("sndBtn").onclick=function(){ soundOn=!soundOn; renderSound(); if(soundOn) scream(); };
-
-function buildSources(){
-  var ul=$("srcList");ul.innerHTML="";
-  PLANTS.forEach(function(p){
-    var li=document.createElement("li");
-    var a=document.createElement("a");a.href=EMA+p.src;a.target="_blank";a.rel="noopener noreferrer";a.textContent=EMA+p.src;
-    li.appendChild(document.createTextNode(p.n+" — EMA: "));li.appendChild(a);ul.appendChild(li);
-  });
-}
-
-function startGame(mode){
-  mode = mode==="easy" ? "easy" : "normal";
-  var tt = mode==="easy" ? EASY_TOTAL : TOTAL;
-  st = {mode:mode, total:tt, tries:0, left:tt, score:0, cured:0, rev:0, roles:[], pend:[], cur:null, pick:null, tp:tt, log:[], timer:null, over:false, phase:"talk"};
+function startGame(){
+  st = {left:TOTAL, score:0, cured:0, roles:[], cur:null, sym:null, pick:null, tp:TOTAL, tries:0, log:[], timer:null, over:false, phase:"talk"};
   $("start").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");
-  renderSound();
   updateHud();
   nextPatient();
   st.timer = setInterval(tick,1000);
@@ -227,98 +175,45 @@ function updateHud(){
   $("time").textContent = Math.max(0,st.left);
   $("score").textContent = st.score;
   $("cured").textContent = st.cured;
-  $("bar").style.width = (Math.max(0,st.left)/st.total*100)+"%";
+  $("bar").style.width = (Math.max(0,st.left)/TOTAL*100)+"%";
 }
 
-function lines(p,key){
-  var list = p.remaining.map(function(id){return SBY[id][key]});
-  if(list.length===1) return list[0];
-  return list.map(function(t,i){return (i===0?"첫째, ":"둘째, ")+t}).join(" ");
+/* 약 후보 4가지: 정답 1개 + 그 증상과 맞지 않는 약 3개 */
+function candidates(symId){
+  var good = shuffle(PLANTS.filter(function(x){return x.fx.indexOf(symId)>=0}))[0];
+  var decoys = shuffle(PLANTS.filter(function(x){return x.fx.indexOf(symId)<0})).slice(0,3);
+  return shuffle([good].concat(decoys));
 }
 
 function nextPatient(){
-  var due=null;
-  st.pend.forEach(function(x){x.wait--});
-  for(var i=0;i<st.pend.length;i++){ if(st.pend[i].wait<=0){due=st.pend.splice(i,1)[0];break} }
-  var ab=$("alertBox"); ab.classList.add("hidden"); ab.textContent="";
-  var p;
-  if(due){
-    p = due.pt; p.revisit=true;
-    st.rev++;
-    var msg = "🔔 합병증으로 재방문한 환자 "+st.rev+"번째!";
-    if(st.rev%3===0){ st.score=Math.max(0,st.score-100); msg += " 재방문 3명이 되어 -100점!"; updateHud(); }
-    else msg += " ("+(3-st.rev%3)+"명 더 오면 -100점)";
-    ab.textContent=msg; ab.classList.remove("hidden");
-  }else{
-    if(st.roles.length===0) st.roles = shuffle(ROLES);
-    var role = st.roles.pop();
-    var n = (st.mode==="normal" && Math.random()<0.4) ? 2 : 1;
-    var ids = shuffle(SYMS).slice(0,n).map(function(s){return s.id});
-    p = {who:role.who, face:role.face, remaining:ids, revisit:false, comp:null};
-  }
-  st.cur = p; st.pick=null; st.tp=st.left; st.phase="talk"; st.tries=0;
-  buildShelf(candidates(p));
-  $("face").textContent = p.face;
-  $("who").textContent = p.who + (p.revisit?" (재방문)":"");
-  $("symptomTag").textContent = st.mode==="easy" ? "쉬운 힌트 · 증상: "+SBY[p.remaining[0]].sym : "";
-  var first;
-  if(p.revisit){ first = "“약사님! 그 약을 먹고 나니 "+p.comp+"! (게임 속 상상의 합병증) 그리고 아직도… "+lines(p,"c1")+"”"; }
-  else if(st.mode==="easy") first = "“"+lines(p,"c1")+" "+lines(p,"c2")+"”";
-  else first = "“"+lines(p,"c1")+"”";
-  $("pSay").textContent = first;
-  $("mSay").classList.add("hidden");$("pSay2").classList.add("hidden");
+  if(st.roles.length===0) st.roles = shuffle(ROLES);
+  var role = st.roles.pop();
+  var sym = shuffle(SYMS)[0];
+  st.cur = role; st.sym = sym; st.pick=null; st.tp=st.left; st.tries=0; st.phase="talk";
+  $("face").textContent = role.face;
+  $("who").textContent = role.who;
+  $("symkw").innerHTML = "🔑 <span>"+esc(sym.kw)+"</span>";
+  $("pSay").textContent = "“"+sym.say+"”";
   $("bench").classList.add("hidden");
   $("msg").textContent="";$("msg").className="msg";
+  buildShelf(candidates(sym.id));
   renderBowl();
-  var eh=$("easyHint");
-  if(st.mode==="easy"){eh.textContent="💡 쉬움 힌트: 카드 4장 중, \""+SBY[p.remaining[0]].sym+"\" 단서에 잘 맞는다고 적힌 🎮 게임 효과를 찾아요. 틀려도 다시 고를 수 있어요!";eh.classList.remove("hidden")}else eh.classList.add("hidden");
-  var ch = $("choices"); ch.innerHTML="";
-  var opts = [
-    "어디가 어떻게 불편하신지 더 자세히 말씀해 주세요.",
-    "알겠어요. 약 선반을 살펴볼게요!",
-    "어서 오세요. 앉아서 조금만 기다려 주세요."
-  ];
-  opts.forEach(function(t,i){
-    var b = document.createElement("button");b.textContent = "💬 "+t;
-    b.onclick = function(){ answer(i,t) };
-    ch.appendChild(b);
-  });
-}
-function answer(i,text){
-  var p = st.cur;
-  $("mSay").textContent = "약사: “"+text+"”";$("mSay").classList.remove("hidden");
-  var p2 = $("pSay2");
-  p2.textContent = i===0 ? "“"+lines(p,"c2")+"”" : "“네, 잘 부탁드립니다, 약사님.”";
-  p2.classList.remove("hidden");
-  if(st.mode==="normal") $("symptomTag").textContent = "불편한 곳: 약 "+p.remaining.length+"가지 (무슨 증상인지는 단서로 추리!)";
-  $("choices").innerHTML="";
   var go = document.createElement("button");go.textContent="🌿 약 선반 열기";go.className="big";
-  go.onclick = openShelf;$("choices").appendChild(go);
-}
-function openShelf(){
-  $("choices").innerHTML="";
-  st.phase="work";
-  $("bench").classList.remove("hidden");
-  $("bench").scrollIntoView({behavior:"smooth",block:"start"});
+  go.onclick = function(){ st.phase="work"; $("choices").innerHTML=""; $("bench").classList.remove("hidden"); $("bench").scrollIntoView({behavior:"smooth",block:"start"}); };
+  $("choices").innerHTML="";$("choices").appendChild(go);
 }
 
-function candidates(p){
-  if(st.mode!=="easy") return PLANTS;
-  var sym=p.remaining[0];
-  var good=shuffle(PLANTS.filter(function(x){return x.fx.indexOf(sym)>=0}))[0];
-  var decoys=shuffle(PLANTS.filter(function(x){return x.fx.indexOf(sym)<0})).slice(0,3);
-  return shuffle([good].concat(decoys));
-}
 function buildShelf(list){
   var s=$("shelf");s.innerHTML="";
-  (list||PLANTS).forEach(function(p){
+  list.forEach(function(p){
     var d=document.createElement("div");d.className="plant";d.id="pl_"+p.id;
     d.innerHTML =
       "<h3><span>"+p.e+"</span>"+esc(p.n)+"</h3>"+
-      "<div class=\"sci\">학명: "+esc(p.sci)+" · 쓰는 부위: "+esc(p.part)+"</div>"+
-      "<p class=\"hist\"><b>📚 전통적 쓰임(자료):</b> "+esc(p.hist)+"</p>"+
-      "<p class=\"fx\"><b>🎮 게임 효과(게임 설정):</b> "+esc(p.fxText)+"</p>"+
-      "<div class=\"src\">출처: EMA 약초 요약 · "+esc(p.src)+"</div>";
+      "<div class=\"kw\">🔑 "+p.kw.map(function(k){return "<span>"+esc(k)+"</span>"}).join("")+"</div>"+
+      "<details><summary>📚 더 알아보기 (학명·자료)</summary>"+
+      "<p>학명: <i>"+esc(p.sci)+"</i> · 쓰는 부위: "+esc(p.part)+"</p>"+
+      "<p><b>전통적 쓰임(자료):</b> "+esc(p.hist)+"</p>"+
+      "<p>출처: <a href=\""+EMA+p.src+"\" target=\"_blank\" rel=\"noopener noreferrer\">EMA 약초 요약 ("+esc(p.src)+")</a></p></details>";
     var b=document.createElement("button");b.textContent="이 약 고르기";
     b.onclick=function(){ if(st.over||st.phase!=="work") return; st.pick=p.id; renderBowl(); };
     d.appendChild(b);
@@ -326,65 +221,32 @@ function buildShelf(list){
   });
 }
 function renderBowl(){
-  var b=$("bowl");
-  b.textContent = st.pick ? PBY[st.pick].e+" "+PBY[st.pick].n+" ("+PBY[st.pick].sci+")" : "아직 고르지 않았어요";
+  $("bowl").textContent = st.pick ? PBY[st.pick].e+" "+PBY[st.pick].n : "아직 고르지 않았어요";
   PLANTS.forEach(function(p){ var el=$("pl_"+p.id); if(el) el.classList.toggle("sel", st.pick===p.id); });
 }
 $("clearBtn").onclick=function(){ if(st.over||st.phase!=="work") return; st.pick=null;renderBowl();$("msg").textContent="";$("msg").className="msg"; };
 
-function nextButton(){
-  var nb=document.createElement("button");nb.className="big";nb.textContent="다음 환자 부르기 ▶";
-  nb.onclick=function(){nextPatient();$("talk").scrollIntoView({behavior:"smooth"})};
-  $("choices").innerHTML="";$("choices").appendChild(nb);
-  nb.scrollIntoView({behavior:"smooth",block:"center"});
-}
-
 $("brewBtn").onclick=function(){
   if(st.over||!st.cur||st.phase!=="work") return;
-  var p=st.cur, msg=$("msg");
+  var msg=$("msg");
   if(!st.pick){msg.textContent="먼저 약을 하나 골라 주세요.";msg.className="msg bad";return}
-  var plant=PBY[st.pick], hit=-1;
-  for(var i=0;i<p.remaining.length;i++){
-    if(plant.fx.indexOf(p.remaining[i])>=0){hit=i;break}
-  }
-  if(hit>=0){
-    var sym=SBY[p.remaining[hit]];
-    p.remaining.splice(hit,1);
-    var used=st.tp-st.left, bonus=used<=30?50:(used<=60?25:0), pts=Math.max(30,100+bonus-(st.mode==="easy"?st.tries*20:0));
-    st.score+=pts; st.tp=st.left;
-    st.log.push(sym.sym+" · "+p.who+(p.revisit?"(재방문)":"")+" · "+plant.n+" +"+pts+"점");
+  var plant=PBY[st.pick];
+  if(plant.fx.indexOf(st.sym.id)>=0){
+    var used=st.tp-st.left, bonus=used<=30?50:(used<=60?25:0), pts=Math.max(30,100+bonus-st.tries*20);
+    st.score+=pts; st.cured++; st.phase="done";
+    st.log.push(st.cur.who+" · "+st.sym.kw+" · "+plant.n+" +"+pts+"점");
     msg.className="msg good";
-    if(p.remaining.length===0){
-      st.cured++; st.phase="done";
-      msg.textContent="✅ 성공! 환자: “고맙습니다, 약사님! 한결 나아졌어요.” (+"+pts+"점"+(bonus?" · 빠른 조제 보너스 "+bonus:"")+")";
-      updateHud(); nextButton();
-    }else{
-      msg.textContent="✅ 한 가지 해결! (+"+pts+"점) 환자: “고마워요. 그런데 아직 불편한 곳이 "+p.remaining.length+"가지 남았어요.” 남은 단서를 다시 떠올려 보세요.";
-      st.pick=null;renderBowl();
-      $("symptomTag").textContent="불편한 곳: 아직 "+p.remaining.length+"가지 남음";
-      $("pSay2").textContent="“"+lines(p,"c1")+"”";$("pSay2").classList.remove("hidden");
-      updateHud();
-    }
-  }else if(st.mode==="easy"){
+    msg.textContent="✅ 성공! 환자: “고맙습니다, 약사님! 한결 나아졌어요.” (+"+pts+"점"+(bonus?" · 빠른 조제 보너스 "+bonus:"")+")";
+    updateHud();
+    var nb=document.createElement("button");nb.className="big";nb.textContent="다음 환자 부르기 ▶";
+    nb.onclick=function(){nextPatient();$("talk").scrollIntoView({behavior:"smooth"})};
+    $("choices").innerHTML="";$("choices").appendChild(nb);
+    nb.scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
     st.tries++; st.pick=null; renderBowl();
     var el=$("pl_"+plant.id); if(el){el.classList.add("off");el.querySelector("button").disabled=true}
     msg.className="msg bad";
-    msg.textContent="🙂 환자: “음, 이 약은 제 증상과 조금 달라요. 다시 골라 주세요!” (감점 없이 다시 도전, 정답 점수만 조금 줄어요) 힌트: \""+SBY[p.remaining[0]].sym+"\" 단서와 🎮 게임 효과를 비교해 보세요.";
-  }else{
-    /* 잘못 골랐을 때: 게임 속 합병증, 나중에 재방문 */
-    st.score=Math.max(0,st.score-20); st.phase="done";
-    var again="";
-    if(!p.revisit){
-      p.comp = COMPS[Math.floor(Math.random()*COMPS.length)];
-      st.pend.push({pt:{who:p.who,face:p.face,remaining:p.remaining.slice(),revisit:true,comp:p.comp},wait:2});
-      again=" 이 환자는 곧 합병증으로 다시 찾아올 거예요.";
-    }else{
-      again=" 환자는 화가 나서 다른 마을 약방으로 가 버렸어요.";
-    }
-    st.log.push("잘못 고름 · "+p.who+(p.revisit?"(재방문)":"")+" · "+plant.n+" -20점");
-    msg.className="msg bad";
-    msg.innerHTML="❌ 환자: “으악, 약이 이상해요! 몸이 더 이상해졌어요…” (-20점)"+again+"<div class=\"sfx\">🔊 (멀리 병원 쪽에서 비명 소리가 들려요! ~아악~ · 게임 속 효과음)</div>";
-    updateHud(); scream(); nextButton();
+    msg.textContent="🙂 환자: “음, 이 약은 조금 달라요. 다시 골라 주세요!” 🔑 "+st.sym.kw+" 낱말을 찾아보세요. (감점 없이 다시 도전!)";
   }
 };
 
@@ -392,19 +254,15 @@ function endGame(){
   st.over=true;clearInterval(st.timer);
   $("game").classList.add("hidden");$("end").classList.remove("hidden");
   var rank = st.score>=800?"전설의 약사 🏆":st.score>=450?"솜씨 좋은 약사 🥈":st.score>=150?"견습 약사 🥉":"새내기 약사 🌱";
-  $("endText").textContent = "총점 "+st.score+"점 · 치료한 환자 "+st.cured+"명 · 합병증 재방문 "+st.rev+"명 · "+rank;
+  $("endText").textContent = "총점 "+st.score+"점 · 도운 환자 "+st.cured+"명 · "+rank;
   var l=$("endList");l.innerHTML="";
-  if(st.log.length===0){var li=document.createElement("li");li.textContent="이번에는 기록이 없어요. 단서를 잘 읽고 다시 도전해 보세요!";l.appendChild(li)}
+  if(st.log.length===0){var li=document.createElement("li");li.textContent="이번에는 기록이 없어요. 다시 도전해 보세요!";l.appendChild(li)}
   st.log.forEach(function(t){var li=document.createElement("li");li.textContent=t;l.appendChild(li)});
   window.scrollTo(0,0);
 }
 
-buildSources();
-var lastMode="normal";
-$("startBtn").onclick=function(){lastMode="normal";startGame("normal")};
-$("easyBtn").onclick=function(){lastMode="easy";startGame("easy")};
-$("againBtn").onclick=function(){startGame(lastMode)};
-$("menuBtn").onclick=function(){$("end").classList.add("hidden");$("start").classList.remove("hidden");window.scrollTo(0,0)};
+$("startBtn").onclick=startGame;
+$("againBtn").onclick=startGame;
 })();
 </script>
 </body>
