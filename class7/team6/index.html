@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer;border:3px solid #5a3b24;background:#8b5a2b;c
 button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .big{display:block;width:100%;font-size:20px;margin-top:10px}
 .hud{display:flex;gap:8px;margin:14px;position:sticky;top:0;z-index:5}
-.hud div{flex:1;background:#2a1a0e;color:#f6e7c1;border:3px solid #7a5530;border-radius:10px;padding:6px 8px;text-align:center;font-size:16px}
+.hud div{flex:1;background:#2a1a0e;color:#f6e7c1;border:3px solid #7a5530;border-radius:10px;padding:6px 6px;text-align:center;font-size:15px;white-space:nowrap}
 .hud b{display:block;font-size:26px;color:#ffd467}
 .bar{height:10px;background:#2a1a0e;margin:0 14px;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#d99a2b;transition:width .25s linear}
 .patient{display:flex;gap:12px;align-items:center}
@@ -27,17 +27,16 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .bubble{background:#fffaf0;border:3px solid #7a5530;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:19px}
 .bubble.me{background:#e5f0db;border-color:#4e7a3a}
 .choices button{display:block;width:100%;margin-top:8px;text-align:left;background:#6b4a2a}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tabs button{padding:8px 10px;min-height:44px;font-size:16px;background:#7b6a4a}
-.tabs button.on{background:#8b2a1d;border-color:#4b140c}
-.note{background:#fffbe8;border:2px solid #b89a5a;padding:12px 14px;border-radius:4px;transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.25);font-size:19px}
-.note h3{margin:0 0 6px;color:#8b2a1d}.note ul{margin:6px 0 0;padding-left:22px}
-.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.shelf button{background:#e4cf9c;color:#3a2410;border-color:#8b6a3b;padding:8px 4px;font-size:15px;line-height:1.25}
-.shelf button span{display:block;font-size:30px}
-.shelf button:hover{background:#f0dfb5}
-.bowl{min-height:64px;background:#4a3a2c;border:4px solid #2a1a0e;border-radius:6px 6px 40px 40px;padding:8px 12px;color:#fff6dc;font-size:19px}
-.methods{display:flex;gap:8px;margin:10px 0}.methods button{flex:1;background:#6c7a52}.methods button.on{background:#8b2a1d;border-color:#4b140c}
+.plant{background:#fffbe8;border:2px solid #b89a5a;border-radius:8px;padding:12px 14px;margin:0 0 10px;font-size:16px}
+.plant.sel{border-color:#8b2a1d;background:#fff0d6;box-shadow:0 0 0 3px #8b2a1d}
+.plant h3{margin:0;font-size:20px;color:#5a2f12}.plant h3 span{font-size:26px;margin-right:4px}
+.plant .sci{font-style:italic;color:#6a5a3a;font-size:15px;margin:0 0 6px}
+.plant p{margin:6px 0}
+.plant .hist b{color:#2a5a7a}.plant .fx b{color:#8b2a1d}
+.plant .src{font-size:14px;color:#6a5a3a}
+.plant .src a{color:#2a5a7a}
+.plant button{width:100%;margin-top:6px;background:#6c7a52}
+.bowl{min-height:56px;background:#4a3a2c;border:4px solid #2a1a0e;border-radius:6px 6px 40px 40px;padding:8px 12px;color:#fff6dc;font-size:19px;margin:6px 0}
 .row{display:flex;gap:8px}.row button{flex:1}
 .msg{font-weight:700;margin:10px 0 0;min-height:28px}
 .good{color:#2f6b1e}.bad{color:#a02a1a}
@@ -46,8 +45,8 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .snd{flex:none;width:96px;padding:4px;min-height:0;font-size:14px;background:#2a1a0e;border-color:#7a5530}
 .sfx{font-size:15px;color:#7a2a1a;font-style:italic}
 .score-list{padding-left:20px}
+.srcbox{font-size:15px}.srcbox li{margin-bottom:4px}.srcbox a{color:#2a5a7a;word-break:break-all}
 .foot{color:#c9b58a;text-align:center;font-size:14px;margin:14px}
-@media (max-width:420px){body{font-size:17px}.shelf{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -57,17 +56,17 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
   <p>중세 유럽 장터 마을의 작은 약방 · 약사가 되어 보세요</p>
 </header>
 
-<div class="notice"><b>가상의 게임입니다.</b> 이 게임의 재료·약·쪽지는 모두 상상으로 만든 것이며, 실제 의약품이나 처방, 용량과는 관계없습니다. 몸이 아프면 어른에게 알리고 병원이나 약국에 가세요.</div>
+<div class="notice"><b>가상의 게임입니다.</b> 증상과 환자는 모두 상상이고, 약초의 "전통적 쓰임"은 유럽의약품청(EMA)의 요약 자료를 참고한 <b>소개</b>일 뿐 의학적 조언이 아닙니다. 이 게임에는 복용법·용량·만드는 법이 없습니다. 몸이 아프면 어른에게 알리고 병원이나 약국에 가세요.</div>
 
 <!-- 시작 화면 -->
 <section id="start" class="card">
   <h2>게임 방법</h2>
   <ol>
     <li>환자가 오면 <b>일대일로 대화</b>해요. 환자는 증상 이름을 말하지 않고 <b>단서</b>만 말해요. 추리해 보세요!</li>
-    <li>한 환자에게 <b>증상이 두 가지 이상</b> 겹칠 수 있어요. 증상마다 약을 따로 만들어요.</li>
-    <li>단서에 맞는 <b>처방 쪽지</b>를 쪽지함에서 찾고, 재료와 <b>만드는 방법</b>을 골라 조제해요.</li>
-    <li>잘못 처방하면 환자가 <b>합병증</b>으로 다시 찾아와요. 재방문 환자가 <b>3명 될 때마다 -100점</b>!</li>
-    <li><b>180초</b> 안에 더 많은 점수를 모으세요. 빨리 만들수록 보너스.</li>
+    <li>한 환자에게 <b>증상이 두 가지 이상</b> 겹칠 수 있어요. 증상마다 약을 따로 골라요.</li>
+    <li>약 선반의 <b>실제 약용 식물</b> 카드마다 이름·학명·기능 설명이 있어요. 단서에 맞는 약을 골라 조제해요.</li>
+    <li>잘못 고르면 환자가 <b>합병증</b>(게임 속 상상)으로 다시 찾아와요. 재방문 환자가 <b>3명 될 때마다 -100점</b>!</li>
+    <li><b>180초</b> 안에 더 많은 점수를 모으세요. 빨리 고를수록 보너스.</li>
   </ol>
   <button class="big" id="startBtn">약방 문 열기</button>
 </section>
@@ -75,7 +74,7 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 <!-- 게임 화면 -->
 <section id="game" class="hidden">
   <div class="hud">
-    <div>남은 시간<b id="time">120</b></div>
+    <div>시간<b id="time">180</b></div>
     <div>점수<b id="score">0</b></div>
     <div>치료<b id="cured">0</b></div>
     <button class="snd" id="sndBtn" title="효과음 켜기/끄기">🔊 효과음<br>켬</button>
@@ -92,22 +91,13 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
     <div class="choices" id="choices"></div>
   </div>
 
-  <div class="card hidden" id="notebox">
-    <h2>📜 쪽지함 (증상별 처방 쪽지)</h2>
-    <p style="margin:0 0 8px;font-size:16px">환자의 증상과 같은 이름의 쪽지를 열어 보세요.</p>
-    <div class="tabs" id="tabs"></div>
-    <div class="note" id="noteView">쪽지를 골라 주세요.</div>
-  </div>
-
   <div class="card hidden" id="bench">
-    <h2>⚗️ 조제대</h2>
-    <p style="margin:0 0 8px;font-size:16px">재료 선반 (누르면 그릇에 들어가요)</p>
-    <div class="shelf" id="shelf"></div>
-    <p style="margin:12px 0 4px;font-size:16px">그릇</p>
-    <div class="bowl" id="bowl">비어 있음</div>
-    <p style="margin:12px 0 4px;font-size:16px">만드는 방법</p>
-    <div class="methods" id="methods"></div>
-    <div class="row"><button id="clearBtn">그릇 비우기</button><button id="brewBtn">조제 완료!</button></div>
+    <h2>🌿 약 선반 (실제 약용 식물)</h2>
+    <p style="margin:0 0 10px;font-size:15px">카드 아래의 설명을 읽고, 환자의 단서에 맞는 약을 골라요. 약 하나를 골라 조제해요.</p>
+    <div id="shelf"></div>
+    <p style="margin:12px 0 4px;font-size:16px">고른 약</p>
+    <div class="bowl" id="bowl">아직 고르지 않았어요</div>
+    <div class="row"><button id="clearBtn">다시 고르기</button><button id="brewBtn">조제 완료!</button></div>
     <div class="msg" id="msg"></div>
   </div>
 </section>
@@ -120,6 +110,12 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
   <button class="big" id="againBtn">다시 시작</button>
 </section>
 
+<section class="card srcbox">
+  <h2>📚 자료 출처</h2>
+  <p>약초의 이름·학명과 "전통적 쓰임" 설명은 유럽의약품청(EMA) 약초위원회(HMPC)의 식물별 요약 페이지(2026-12 확인)를 참고했어요. "전통적 사용"은 오랜 사용 경험에 근거한다는 뜻이며, 임상시험으로 효과가 입증됐다는 뜻이 아니에요. 게임 효과는 이 게임 안에서만 쓰는 설정이에요.</p>
+  <ul id="srcList"></ul>
+</section>
+
 <p class="foot">2학년 7반 6모둠 · 중세 약국 (가상 게임)</p>
 </main>
 
@@ -127,50 +123,57 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 (function(){
 "use strict";
 var TOTAL = 180;
+var EMA = "https://www.ema.europa.eu/en/medicines/herbal/";
 
-/* 상상 속 재료 20종 (실제 약재가 아님) */
-var ING = {
-  moss:{n:"달빛이끼",e:"🌙"}, berry:{n:"붉은산열매",e:"🍒"}, water:{n:"맑은샘물",e:"💧"},
-  honey:{n:"별꿀",e:"🍯"}, dust:{n:"은빛가루",e:"✨"}, petal:{n:"노란꽃잎",e:"🌼"},
-  coal:{n:"숯가루",e:"⚫"}, leaf:{n:"푸른잎",e:"🍃"}, salt:{n:"눈꽃소금",e:"🧂"},
-  root:{n:"불꽃뿌리",e:"🔥"}, mush:{n:"구름버섯",e:"🍄"}, dew:{n:"이슬방울",e:"💠"},
-  feather:{n:"바람깃털",e:"🪶"}, shell:{n:"호박조개",e:"🐚"}, pepper:{n:"용의고추",e:"🌶️"},
-  lily:{n:"안개백합",e:"🌸"}, acorn:{n:"황금도토리",e:"🌰"}, ice:{n:"얼음수정",e:"🧊"},
-  thorn:{n:"가시선인장",e:"🌵"}, pearl:{n:"달무리구슬",e:"🔮"}
-};
-var METHODS = ["빻기","끓이기","섞기"];
-
-/* 증상별 처방 쪽지 + 환자가 말하는 단서 (모두 게임 속 설정, 증상 이름은 말하지 않음) */
-var RECIPES = [
-  {id:"cough", sym:"기침", c1:"켁켁… 목에 뭐가 걸린 것처럼 자꾸 간질거려요.", c2:"말을 길게 하면 숨이 차고 콜록 소리가 계속 나요.", ing:["honey","water","petal"], m:"끓이기"},
-  {id:"head", sym:"두통", c1:"머릿속에서 종이 댕댕 울리는 것 같아요.", c2:"이마 양쪽이 쿵쿵 뛰고 밝은 곳이 싫어요.", ing:["leaf","salt","ice"], m:"빻기"},
-  {id:"sleepy", sym:"졸림", c1:"눈꺼풀이 자꾸 무거워져서 일에 집중이 안 돼요.", c2:"서 있는데도 고개가 꾸벅꾸벅 떨어져요.", ing:["root","leaf","pepper"], m:"섞기"},
-  {id:"belly", sym:"배탈", c1:"속에서 꾸르륵 소리가 나서 부끄러워요.", c2:"아랫배가 살살 아프고 자꾸 화장실이 생각나요.", ing:["coal","water","honey","acorn"], m:"끓이기"},
-  {id:"fever", sym:"열", c1:"몸이 난로 옆에 있는 것처럼 후끈후끈해요.", c2:"이마를 짚으면 뜨겁고 얼굴이 빨개요.", ing:["moss","dew","ice","water"], m:"섞기"},
-  {id:"tired", sym:"기운 없음", c1:"팔다리가 젖은 자루처럼 무거워요.", c2:"계단 몇 개만 올라도 주저앉고 싶어요.", ing:["berry","honey","root","acorn"], m:"빻기"},
-  {id:"itch", sym:"가려움", c1:"피부 위로 작은 벌레가 기어 다니는 것 같아요.", c2:"자꾸 긁게 되고 붉게 부풀어 올랐어요.", ing:["moss","mush","salt"], m:"빻기"},
-  {id:"sleepless", sym:"잠이 안 옴", c1:"눈은 따가운데 이불 속에서 뒤척이기만 해요.", c2:"닭이 울 때까지도 눈이 말똥말똥해요.", ing:["moss","petal","lily"], m:"끓이기"},
-  {id:"bruise", sym:"멍", c1:"어디에 부딪혔는지 피부 색이 이상해졌어요.", c2:"푸르스름하고 보랏빛인 얼룩이 퍼졌어요.", ing:["mush","dust","thorn"], m:"섞기"},
-  {id:"voice", sym:"목소리 쉼", c1:"말을 하려는데 목에서 바람 빠지는 소리만 나요.", c2:"노래하면 갈라지고 속삭이는 소리밖에 안 나와요.", ing:["honey","dust","feather"], m:"끓이기"},
-  {id:"dizzy", sym:"어지럼", c1:"세상이 빙글빙글 돌아가는 것 같아요.", c2:"일어서려면 휘청해서 벽을 짚어야 해요.", ing:["feather","pearl","water"], m:"섞기"},
-  {id:"chill", sym:"오한", c1:"이불을 덮어도 어깨가 덜덜 떨려요.", c2:"손발이 얼음장 같고 이가 딱딱 부딪혀요.", ing:["pepper","shell","root","honey"], m:"끓이기"}
+/* 실제 약용 식물 14종: 일반명·학명·전통적 쓰임(EMA 요약)과 게임 효과(게임 설정)를 분리해서 표시 */
+var PLANTS = [
+  {id:"thyme", n:"타임(백리향)", e:"🌿", sci:"Thymus vulgaris L.", part:"잎·꽃", hist:"EMA는 오랜 사용 경험(전통적 사용)을 근거로, 감기에 동반된 가래 낀 기침에 쓰여 온 약초로 정리했어요.", fxText:"목이 간질거리고 기침 소리가 나는 단서에 잘 맞아요.", fx:["cough"], src:"thymi-herba"},
+  {id:"marsh", n:"마시멜로(양아욱)", e:"🌱", sci:"Althaea officinalis L.", part:"뿌리", hist:"EMA는 오랜 사용을 근거로, 입·목의 자극감과 그에 따른 마른기침에 쓰여 온 약초로 정리했어요.", fxText:"목이 따갑고 마른기침이 나는 단서에 잘 맞아요.", fx:["cough"], src:"althaeae-radix"},
+  {id:"lico", n:"감초", e:"🪵", sci:"Glycyrrhiza glabra L.", part:"뿌리", hist:"EMA 최신 요약(개정 1)은 전통적 사용을 근거로, 감기에 동반된 기침에서 가래를 돕는 용도로 정리했어요.", fxText:"켁켁 간질거리는 기침 단서에 잘 맞아요.", fx:["cough"], src:"liquiritiae-radix"},
+  {id:"willow", n:"버드나무 껍질", e:"🌳", sci:"Salix purpurea L., S. daphnoides Vill., S. fragilis L. 등", part:"껍질", hist:"EMA는 오랜 사용을 근거로, 감기에 동반된 열과 두통에 쓰여 온 약초로 정리했어요(성인용 설명이며 일부는 제한이 있어요).", fxText:"머리가 울리거나 몸이 후끈한 단서에 잘 맞아요.", fx:["head","fever"], src:"salicis-cortex"},
+  {id:"cham", n:"카모마일(독일캐모마일)", e:"🌼", sci:"Matricaria recutita L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 배가 빵빵한 느낌이나 가벼운 배앓이 같은 경미한 소화 불편에 쓰여 온 약초로 정리했어요.", fxText:"속이 더부룩하고 배에 가스가 찬 단서에 잘 맞아요.", fx:["belly"], src:"matricariae-flos"},
+  {id:"mint", n:"페퍼민트(서양박하)", e:"🍃", sci:"Mentha × piperita L.", part:"잎", hist:"EMA는 전통적 사용을 근거로, 소화불량과 가스 참 같은 소화 불편의 증상 완화에 쓰여 온 약초로 정리했어요.", fxText:"더부룩하고 가스가 찬 단서에 잘 맞아요.", fx:["belly"], src:"menthae-piperitae-folium"},
+  {id:"ginger", n:"생강", e:"🍠", sci:"Zingiber officinale Roscoe", part:"뿌리줄기", hist:"EMA 최신 요약(개정 1)은 멀미로 인한 메스꺼움·구토의 예방(근거가 확립된 사용)과 멀미 증상 완화(전통적 사용)를 정리했어요.", fxText:"탈것을 타고 속이 울렁거리는 단서에 잘 맞아요.", fx:["nausea"], src:"zingiberis-rhizoma"},
+  {id:"valer", n:"발레리안(쥐오줌풀)", e:"💐", sci:"Valeriana officinalis L.", part:"뿌리", hist:"EMA는 가벼운 정신적 스트레스 증상 완화와 수면을 돕는 용도로, 오랜 사용(전통적 사용)과 일부 제품의 근거를 정리했어요. 12세 미만에게는 쓰지 않아요.", fxText:"눈은 피곤한데 잠이 오지 않는 단서에 잘 맞아요.", fx:["sleepless"], src:"valerianae-radix"},
+  {id:"balm", n:"레몬밤", e:"🍋", sci:"Melissa officinalis L.", part:"잎", hist:"EMA는 오랜 사용을 근거로, 가벼운 스트레스 증상 완화와 수면을 돕는 용도로 정리했어요(12세 초과).", fxText:"마음이 어수선해서 잠이 안 오는 단서에 잘 맞아요.", fx:["sleepless"], src:"melissae-folium"},
+  {id:"lav", n:"라벤더", e:"💜", sci:"Lavandula angustifolia Mill.", part:"꽃·정유", hist:"EMA 자료에서 라벤더는 수면 장애·정신적 스트레스 분야로 분류돼요. 라벤더 정유는 오랜 사용을 근거로, 가벼운 정신적 스트레스와 수면을 돕는 용도로 정리했어요.", fxText:"뒤척이며 잠들지 못하는 단서에 잘 맞아요.", fx:["sleepless"], src:"lavandulae-flos"},
+  {id:"arnica", n:"아르니카", e:"🌻", sci:"Arnica montana L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 멍·삠·근육통 같은 가벼운 증상에 피부에 바르는 형태로 쓰여 온 것으로 정리했어요(겉에만 쓰며 알레르기가 생길 수 있어요).", fxText:"피부가 푸르게 멍든 단서에 잘 맞아요.", fx:["bruise"], src:"arnicae-flos"},
+  {id:"calen", n:"카렌듈라(금잔화)", e:"🏵️", sci:"Calendula officinalis L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 햇볕에 덴 것 같은 가벼운 피부 염증과 작은 상처가 낫는 것을 돕는 용도로 정리했어요.", fxText:"피부가 따끔하고 빨갛게 달아오른 단서에 잘 맞아요.", fx:["skin"], src:"calendulae-flos"},
+  {id:"gins", n:"인삼", e:"🥕", sci:"Panax ginseng C.A. Meyer", part:"뿌리", hist:"EMA는 전통적 사용을 근거로, 피로와 쇠약 같은 무기력 증상에 쓰여 온 약초로 정리했어요(18세 미만은 자료가 부족해요).", fxText:"몸이 축 처지고 힘이 안 나는 단서에 잘 맞아요.", fx:["tired"], src:"ginseng-radix"},
+  {id:"elder", n:"엘더(서양딱총나무)", e:"🌸", sci:"Sambucus nigra L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 감기 초기 증상의 완화에 쓰여 온 약초로 정리했어요(12세 초과).", fxText:"으슬으슬하고 감기가 올 것 같은 단서에 잘 맞아요.", fx:["cold"], src:"sambuci-flos"}
 ];
+var PBY = {}; PLANTS.forEach(function(p){PBY[p.id]=p});
+
+/* 가상 증상 10가지 (게임 설정) + 환자가 말하는 단서. 증상 이름은 말하지 않아요. */
+var SYMS = [
+  {id:"cough", sym:"간질거리는 기침", c1:"켁켁… 목에 뭐가 걸린 것처럼 자꾸 간질거려요.", c2:"말을 길게 하면 숨이 차고 콜록 소리가 계속 나요."},
+  {id:"head", sym:"머리 울림", c1:"머릿속에서 종이 댕댕 울리는 것 같아요.", c2:"이마 양쪽이 쿵쿵 뛰고 밝은 곳이 싫어요."},
+  {id:"fever", sym:"후끈함", c1:"몸이 난로 옆에 있는 것처럼 후끈후끈해요.", c2:"이마를 짚으면 뜨겁고 얼굴이 빨개요."},
+  {id:"belly", sym:"더부룩함", c1:"배가 빵빵해서 허리띠가 답답해요.", c2:"속에 가스가 찬 것처럼 꾸르륵거리고 아랫배가 살살 아파요."},
+  {id:"nausea", sym:"속 울렁임", c1:"마차를 오래 탔더니 세상이 출렁출렁해요.", c2:"속이 울렁거려서 침이 고이고 토할 것 같아요."},
+  {id:"sleepless", sym:"잠이 안 옴", c1:"눈은 따가운데 이불 속에서 뒤척이기만 해요.", c2:"닭이 울 때까지도 눈이 말똥말똥해요."},
+  {id:"bruise", sym:"멍", c1:"어디에 부딪혔는지 피부 색이 이상해졌어요.", c2:"푸르스름하고 보랏빛인 얼룩이 퍼졌어요."},
+  {id:"skin", sym:"따끔한 피부", c1:"볕을 오래 쬤더니 피부가 따끔따끔해요.", c2:"붉게 달아올랐고 작게 긁힌 곳도 쓰려요."},
+  {id:"tired", sym:"기운 없음", c1:"팔다리가 젖은 자루처럼 무거워요.", c2:"계단 몇 개만 올라도 주저앉고 싶어요."},
+  {id:"cold", sym:"으슬으슬함", c1:"이불을 덮어도 어깨가 으슬으슬 떨려요.", c2:"코가 간질거리고 감기가 막 시작되는 느낌이에요."}
+];
+var SBY = {}; SYMS.forEach(function(s){SBY[s.id]=s});
 var ROLES = [
   {who:"빵집 주인",face:"🧑‍🍳"},{who:"견습 기사",face:"🛡️"},{who:"양치기",face:"🐑"},{who:"장터 상인",face:"🧺"},
   {who:"직조공",face:"🧵"},{who:"대장장이",face:"🔨"},{who:"정원사",face:"🌿"},{who:"성문 파수꾼",face:"🗼"},
   {who:"방앗간 집 아이",face:"🧒"},{who:"떠돌이 악사",face:"🎻"}
 ];
-/* 잘못 처방했을 때의 게임 속 상상 합병증 */
+/* 잘못 골랐을 때의 게임 속 상상 합병증 */
 var COMPS = ["손끝에서 반짝이 가루가 자꾸 묻어나요","귀에서 작은 종소리가 울려요","혀가 보랏빛으로 변했어요","머리카락이 꼬불꼬불해졌어요"];
-var BY_ID = {}; RECIPES.forEach(function(r){BY_ID[r.id]=r});
 
 var $ = function(id){return document.getElementById(id)};
 var st = {};
 var soundOn = true, actx = null;
 
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
-/* 효과음: 파일 없이 브라우저가 만드는 짧고 낮은 음량의 비명 느낌 소리 */
+/* 효과음: 파일 없이 브라우저가 만드는 짧고 낮은 음량의 소리 */
 function scream(){
   if(!soundOn) return;
   try{
@@ -190,10 +193,19 @@ function scream(){
 function renderSound(){ $("sndBtn").innerHTML = soundOn ? "🔊 효과음<br>켬" : "🔇 효과음<br>끔"; }
 $("sndBtn").onclick=function(){ soundOn=!soundOn; renderSound(); if(soundOn) scream(); };
 
+function buildSources(){
+  var ul=$("srcList");ul.innerHTML="";
+  PLANTS.forEach(function(p){
+    var li=document.createElement("li");
+    var a=document.createElement("a");a.href=EMA+p.src;a.target="_blank";a.rel="noopener noreferrer";a.textContent=EMA+p.src;
+    li.appendChild(document.createTextNode(p.n+" — EMA: "));li.appendChild(a);ul.appendChild(li);
+  });
+}
+
 function startGame(){
-  st = {left:TOTAL, score:0, cured:0, rev:0, roles:[], pend:[], cur:null, bowl:[], method:null, tp:TOTAL, log:[], timer:null, over:false, phase:"talk"};
+  st = {left:TOTAL, score:0, cured:0, rev:0, roles:[], pend:[], cur:null, pick:null, tp:TOTAL, log:[], timer:null, over:false, phase:"talk"};
   $("start").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");
-  buildShelf();buildMethods();renderSound();
+  buildShelf();renderSound();
   updateHud();
   nextPatient();
   st.timer = setInterval(tick,1000);
@@ -207,7 +219,7 @@ function updateHud(){
 }
 
 function lines(p,key){
-  var list = p.remaining.map(function(id){return BY_ID[id][key]});
+  var list = p.remaining.map(function(id){return SBY[id][key]});
   if(list.length===1) return list[0];
   return list.map(function(t,i){return (i===0?"첫째, ":"둘째, ")+t}).join(" ");
 }
@@ -229,10 +241,10 @@ function nextPatient(){
     if(st.roles.length===0) st.roles = shuffle(ROLES);
     var role = st.roles.pop();
     var n = Math.random()<0.4 ? 2 : 1;
-    var ids = shuffle(RECIPES).slice(0,n).map(function(r){return r.id});
+    var ids = shuffle(SYMS).slice(0,n).map(function(s){return s.id});
     p = {who:role.who, face:role.face, remaining:ids, revisit:false, comp:null};
   }
-  st.cur = p; st.bowl=[]; st.method=null; st.tp=st.left; st.phase="talk";
+  st.cur = p; st.pick=null; st.tp=st.left; st.phase="talk";
   $("face").textContent = p.face;
   $("who").textContent = p.who + (p.revisit?" (재방문)":"");
   $("symptomTag").textContent = "";
@@ -241,13 +253,13 @@ function nextPatient(){
   else first = "“"+lines(p,"c1")+"”";
   $("pSay").textContent = first;
   $("mSay").classList.add("hidden");$("pSay2").classList.add("hidden");
-  $("notebox").classList.add("hidden");$("bench").classList.add("hidden");
+  $("bench").classList.add("hidden");
   $("msg").textContent="";$("msg").className="msg";
-  renderBowl();renderMethods();
+  renderBowl();
   var ch = $("choices"); ch.innerHTML="";
   var opts = [
     "어디가 어떻게 불편하신지 더 자세히 말씀해 주세요.",
-    "알겠어요. 쪽지를 찾아볼게요!",
+    "알겠어요. 약 선반을 살펴볼게요!",
     "어서 오세요. 앉아서 조금만 기다려 주세요."
   ];
   opts.forEach(function(t,i){
@@ -264,55 +276,38 @@ function answer(i,text){
   p2.classList.remove("hidden");
   $("symptomTag").textContent = "불편한 곳: 약 "+p.remaining.length+"가지 (무슨 증상인지는 단서로 추리!)";
   $("choices").innerHTML="";
-  var go = document.createElement("button");go.textContent="📜 쪽지함 열기";go.className="big";
-  go.onclick = openNotes;$("choices").appendChild(go);
+  var go = document.createElement("button");go.textContent="🌿 약 선반 열기";go.className="big";
+  go.onclick = openShelf;$("choices").appendChild(go);
 }
-function openNotes(){
+function openShelf(){
   $("choices").innerHTML="";
   st.phase="work";
-  $("notebox").classList.remove("hidden");$("bench").classList.remove("hidden");
-  var tabs = $("tabs");tabs.innerHTML="";
-  RECIPES.forEach(function(r){
-    var b = document.createElement("button");b.textContent = r.sym;
-    b.onclick = function(){showNote(r,b)};
-    tabs.appendChild(b);
-  });
-  $("noteView").innerHTML = "쪽지를 골라 주세요.";
-  $("notebox").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function showNote(r,btn){
-  Array.prototype.forEach.call($("tabs").children,function(x){x.classList.remove("on")});
-  btn.classList.add("on");
-  var html = "<h3>📜 "+r.sym+" 쪽지</h3>재료:<ul>";
-  r.ing.forEach(function(k){html += "<li>"+ING[k].e+" "+ING[k].n+"</li>"});
-  html += "</ul>방법: <b>"+r.m+"</b><br><small>(상상 속 재료입니다)</small>";
-  $("noteView").innerHTML = html;
+  $("bench").classList.remove("hidden");
+  $("bench").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function buildShelf(){
   var s=$("shelf");s.innerHTML="";
-  Object.keys(ING).forEach(function(k){
-    var b=document.createElement("button");
-    b.innerHTML="<span>"+ING[k].e+"</span>"+ING[k].n;
-    b.onclick=function(){ if(st.over||st.phase!=="work") return; if(st.bowl.length<6){st.bowl.push(k);renderBowl()} };
-    s.appendChild(b);
+  PLANTS.forEach(function(p){
+    var d=document.createElement("div");d.className="plant";d.id="pl_"+p.id;
+    d.innerHTML =
+      "<h3><span>"+p.e+"</span>"+esc(p.n)+"</h3>"+
+      "<div class=\"sci\">학명: "+esc(p.sci)+" · 쓰는 부위: "+esc(p.part)+"</div>"+
+      "<p class=\"hist\"><b>📚 전통적 쓰임(자료):</b> "+esc(p.hist)+"</p>"+
+      "<p class=\"fx\"><b>🎮 게임 효과(게임 설정):</b> "+esc(p.fxText)+"</p>"+
+      "<div class=\"src\">출처: EMA 약초 요약 · "+esc(p.src)+"</div>";
+    var b=document.createElement("button");b.textContent="이 약 고르기";
+    b.onclick=function(){ if(st.over||st.phase!=="work") return; st.pick=p.id; renderBowl(); };
+    d.appendChild(b);
+    s.appendChild(d);
   });
-}
-function buildMethods(){
-  var m=$("methods");m.innerHTML="";
-  METHODS.forEach(function(x){
-    var b=document.createElement("button");b.textContent=x;
-    b.onclick=function(){ if(st.phase!=="work") return; st.method=x;renderMethods()};
-    m.appendChild(b);
-  });
-}
-function renderMethods(){
-  Array.prototype.forEach.call($("methods").children,function(b){ b.classList.toggle("on",b.textContent===st.method); });
 }
 function renderBowl(){
-  $("bowl").textContent = st.bowl && st.bowl.length ? st.bowl.map(function(k){return ING[k].e+ING[k].n}).join("  ") : "비어 있음";
+  var b=$("bowl");
+  b.textContent = st.pick ? PBY[st.pick].e+" "+PBY[st.pick].n+" ("+PBY[st.pick].sci+")" : "아직 고르지 않았어요";
+  PLANTS.forEach(function(p){ var el=$("pl_"+p.id); if(el) el.classList.toggle("sel", st.pick===p.id); });
 }
-$("clearBtn").onclick=function(){ if(st.over||st.phase!=="work") return; st.bowl=[];st.method=null;renderBowl();renderMethods();$("msg").textContent="";$("msg").className="msg"; };
+$("clearBtn").onclick=function(){ if(st.over||st.phase!=="work") return; st.pick=null;renderBowl();$("msg").textContent="";$("msg").className="msg"; };
 
 function nextButton(){
   var nb=document.createElement("button");nb.className="big";nb.textContent="다음 환자 부르기 ▶";
@@ -324,20 +319,17 @@ function nextButton(){
 $("brewBtn").onclick=function(){
   if(st.over||!st.cur||st.phase!=="work") return;
   var p=st.cur, msg=$("msg");
-  if(st.bowl.length===0){msg.textContent="그릇이 비어 있어요. 재료를 먼저 넣어 보세요.";msg.className="msg bad";return}
-  if(!st.method){msg.textContent="만드는 방법(빻기·끓이기·섞기)을 골라 주세요.";msg.className="msg bad";return}
-  var a=st.bowl.slice().sort().join(",");
-  var hit=-1;
+  if(!st.pick){msg.textContent="먼저 약을 하나 골라 주세요.";msg.className="msg bad";return}
+  var plant=PBY[st.pick], hit=-1;
   for(var i=0;i<p.remaining.length;i++){
-    var r=BY_ID[p.remaining[i]];
-    if(r.ing.slice().sort().join(",")===a && r.m===st.method){hit=i;break}
+    if(plant.fx.indexOf(p.remaining[i])>=0){hit=i;break}
   }
   if(hit>=0){
-    var r2=BY_ID[p.remaining[hit]];
+    var sym=SBY[p.remaining[hit]];
     p.remaining.splice(hit,1);
     var used=st.tp-st.left, bonus=used<=30?50:(used<=60?25:0), pts=100+bonus;
     st.score+=pts; st.tp=st.left;
-    st.log.push(r2.sym+" · "+p.who+(p.revisit?"(재방문)":"")+" +"+pts+"점");
+    st.log.push(sym.sym+" · "+p.who+(p.revisit?"(재방문)":"")+" · "+plant.n+" +"+pts+"점");
     msg.className="msg good";
     if(p.remaining.length===0){
       st.cured++; st.phase="done";
@@ -345,13 +337,13 @@ $("brewBtn").onclick=function(){
       updateHud(); nextButton();
     }else{
       msg.textContent="✅ 한 가지 해결! (+"+pts+"점) 환자: “고마워요. 그런데 아직 불편한 곳이 "+p.remaining.length+"가지 남았어요.” 남은 단서를 다시 떠올려 보세요.";
-      st.bowl=[];st.method=null;renderBowl();renderMethods();
+      st.pick=null;renderBowl();
       $("symptomTag").textContent="불편한 곳: 아직 "+p.remaining.length+"가지 남음";
       $("pSay2").textContent="“"+lines(p,"c1")+"”";$("pSay2").classList.remove("hidden");
       updateHud();
     }
   }else{
-    /* 잘못 처방: 합병증, 나중에 재방문 */
+    /* 잘못 골랐을 때: 게임 속 합병증, 나중에 재방문 */
     st.score=Math.max(0,st.score-20); st.phase="done";
     var again="";
     if(!p.revisit){
@@ -361,9 +353,9 @@ $("brewBtn").onclick=function(){
     }else{
       again=" 환자는 화가 나서 다른 마을 약방으로 가 버렸어요.";
     }
-    st.log.push("처방 실패 · "+p.who+(p.revisit?"(재방문)":"")+" -20점");
+    st.log.push("잘못 고름 · "+p.who+(p.revisit?"(재방문)":"")+" · "+plant.n+" -20점");
     msg.className="msg bad";
-    msg.innerHTML="❌ 환자: “으악, 약이 이상해요! 몸이 더 이상해졌어요…” (-20점)"+again+"<div class=\"sfx\">🔊 (멀리 병원 쪽에서 비명 소리가 들려요! ~아악~)</div>";
+    msg.innerHTML="❌ 환자: “으악, 약이 이상해요! 몸이 더 이상해졌어요…” (-20점)"+again+"<div class=\"sfx\">🔊 (멀리 병원 쪽에서 비명 소리가 들려요! ~아악~ · 게임 속 효과음)</div>";
     updateHud(); scream(); nextButton();
   }
 };
@@ -379,6 +371,7 @@ function endGame(){
   window.scrollTo(0,0);
 }
 
+buildSources();
 $("startBtn").onclick=startGame;
 $("againBtn").onclick=startGame;
 })();
