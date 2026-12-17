@@ -65,51 +65,70 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.25;margin:6px 0 10px}
 "use strict";
 /* 단계 종류: pick = 순서대로 재료 고르기(order 지정), tap = 여러 번 누르기, choose = 하나 고르기 */
 var FOODS=[
-{id:"tomyum",icon:"🍲",name:"똠얌꿍",country:"태국",
+{id:"tomyum",icon:"🍲",name:"똠얌꿍",country:"태국",eat:{tool:"🥄",btn:"🥄 국물 한 숟갈 먹기",n:5,lines:["후루룩… 새콤한 맛이 먼저 와요!","매콤한 향이 퍼져요 🌶️","새우가 탱글탱글해요 🦐","버섯과 국물이 잘 어울려요","마지막 한 숟갈까지 맛있게!"]},
  steps:[
- {t:"pick",title:"1단계 · 냄비에 국물 재료 넣기",hint:"물부터 차례대로 넣어 보세요. (아래 순서대로 누르면 돼요)",
+ {t:"tap",title:"재료 손질하기",hint:"레몬그라스·갈랑가·버섯을 먹기 좋게 썰어요.",btn:"🔪 재료 썰기",n:4,emoji:"🔪"},
+ {t:"pick",title:"냄비에 국물 재료 넣기",hint:"물부터 차례대로 넣어 보세요.",
   items:[["💧","물"],["🌿","레몬그라스"],["🫚","갈랑가(생강과 비슷한 뿌리)"],["🍄","버섯"]]},
- {t:"tap",title:"2단계 · 보글보글 끓이기",hint:"버튼을 눌러 불을 올려요.",btn:"🔥 불 올리기",n:6,emoji:"♨️"},
- {t:"pick",title:"3단계 · 새우와 양념 넣기",hint:"순서대로 눌러 주세요.",
-  items:[["🦐","새우"],["🌶️","고추"],["🐟","피시소스"],["🍋","라임즙"]]}
+ {t:"tap",title:"보글보글 끓이기",hint:"버튼을 눌러 불을 올려요.",btn:"🔥 불 올리기",n:6,emoji:"♨️"},
+ {t:"pick",title:"새우 넣기",hint:"국물이 끓으면 새우를 넣어요.",items:[["🦐","새우"]]},
+ {t:"tap",title:"새우가 익을 때까지 기다리기",hint:"새우가 빨갛게 익을 때까지 눌러 기다려요.",btn:"⏳ 조금 더 끓이기",n:3,emoji:"🦐"},
+ {t:"pick",title:"양념 넣기",hint:"순서대로 눌러 주세요.",items:[["🌶️","고추"],["🐟","피시소스"],["🍋","라임즙"]]},
+ {t:"choose",title:"맵기 고르기",hint:"얼마나 맵게 할까요?",options:[["🌶️","순한 맛"],["🌶️🌶️","보통 맛"],["🌶️🌶️🌶️","매운 맛"]]},
+ {t:"tap",title:"저어서 섞기",hint:"국물이 골고루 섞이게 저어요.",btn:"🥄 저어 섞기",n:4,emoji:"🥄"},
+ {t:"pick",title:"고수 올리기",hint:"마지막으로 향긋한 허브를 올려요.",items:[["🌿","고수"]]}
  ],
  result:"새콤하고 매콤한 똠얌꿍 완성! 🍲",
  fact:"똠얌꿍은 새콤·매콤한 맛이 특징인 태국의 대표적인 수프로 알려져 있어요. 집마다 코코넛밀크를 넣기도 하고 넣지 않기도 해요."},
-{id:"bibim",icon:"🍚",name:"비빔밥",country:"한국",
+{id:"bibim",icon:"🍚",name:"비빔밥",country:"한국",eat:{tool:"🥄",btn:"🥄 한 숟갈 먹기",n:5,lines:["고소한 참기름 향이 나요!","나물이 아삭아삭해요 🥬","고추장이 살짝 매콤해요 🌶️","달걀과 밥이 부드럽게 어울려요","마지막 한 숟갈까지 냠냠!"]},
  steps:[
- {t:"pick",title:"1단계 · 그릇에 담기",hint:"밥을 먼저 담고 나물을 올려요.",
-  items:[["🍚","따뜻한 밥"],["🥕","당근"],["🥬","시금치"],["🥒","애호박"],["🍳","달걀 프라이"]]},
- {t:"pick",title:"2단계 · 양념 올리기",hint:"고추장을 올려요.",items:[["🌶️","고추장"],["🫒","참기름"]]},
- {t:"tap",title:"3단계 · 쓱쓱 비비기",hint:"버튼을 여러 번 눌러 비벼 주세요.",btn:"🥄 비비기",n:8,emoji:"🥄"}
+ {t:"tap",title:"밥 짓기",hint:"쌀을 씻고 밥을 지어요.",btn:"🍚 밥 짓기",n:4,emoji:"🍚"},
+ {t:"tap",title:"나물 손질하기",hint:"당근·애호박을 가늘게 썰고 시금치를 다듬어요.",btn:"🔪 채소 손질",n:4,emoji:"🔪"},
+ {t:"pick",title:"그릇에 담기",hint:"밥을 먼저 담고 나물을 올려요.",
+  items:[["🍚","따뜻한 밥"],["🥕","당근"],["🥬","시금치"],["🥒","애호박"]]},
+ {t:"tap",title:"달걀 프라이 부치기",hint:"팬에 달걀을 깨서 익혀요.",btn:"🍳 달걀 익히기",n:3,emoji:"🍳"},
+ {t:"pick",title:"달걀 올리기",hint:"비빔밥 가운데에 올려요.",items:[["🍳","달걀 프라이"]]},
+ {t:"pick",title:"양념 올리기",hint:"고추장을 올리고 참기름을 둘러요.",items:[["🌶️","고추장"],["🫒","참기름"]]},
+ {t:"tap",title:"쓱쓱 비비기",hint:"버튼을 여러 번 눌러 비벼 주세요.",btn:"🥄 비비기",n:8,emoji:"🥄"}
  ],
  result:"고소하고 알록달록한 비빔밥 완성! 🍚",
  fact:"비빔밥은 밥 위에 여러 재료를 올려 비벼 먹는 한국 음식이에요. 지역마다 올리는 재료가 다양해요."},
-{id:"mandu",icon:"🥟",name:"만두",country:"중국",
+{id:"mandu",icon:"🥟",name:"만두",country:"중국",eat:{tool:"🥢",btn:"🥢 만두 한 입 먹기",n:5,lines:["호호 불어서 한 입! 🥟","따뜻한 육즙이 느껴져요","쫄깃한 만두피가 맛있어요","소스에 콕 찍어 먹어요","마지막 만두까지 냠냠!"]},
  steps:[
- {t:"tap",title:"1단계 · 반죽 치대기",hint:"밀가루 반죽을 눌러 주세요.",btn:"👐 반죽 치대기",n:5,emoji:"⚪"},
- {t:"choose",title:"2단계 · 속(소) 고르기",hint:"어떤 속을 넣을까요? 하나를 골라요.",
+ {t:"tap",title:"반죽 치대기",hint:"밀가루 반죽을 눌러 주세요.",btn:"👐 반죽 치대기",n:5,emoji:"⚪"},
+ {t:"tap",title:"반죽 밀어 펴기",hint:"밀대로 얇고 동그랗게 밀어요.",btn:"🪵 밀대로 밀기",n:4,emoji:"⭕"},
+ {t:"choose",key:"fill",title:"속(소) 고르기",hint:"어떤 속을 넣을까요? 하나를 골라요.",
   options:[["🐖","돼지고기 부추 소"],["🥬","채소 소"],["🦐","새우 소"]]},
- {t:"drag",title:"3단계 · 속을 반죽 위에 올리기",hint:"속 동그라미를 손가락으로 끌어서 반죽 위에 놓아요.",mode:"drop",emoji:"🥟"},
- {t:"drag",title:"4단계 · 반죽 접기",hint:"반죽 위쪽을 손가락으로 아래로 쓸어 내려 반으로 접어요.",mode:"fold",emoji:"🥟"},
- {t:"tap",title:"5단계 · 찜기에 찌기",hint:"불을 켜고 김이 올라올 때까지 눌러요.",btn:"♨️ 쪄 내기",n:5,emoji:"♨️"}
+ {t:"tap",title:"속 재료 다지고 간하기",hint:"속 재료를 잘게 다져 양념과 섞어요.",btn:"🔪 다지고 섞기",n:4,emoji:"🔪"},
+ {t:"drag",title:"속을 반죽 위에 올리기",hint:"속 동그라미를 손가락으로 끌어서 반죽 위에 놓아요.",mode:"drop",emoji:"🥟"},
+ {t:"drag",title:"반죽 접기",hint:"반죽 위쪽을 손가락으로 아래로 쓸어 내려 반으로 접어요.",mode:"fold",emoji:"🥟"},
+ {t:"tap",title:"가장자리 꼭꼭 붙이기",hint:"터지지 않게 가장자리를 눌러 붙여요.",btn:"🤏 꼭꼭 누르기",n:4,emoji:"🤏"},
+ {t:"tap",title:"찜기에 찌기",hint:"불을 켜고 김이 올라올 때까지 눌러요.",btn:"♨️ 쪄 내기",n:5,emoji:"♨️"},
+ {t:"choose",title:"접시에 담고 소스 고르기",hint:"찍어 먹을 소스를 골라요.",options:[["🫙","간장"],["🍶","식초 간장"],["🌶️","매콤 소스"]]}
  ],
  result:"김이 모락모락 나는 만두 완성! 🥟",
  fact:"만두는 중국을 비롯해 여러 나라에서 즐기는 음식이에요. 찌거나 삶거나 구워서 먹는 등 방법이 다양해요."},
-{id:"naeng",icon:"🍜",name:"평양냉면",country:"북한",
+{id:"naeng",icon:"🍜",name:"평양냉면",country:"북한",eat:{tool:"🥢",btn:"🥢 면 한 젓가락 먹기",n:5,lines:["후루룩! 시원한 육수가 들어와요 🥣","면이 쫄깃쫄깃해요","오이가 아삭해요 🥒","배의 단맛이 은은해요 🍐","마지막 육수까지 시원하게!"]},
  steps:[
- {t:"tap",title:"1단계 · 면 삶기",hint:"끓는 물에 면을 삶아요.",btn:"🔥 면 삶기",n:5,emoji:"🍜"},
- {t:"tap",title:"2단계 · 찬물에 헹구기",hint:"차가운 물에 여러 번 헹궈 쫄깃하게 만들어요.",btn:"🧊 찬물에 헹구기",n:4,emoji:"💧"},
- {t:"pick",title:"3단계 · 그릇에 담고 육수 붓기",hint:"순서대로 눌러 주세요.",items:[["🍜","면"],["🥣","차가운 육수"]]},
- {t:"pick",title:"4단계 · 고명 올리기",hint:"올리고 싶은 고명을 눌러요.",items:[["🥒","오이"],["🍐","배"],["🥩","편육"],["🥚","삶은 달걀"]]}
+ {t:"tap",title:"육수 차게 식히기",hint:"준비한 육수를 시원하게 식혀요.",btn:"🧊 육수 식히기",n:3,emoji:"🧊"},
+ {t:"tap",title:"면 삶기",hint:"끓는 물에 면을 삶아요.",btn:"🔥 면 삶기",n:5,emoji:"🍜"},
+ {t:"tap",title:"찬물에 헹구기",hint:"차가운 물에 여러 번 헹궈 쫄깃하게 만들어요.",btn:"🧊 찬물에 헹구기",n:4,emoji:"💧"},
+ {t:"tap",title:"물기 빼기",hint:"체에 밭쳐 물기를 털어요.",btn:"🫗 물기 털기",n:3,emoji:"💦"},
+ {t:"pick",title:"그릇에 담고 육수 붓기",hint:"순서대로 눌러 주세요.",items:[["🍜","면"],["🥣","차가운 육수"]]},
+ {t:"pick",title:"고명 올리기",hint:"올리고 싶은 고명을 눌러요.",items:[["🥒","오이"],["🍐","배"],["🥩","편육"],["🥚","삶은 달걀"]]},
+ {t:"choose",title:"곁들이 고르기",hint:"먹기 전에 무엇을 넣어 볼까요?",options:[["🫙","식초"],["🟡","겨자"],["➖","그대로 먹기"]]}
  ],
  result:"시원한 평양냉면 완성! 🍜",
  fact:"평양냉면은 차갑게 먹는 메밀면 요리로 알려져 있어요. 먹는 사람에 따라 식초나 겨자를 곁들이기도 해요."},
-{id:"pho",icon:"🍜",name:"쌀국수",country:"베트남",
+{id:"pho",icon:"🍜",name:"쌀국수",country:"베트남",eat:{tool:"🥢",btn:"🥢 면과 국물 먹기",n:5,lines:["후루룩! 따뜻한 국물이 좋아요 ♨️","쌀국수 면이 부드러워요","소고기가 야들야들해요 🥩","허브 향이 상큼해요 🌿","마지막 국물까지 호로록!"]},
  steps:[
- {t:"pick",title:"1단계 · 쌀국수 면 담기",hint:"면을 먼저 담아요.",items:[["🍜","쌀국수 면"]]},
- {t:"tap",title:"2단계 · 뜨거운 육수 붓기",hint:"국자로 육수를 부어요.",btn:"🥄 육수 붓기",n:4,emoji:"♨️"},
- {t:"pick",title:"3단계 · 고기와 채소 올리기",hint:"순서대로 눌러 주세요.",items:[["🥩","소고기"],["🧅","양파"],["🌱","숙주"],["🌿","허브(고수·바질)"]]},
- {t:"choose",title:"4단계 · 마지막 맛내기",hint:"무엇을 더할까요? 하나를 골라요.",
+ {t:"pick",title:"육수 재료 넣기",hint:"냄비에 순서대로 넣어요.",items:[["🦴","소뼈"],["⭐","팔각(향신료)"],["🧅","양파"]]},
+ {t:"tap",title:"육수 오래 끓이기",hint:"약한 불에서 천천히 끓여요.",btn:"♨️ 푹 끓이기",n:5,emoji:"♨️"},
+ {t:"tap",title:"쌀국수 면 불리기",hint:"말린 면을 따뜻한 물에 불려요.",btn:"💧 면 불리기",n:3,emoji:"💧"},
+ {t:"pick",title:"쌀국수 면 담기",hint:"면을 먼저 담아요.",items:[["🍜","쌀국수 면"]]},
+ {t:"tap",title:"뜨거운 육수 붓기",hint:"국자로 육수를 부어요.",btn:"🥄 육수 붓기",n:4,emoji:"♨️"},
+ {t:"pick",title:"고기와 채소 올리기",hint:"순서대로 눌러 주세요.",items:[["🥩","소고기"],["🧅","양파"],["🌱","숙주"],["🌿","허브(고수·바질)"]]},
+ {t:"choose",title:"마지막 맛내기",hint:"무엇을 더할까요? 하나를 골라요.",
   options:[["🍋","라임 즙 짜기"],["🌶️","고추 올리기"],["🫙","소스 곁들이기"]]}
  ],
  result:"따뜻하고 향긋한 쌀국수 완성! 🍜",
@@ -135,10 +154,10 @@ function start(){renderMenu();runStep(0,[])}
 function runStep(si,pot){
  var f=FOODS[cur];stage.innerHTML="";
  var h=el("h2",null,f.icon+" "+f.name);stage.appendChild(h);
- stage.appendChild(el("div","country",f.country+" · "+(si<f.steps.length?(si+1)+" / "+f.steps.length+" 단계":"완성")));
- if(si>=f.steps.length){finish(f,pot);return}
+ stage.appendChild(el("div","country",f.country+" · "+(si<f.steps.length?(si+1)+" / "+f.steps.length+" 단계":"먹기 시간")));
+ if(si>=f.steps.length){eatPhase(f,pot);return}
  var s=f.steps[si];
- stage.appendChild(el("div","step",s.title));
+ stage.appendChild(el("div","step",(si+1)+"단계 · "+s.title));
  stage.appendChild(el("p","hint",s.hint));
  var potEl=el("div","pot");potEl.setAttribute("aria-label","만드는 중인 그릇");
  pot.forEach(function(p){potEl.appendChild(el("span","item",p))});
@@ -167,7 +186,7 @@ function doDrag(s,si,pot,potEl,msg){
   potEl.appendChild(el("span","item",s.emoji));pot.push(s.emoji);
   var nx=el("button","act","다음 단계 ▶");nx.type="button";nx.onclick=function(){runStep(si+1,pot)};stage.appendChild(nx);
  }
- var fill=pot.length?pot[pot.length-1]:"🥟";
+ var fill=pot.fill||"🥟";
  if(s.mode==="drop"){
   tok=el("div","tok",fill);tok.setAttribute("aria-label","속");z.appendChild(tok);
   msg.textContent="속을 끌어서 반죽 위에 놓아 보세요.";
@@ -180,6 +199,8 @@ function doDrag(s,si,pot,potEl,msg){
    var cx=a.left+a.width/2,cy=a.top+a.height/2;
    if(cx>b.left&&cx<b.right&&cy>b.top&&cy<b.bottom){tok.style.left=(b.left-z.getBoundingClientRect().left+43)+"px";tok.style.top=(b.top-z.getBoundingClientRect().top+43)+"px";dough.textContent="";finishDrag()}
    else{msg.className="msg bad";msg.textContent="반죽 위까지 더 끌어 주세요.";tok.style.left="12px";tok.style.top="12px"}};
+  var fb0=el("button","act","손으로 끌기 어려우면 눌러서 올리기");fb0.type="button";fb0.style.cssText="background:#fff;color:#3a2a1c;font-size:16px;min-height:48px;margin-top:8px";
+  fb0.onclick=function(){if(done)return;tok.style.display="none";dough.textContent="";finishDrag();fb0.remove()};stage.appendChild(fb0);
  }else{
   dough.textContent=fill;msg.textContent="반죽을 위에서 아래로 쓸어 내려 보세요.";
   var sy=null;
@@ -244,7 +265,7 @@ function doChoose(s,si,pot,potEl,msg){
   var b=el("button",null,o[0]+" "+o[1]);b.type="button";
   b.onclick=function(){
    Array.prototype.forEach.call(box.children,function(x){x.disabled=true});
-   potEl.appendChild(el("span","item",o[0]));pot.push(o[0]);
+   potEl.appendChild(el("span","item",o[0]));pot.push(o[0]);if(s.key)pot[s.key]=o[0];
    msg.textContent=o[1]+" — 좋은 선택이에요! ✔";
    var nx=el("button","act","다음 단계 ▶");nx.type="button";nx.style.marginTop="10px";
    nx.onclick=function(){runStep(si+1,pot)};stage.appendChild(nx);
@@ -254,10 +275,32 @@ function doChoose(s,si,pot,potEl,msg){
  stage.insertBefore(box,msg.nextSibling);
 }
 
-function finish(f,pot){
- doneSet[f.id]=true;renderMenu();
- var potEl=el("div","pot");pot.forEach(function(p){potEl.appendChild(el("span","item",p))});
+function eatPhase(f,pot){
+ var e=f.eat,left=pot.filter(function(x){return x!=="🔪"&&x!=="♨️"&&x!=="⚪"&&x!=="⭕"&&x!=="🤏"&&x!=="🥄"&&x!=="💦"&&x!=="💧"&&x!=="🧊"});
+ stage.appendChild(el("div","step","🍽️ 이제 먹어 볼까요?"));
+ stage.appendChild(el("p","hint","직접 만든 "+f.name+"을(를) "+e.n+"번 나누어 먹어요. 버튼을 눌러 보세요."));
+ var potEl=el("div","pot");left.forEach(function(p){potEl.appendChild(el("span","item",p))});
  stage.appendChild(bowl(potEl,f,true));
+ var bar=el("div","bar"),fill=el("i");bar.appendChild(fill);stage.appendChild(bar);
+ var msg=el("div","msg","잘 먹겠습니다! 🙏");stage.appendChild(msg);
+ var b=el("button","act",e.btn);b.type="button";stage.appendChild(b);
+ var n=0;
+ b.onclick=function(){
+  n++;fill.style.width=Math.round(n/e.n*100)+"%";msg.className="msg";msg.textContent=e.lines[n-1];
+  var cnt=Math.ceil(left.length/e.n);
+  for(var k=0;k<cnt&&potEl.firstChild;k++)potEl.removeChild(potEl.firstChild);
+  potEl.classList.remove("shake");void potEl.offsetWidth;potEl.classList.add("shake");
+  if(n>=e.n){
+   b.disabled=true;potEl.innerHTML="";potEl.appendChild(el("span","item","😋"));
+   msg.textContent="깨끗이 다 먹었어요! 잘 먹었습니다 😋";
+   var nx=el("button","act","결과 보기 ▶");nx.type="button";nx.style.marginTop="10px";
+   nx.onclick=function(){stage.innerHTML="";finish(f,pot,true)};stage.appendChild(nx);
+  }
+ };
+}
+function finish(f,pot,ate){
+ doneSet[f.id]=true;renderMenu();
+ stage.insertBefore(el("h2",null,f.icon+" "+f.name),stage.firstChild);
  var r=el("div","result");
  r.appendChild(el("h3",null,"🎉 "+f.result));
  r.appendChild(el("p",null,f.fact));
