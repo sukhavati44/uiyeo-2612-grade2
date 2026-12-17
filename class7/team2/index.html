@@ -37,6 +37,15 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.25;margin:6px 0 10px}
 .result h3{margin:0 0 6px;font-size:22px}
 .result p{margin:6px 0;font-size:17px}
 .again{margin-top:12px}
+.bowl{position:relative;margin:12px 0}
+.bowl svg{display:block;width:100%;height:auto}
+.bowl .pot{position:absolute;left:8%;right:8%;top:6%;bottom:30%;margin:0;min-height:0;background:transparent;border:0;padding:4px;font-size:30px;overflow:hidden}
+.steam{position:absolute;left:0;right:0;top:-6px;text-align:center;font-size:26px;opacity:.7;animation:up 2s infinite}
+@keyframes up{0%{transform:translateY(8px);opacity:0}50%{opacity:.8}100%{transform:translateY(-10px);opacity:0}}
+.dz{position:relative;height:210px;margin:12px 0;border-radius:20px;background:#fbe3c4;border:3px dashed #e0a56b;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.dz .dough{position:absolute;left:50%;top:52%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:#fffaf0;border:4px solid #e8d3b0;display:grid;place-items:center;font-size:44px;transition:all .3s}
+.dz .dough.fold{height:90px;margin-top:-45px;border-radius:75px 75px 20px 20px}
+.dz .tok{position:absolute;left:12px;top:12px;width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid #ff8a3d;display:grid;place-items:center;font-size:36px;cursor:grab;touch-action:none;z-index:2}
 .shake{animation:sh .25s infinite}
 @keyframes sh{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .note{font-size:15px;color:#7b6552;margin-top:22px}
@@ -80,8 +89,9 @@ var FOODS=[
  {t:"tap",title:"1단계 · 반죽 치대기",hint:"밀가루 반죽을 눌러 주세요.",btn:"👐 반죽 치대기",n:5,emoji:"⚪"},
  {t:"choose",title:"2단계 · 속(소) 고르기",hint:"어떤 속을 넣을까요? 하나를 골라요.",
   options:[["🐖","돼지고기 부추 소"],["🥬","채소 소"],["🦐","새우 소"]]},
- {t:"tap",title:"3단계 · 빚어서 접기",hint:"눌러서 주름을 잡아요.",btn:"🤏 주름 잡기",n:6,emoji:"🥟"},
- {t:"tap",title:"4단계 · 찜기에 찌기",hint:"불을 켜고 김이 올라올 때까지 눌러요.",btn:"♨️ 쪄 내기",n:5,emoji:"♨️"}
+ {t:"drag",title:"3단계 · 속을 반죽 위에 올리기",hint:"속 동그라미를 손가락으로 끌어서 반죽 위에 놓아요.",mode:"drop",emoji:"🥟"},
+ {t:"drag",title:"4단계 · 반죽 접기",hint:"반죽 위쪽을 손가락으로 아래로 쓸어 내려 반으로 접어요.",mode:"fold",emoji:"🥟"},
+ {t:"tap",title:"5단계 · 찜기에 찌기",hint:"불을 켜고 김이 올라올 때까지 눌러요.",btn:"♨️ 쪄 내기",n:5,emoji:"♨️"}
  ],
  result:"김이 모락모락 나는 만두 완성! 🥟",
  fact:"만두는 중국을 비롯해 여러 나라에서 즐기는 음식이에요. 찌거나 삶거나 구워서 먹는 등 방법이 다양해요."},
@@ -132,14 +142,54 @@ function runStep(si,pot){
  stage.appendChild(el("p","hint",s.hint));
  var potEl=el("div","pot");potEl.setAttribute("aria-label","만드는 중인 그릇");
  pot.forEach(function(p){potEl.appendChild(el("span","item",p))});
- if(!pot.length)potEl.appendChild(el("span",null,"🥣"));
- stage.appendChild(potEl);
+ stage.appendChild(bowl(potEl,f,pot.length>0));
  var msg=el("div","msg","");stage.appendChild(msg);
  if(s.t==="pick")doPick(s,si,pot,potEl,msg);
+ else if(s.t==="drag")doDrag(s,si,pot,potEl,msg);
  else if(s.t==="tap")doTap(s,si,pot,potEl,msg);
  else doChoose(s,si,pot,potEl,msg);
 }
 
+var BOWLS={tomyum:["#e8743b","#fff"],bibim:["#f4f0e6","#b8783c"],mandu:["#8bc6e8","#e8f4fb"],naeng:["#dcefff","#fff"],pho:["#f2c27a","#fff"]};
+function bowl(potEl,f,hot){
+ var c=BOWLS[f.id]||["#eee","#fff"],w=el("div","bowl");
+ w.innerHTML='<svg viewBox="0 0 300 190" role="img" aria-label="'+f.name+' 그릇"><ellipse cx="150" cy="178" rx="95" ry="8" fill="#e0c9a8"/><path d="M14 60 Q150 40 286 60 Q276 150 214 170 Q150 182 86 170 Q24 150 14 60Z" fill="'+c[1]+'" stroke="#c9a47a" stroke-width="4"/><ellipse cx="150" cy="58" rx="132" ry="18" fill="'+c[0]+'" stroke="#c9a47a" stroke-width="3"/></svg>';
+ w.appendChild(potEl);
+ if(hot&&f.id!=="naeng"){var st=el("div","steam","♨ ♨ ♨");w.appendChild(st)}
+ return w;
+}
+function doDrag(s,si,pot,potEl,msg){
+ var z=el("div","dz"),dough=el("div","dough","⚪"),tok=null,done=false;
+ z.appendChild(dough);stage.insertBefore(z,msg);
+ function finishDrag(){
+  if(done)return;done=true;
+  msg.className="msg";msg.textContent="잘했어요! ✔";
+  potEl.appendChild(el("span","item",s.emoji));pot.push(s.emoji);
+  var nx=el("button","act","다음 단계 ▶");nx.type="button";nx.onclick=function(){runStep(si+1,pot)};stage.appendChild(nx);
+ }
+ var fill=pot.length?pot[pot.length-1]:"🥟";
+ if(s.mode==="drop"){
+  tok=el("div","tok",fill);tok.setAttribute("aria-label","속");z.appendChild(tok);
+  msg.textContent="속을 끌어서 반죽 위에 놓아 보세요.";
+  var dx=0,dy=0,drag=false;
+  tok.onpointerdown=function(e){if(done)return;drag=true;tok.setPointerCapture(e.pointerId);e.preventDefault()};
+  tok.onpointermove=function(e){if(!drag)return;var r=z.getBoundingClientRect();
+   tok.style.left=Math.max(0,Math.min(r.width-64,e.clientX-r.left-32))+"px";tok.style.top=Math.max(0,Math.min(r.height-64,e.clientY-r.top-32))+"px"};
+  tok.onpointerup=tok.onpointercancel=function(){if(!drag)return;drag=false;
+   var a=tok.getBoundingClientRect(),b=dough.getBoundingClientRect();
+   var cx=a.left+a.width/2,cy=a.top+a.height/2;
+   if(cx>b.left&&cx<b.right&&cy>b.top&&cy<b.bottom){tok.style.left=(b.left-z.getBoundingClientRect().left+43)+"px";tok.style.top=(b.top-z.getBoundingClientRect().top+43)+"px";dough.textContent="";finishDrag()}
+   else{msg.className="msg bad";msg.textContent="반죽 위까지 더 끌어 주세요.";tok.style.left="12px";tok.style.top="12px"}};
+ }else{
+  dough.textContent=fill;msg.textContent="반죽을 위에서 아래로 쓸어 내려 보세요.";
+  var sy=null;
+  z.onpointerdown=function(e){if(done)return;sy=e.clientY;z.setPointerCapture(e.pointerId);e.preventDefault()};
+  z.onpointermove=function(e){if(sy===null||done)return;if(e.clientY-sy>60){sy=null;dough.classList.add("fold");dough.textContent="🥟";finishDrag()}};
+  z.onpointerup=z.onpointercancel=function(){if(!done&&sy!==null){sy=null;msg.className="msg bad";msg.textContent="조금 더 길게 쓸어 내려 주세요."}};
+  var fb=el("button","act","손으로 끌기 어려우면 눌러서 접기");fb.type="button";fb.style.cssText="background:#fff;color:#3a2a1c;font-size:16px;min-height:48px;margin-top:8px";
+  fb.onclick=function(){if(done)return;dough.classList.add("fold");dough.textContent="🥟";finishDrag();fb.remove()};stage.appendChild(fb);
+ }
+}
 function doPick(s,si,pot,potEl,msg){
  var idx=0,box=el("div","opts");
  /* 보기는 섞어서 보여 주고, 순서대로 눌러야 함 */
@@ -207,7 +257,7 @@ function doChoose(s,si,pot,potEl,msg){
 function finish(f,pot){
  doneSet[f.id]=true;renderMenu();
  var potEl=el("div","pot");pot.forEach(function(p){potEl.appendChild(el("span","item",p))});
- stage.appendChild(potEl);
+ stage.appendChild(bowl(potEl,f,true));
  var r=el("div","result");
  r.appendChild(el("h3",null,"🎉 "+f.result));
  r.appendChild(el("p",null,f.fact));
