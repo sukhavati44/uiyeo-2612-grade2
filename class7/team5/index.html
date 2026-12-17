@@ -12,9 +12,31 @@ main{max-width:640px;margin:auto;padding:20px 16px 48px}
 h1{font-size:clamp(26px,7vw,36px);line-height:1.25;margin:4px 0 8px}
 .intro{margin:0 0 14px;color:#5a4e60}
 .stage{position:sticky;top:0;z-index:5;background:#f6efe0;padding:6px 0 8px}
-.stagebox{background:#fff8e8;border:2px solid #d9c48a;border-radius:20px;padding:6px;text-align:center}
-.stagebox svg{height:min(44vh,400px);width:auto;max-width:100%;display:block;margin:auto}
-.info{margin-top:8px;background:#fff;border:1px solid #e3d5ac;border-radius:14px;padding:10px 14px;font-size:16px;min-height:3.6em}
+.stagebox{background:#fff8e8;border:2px solid #d9c48a;border-radius:20px;padding:6px;display:flex;align-items:center;gap:8px;position:relative}
+.fig{flex:0 0 auto;text-align:center}
+.fig svg{height:min(32vh,300px);width:auto;display:block;margin:auto}
+.cap{font-size:13px;color:#7a6a3a;margin:0;line-height:1.3;max-width:170px}
+.bcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.bubble{position:relative;background:#fff;border:2px solid #6b3fa0;border-radius:18px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.4;color:#3b2260;cursor:pointer;text-align:left;font-family:inherit;width:100%}
+.bubble:before{content:"";position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:12px solid #6b3fa0;border-left:0}
+.bubble:after{content:"";position:absolute;left:-8px;top:50%;margin-top:-7px;border:7px solid transparent;border-right:10px solid #fff;border-left:0}
+.bubble small{display:block;font-weight:400;font-size:13px;color:#7a6a8a;margin-top:4px}
+.bubble.ok{background:#e9f8ee;border-color:#2e9c6a;color:#17623f}
+.bubble.ok:after{border-right-color:#e9f8ee}.bubble.ok:before{border-right-color:#2e9c6a}
+.flash{display:none;position:absolute;top:8px;left:10px;background:#fff;border:2px solid #c9a227;border-radius:12px;padding:2px 10px;font-size:15px;font-weight:700;color:#8a6a1f;z-index:2}
+.flash.on{display:block}
+#fig{transform:rotate(var(--t,0deg));transform-origin:150px 490px;transition:transform .5s}
+.al{transform:rotate(var(--al,0deg));transform-origin:100px 190px;transition:transform .5s}
+.ar{transform:rotate(var(--ar,0deg));transform-origin:200px 190px;transition:transform .5s}
+.spark{opacity:0}
+svg.posed .spark{opacity:1;animation:tw 1.6s ease-in-out infinite}
+svg.posed .spark.b{animation-delay:.5s}svg.posed .spark.c{animation-delay:1s}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.spark{transform-box:fill-box;transform-origin:center}
+#crown,#earring,#necklace,#top,#belt,#skirt{cursor:pointer}
+@media(prefers-reduced-motion:reduce){#fig,.al,.ar{transition:none}svg.posed .spark{animation:none}}
+.info{margin-top:8px;background:#fff;border:1px solid #e3d5ac;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.5;max-height:17vh;overflow-y:auto}
+.info .h{margin-top:4px;color:#4a3d52}
 .info b{color:#6b3fa0}
 section.cat{background:#fff;border:1px solid #e3d5ac;border-radius:18px;padding:14px;margin:14px 0}
 section.cat h2{font-size:21px;margin:0 0 10px}
@@ -40,12 +62,15 @@ section.cat h2{font-size:21px;margin:0 0 10px}
 
 <div class="stage">
   <div class="stagebox">
+    <div class="flash" id="flash">📸 찰칵!</div>
+    <div class="fig">
     <svg id="doll" viewBox="0 0 300 520" role="img" aria-label="신라 의상을 입은 인물 그림">
       <defs>
         <clipPath id="skirtClip"><path d="M108 305 L192 305 L226 488 L74 488 Z"/></clipPath>
       </defs>
       <rect x="0" y="0" width="300" height="520" fill="#fff8e8"/>
       <ellipse cx="150" cy="500" rx="105" ry="12" fill="#00000014"/>
+      <g id="fig">
       <!-- 뒷머리 -->
       <path d="M104 112 Q100 50 150 48 Q200 50 196 112 L198 160 Q150 150 102 160 Z" fill="#2a1d1a"/>
       <!-- 속옷(기본) -->
@@ -54,6 +79,8 @@ section.cat h2{font-size:21px;margin:0 0 10px}
       <path d="M108 305 L192 305 L226 488 L74 488 Z" fill="#f5efe0" stroke="#d8cfba"/>
       <!-- 신발 -->
       <path d="M96 482 Q96 470 118 472 L132 490 L96 492 Z M204 482 Q204 470 182 472 L168 490 L204 492 Z" fill="#3a2a2a"/>
+      <g class="al"><path d="M102 184 L72 214 L60 352 L92 358 L104 252 Z" fill="#f5efe0" stroke="#d8cfba"/><circle cx="75" cy="368" r="9" fill="#f5d8bb"/></g>
+      <g class="ar"><path d="M198 184 L228 214 L240 352 L208 358 L196 252 Z" fill="#f5efe0" stroke="#d8cfba"/><circle cx="225" cy="368" r="9" fill="#f5d8bb"/></g>
       <g id="skirt"></g>
       <g id="top"></g>
       <g id="belt"></g>
@@ -66,9 +93,17 @@ section.cat h2{font-size:21px;margin:0 0 10px}
       <g id="earring"></g>
       <g id="necklace"></g>
       <g id="crown"></g>
+      </g>
+      <g class="spark"><path d="M40 120 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5Z" fill="#f2d36b"/></g>
+      <g class="spark b"><path d="M258 90 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z" fill="#f2d36b"/></g>
+      <g class="spark c"><path d="M250 300 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5Z" fill="#f2d36b"/></g>
+      <g class="spark c"><path d="M36 330 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4Z" fill="#f2d36b"/></g>
     </svg>
+    <p class="cap" id="cap">옷을 입히면 모델처럼 포즈를 잡아요.</p>
+    </div>
+    <div class="bcol"><button type="button" class="bubble" id="bubble" aria-live="polite"></button></div>
   </div>
-  <div class="info" id="info">아래에서 하나씩 골라 보세요. 설명이 여기에 나와요.</div>
+  <div class="info" id="info">아래에서 하나씩 골라 보세요. 고르거나 인물이 걸친 유물을 누르면 설명이 여기에 나와요.</div>
 </div>
 
 <div id="cats"></div>
@@ -89,7 +124,7 @@ section.cat h2{font-size:21px;margin:0 0 10px}
   <ul>
     <li>신라 상의는 엉덩이 근처까지 내려오는 <b>긴 저고리 모양</b>이고, 허리에 띠를 매요. 조선 한복의 짧은 저고리와 고름 모양이 아니에요.</li>
     <li>치마는 <b>세로 줄 색을 맞춘 주름치마</b>로 그렸어요.</li>
-    <li>금관·귀걸이·목걸이는 무덤에서 나온 유물을 바탕으로 한 모습이에요.</li>
+    <li>금관·귀걸이·목걸이는 무덤에서 나온 유물을 바탕으로 한 모습이에요. 옷은 천이 남아 있지 않아 그림·흙 인형·기록을 참고한 예시예요.</li>
   </ul>
 </div>
 <div class="note">
@@ -112,9 +147,8 @@ function stripes(cols,w){
 }
 function jacket(c,trim){
   return '<path d="M100 182 L200 182 L206 345 L94 345 Z" fill="'+c+'"/>'+
-  '<path d="M102 184 L70 214 L58 352 L92 358 L104 252 Z" fill="'+c+'" stroke="#0003"/>'+
-  '<path d="M198 184 L230 214 L242 352 L208 358 L196 252 Z" fill="'+c+'" stroke="#0003"/>'+
-  '<path d="M58 352 L92 358 M242 352 L208 358" stroke="'+trim+'" stroke-width="7"/>'+
+  '<g class="al"><path d="M102 184 L70 214 L58 352 L92 358 L104 252 Z" fill="'+c+'" stroke="#0003"/><path d="M58 352 L92 358" stroke="'+trim+'" stroke-width="7"/></g>'+
+  '<g class="ar"><path d="M198 184 L230 214 L242 352 L208 358 L196 252 Z" fill="'+c+'" stroke="#0003"/><path d="M242 352 L208 358" stroke="'+trim+'" stroke-width="7"/></g>'+
   '<path d="M94 345 L206 345" stroke="'+trim+'" stroke-width="7"/>'+
   '<path d="M124 182 L172 268 M176 182 L150 232" stroke="'+trim+'" stroke-width="7" fill="none" stroke-linecap="round"/>'+
   '<path d="M172 268 L172 345" stroke="#0004" stroke-width="2"/>';
@@ -182,8 +216,46 @@ var CATS=[
   {n:'세로 배색(남·흰)',c:'#3a5fa8',d:'<b>남색·흰색 배색 치마</b> — 남색과 흰색이 세로로 번갈아 나오는 주름치마예요.',s:stripes(['#2c4d96','#f2eee2','#7f9cd0'],14)}
  ]}
 ];
+var H={
+ 'crown:1':'경주 대릉원 일대의 큰 무덤(금관총·천마총 등)에서 나온 5~6세기쯤의 금관을 바탕으로 그렸어요. 이마를 두르는 띠 위에 \'出\'자 모양 장식을 세웠고, 나무나 사슴뿔을 닮았다고 보는 설이 있어요. 금관은 여러 점이 국보로 지정되어 있어요. 아주 얇은 금판이라, 살아 있을 때 썼는지 무덤에 넣으려고 만들었는지는 학자마다 의견이 달라요.',
+ 'crown:2':'곡옥은 굽은 모양의 옥 구슬이에요. 신라 금관에는 금 장식(달개)과 함께 초록빛 곡옥이 많이 달려 있어요. 곡옥이 무엇을 뜻하는지는 정확히 밝혀지지 않았어요.',
+ 'crown:3':'금동은 구리에 금을 입힌 것이에요. 금관보다 단순한 금동관은 신라의 지방 지배층 무덤 등에서도 나왔다고 알려져 있어요. 그림의 모양은 그런 관을 단순하게 상상해 그린 예시예요.',
+ 'earring:1':'신라 무덤에서는 굵은 고리 귀걸이와 가는 고리 귀걸이가 모두 나왔어요. 무덤 주인이 남성으로 보이는 경우에도 귀걸이가 나와서, 귀걸이를 여성만 했다고 단정할 수는 없어요.',
+ 'earring:2':'굵은 고리에 금 구슬과 작은 잎 모양 장식을 길게 늘어뜨린 귀걸이가 큰 무덤에서 나왔어요. 금판을 오리고 금실·작은 금 알갱이를 붙이는 섬세한 금 세공 기술이 쓰였어요.',
+ 'earring:3':'금 고리 아래에 곡옥을 단 귀걸이도 신라 무덤에서 나왔다고 알려져 있어요.',
+ 'necklace:1':'금 구슬 줄에 곡옥이나 유리구슬을 단 목걸이가 신라의 큰 무덤에서 나왔어요. 곡옥의 정확한 뜻은 알려지지 않았어요.',
+ 'necklace:2':'금 구슬을 이어 만든 목걸이예요. 그림은 모양을 단순하게 줄여 그린 예시예요.',
+ 'necklace:3':'신라 무덤에서는 유리구슬과 유리그릇이 많이 나왔어요. 일부는 서아시아·로마 쪽 영향이 보여서 멀리서 들어온 물건일 수 있다고 해요.',
+ 'top':'옷감은 무덤 속에서 거의 썩어 남지 않아요. 그래서 신라 사람의 옷은 흙 인형(토우), 이웃 나라 고분벽화, 삼국사기 기록으로 짐작해요. 허리쯤까지 오는 저고리에 띠를 맨 모양은 그런 자료를 참고했고, 색은 상상이 섞여 있어요. 삼국사기에는 신분마다 입을 수 있는 옷감과 색을 정한 규칙(색복)이 나와요.',
+ 'belt:1':'천으로 만든 허리띠는 썩어서 남지 않아 정확한 모양을 알기 어려워요. 그림은 상상한 예시예요.',
+ 'belt:2':'금판을 이어 만든 허리띠(과대)에 긴 드리개를 늘어뜨린 모양이 천마총·금관총 같은 큰 무덤에서 나왔어요. 드리개에는 여러 가지 장식이 달렸어요.',
+ 'skirt':'줄무늬 주름치마는 고구려 고분벽화에 뚜렷하게 보여요. 신라는 비슷한 자료가 적어서, 이웃 나라 그림과 흙 인형을 참고해 그린 예시예요. 색 배색은 상상이에요.'
+};
+function detail(c,i){return H[c+':'+i]||H[c]||'';}
+var W={
+ 'crown:1':'나는 출(出)자 금관을 쓰고 싶어!','crown:2':'나는 곡옥이 달린 금관을 쓰고 싶어!','crown:3':'나는 간단한 금동관을 쓰고 싶어!',
+ 'earring:1':'나는 굵은 금고리 귀걸이를 하고 싶어!','earring:2':'나는 잎장식 드리개 귀걸이를 달고 싶어!','earring:3':'나는 곡옥 드리개 귀걸이를 달고 싶어!',
+ 'necklace:1':'나는 곡옥 달린 금목걸이를 걸고 싶어!','necklace:2':'나는 금 구슬 목걸이를 걸고 싶어!','necklace:3':'나는 푸른 구슬 목걸이를 걸고 싶어!',
+ 'top:1':'나는 짙은 보라색 긴 저고리를 입고 싶어!','top:2':'나는 붉은 갈색 긴 저고리를 입고 싶어!','top:3':'나는 짙은 남색 긴 저고리를 입고 싶어!',
+ 'belt:1':'나는 노란 허리띠를 매고 싶어!','belt:2':'나는 금 허리띠를 두르고 싶어!',
+ 'skirt:1':'나는 보라·노랑 줄무늬 주름치마를 입고 싶어!','skirt:2':'나는 붉은·연두 줄무늬 주름치마를 입고 싶어!','skirt:3':'나는 남색·흰색 줄무늬 주름치마를 입고 싶어!'
+};
 var state={};
 CATS.forEach(function(c){state[c.id]=0;});
+var POSES=[{l:14,r:-26,t:-2},{l:26,r:-12,t:2},{l:8,r:-42,t:-3}];
+var poseIdx=0,orders=[],thanks=null,thanksTimer=null;
+var doll=document.getElementById('doll'),infoEl=document.getElementById('info'),bubble=document.getElementById('bubble');
+function newOrders(){
+  orders=CATS.map(function(c){return {c:c.id,i:1+Math.floor(Math.random()*(c.opts.length-1))};});
+  for(var k=orders.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1));var t=orders[k];orders[k]=orders[r];orders[r]=t;}
+}
+function pending(){return orders.filter(function(o){return state[o.c]!==o.i;})[0];}
+function showInfo(id){
+  var c=CATS.filter(function(x){return x.id===id;})[0],o=c.opts[state[id]];
+  var h=state[id]>0?detail(id,state[id]):'';
+  infoEl.innerHTML=o.d+(h?'<div class="h">🔎 '+h+'</div>':'');
+  infoEl.scrollTop=0;
+}
 var catsEl=document.getElementById('cats');
 CATS.forEach(function(c){
   var sec=document.createElement('section');sec.className='cat';
@@ -195,12 +267,37 @@ CATS.forEach(function(c){
     var sw=document.createElement('span');sw.className='sw';sw.style.background=o.c;
     var t=document.createElement('span');t.textContent=o.n;
     b.appendChild(sw);b.appendChild(t);
-    b.addEventListener('click',function(){state[c.id]=i;render(c.id);});
+    b.addEventListener('click',function(){
+      var before=pending();
+      state[c.id]=i;
+      if(i>0)poseIdx=(poseIdx+1)%POSES.length;
+      render();showInfo(c.id);
+      if(before&&state[before.c]===before.i){
+        thanks=before;clearTimeout(thanksTimer);
+        thanksTimer=setTimeout(function(){thanks=null;renderBubble();},1800);renderBubble();
+      }
+    });
     g.appendChild(b);
   });
   sec.appendChild(g);catsEl.appendChild(sec);
 });
-function render(last){
+CATS.forEach(function(c){
+  document.getElementById(c.id).addEventListener('click',function(){if(state[c.id]>0)showInfo(c.id);});
+});
+function renderBubble(){
+  var p=pending();
+  bubble.classList.remove('ok');
+  if(thanks){
+    bubble.classList.add('ok');
+    bubble.innerHTML='고마워! 딱 마음에 들어!';
+  }else if(p){
+    bubble.innerHTML=W[p.c+':'+p.i]+'<small>아래 목록에서 골라 줘! (말풍선을 누르면 새 주문)</small>';
+  }else{
+    bubble.innerHTML='주문한 옷을 다 입었어! 모델 같지?<small>말풍선을 누르면 새 주문을 해요</small>';
+  }
+}
+bubble.addEventListener('click',function(){thanks=null;newOrders();renderBubble();});
+function render(){
   var done=0;
   CATS.forEach(function(c){
     document.getElementById(c.id).innerHTML=c.opts[state[c.id]].s;
@@ -208,23 +305,27 @@ function render(last){
     var bs=catsEl.querySelectorAll('button[data-cat="'+c.id+'"]');
     for(var k=0;k<bs.length;k++)bs[k].setAttribute('aria-pressed',String(k===state[c.id]));
   });
-  if(last){
-    var cat=CATS.filter(function(c){return c.id===last;})[0];
-    document.getElementById('info').innerHTML=cat.opts[state[last]].d;
-  }
+  var P=done>0?POSES[poseIdx]:{l:0,r:0,t:0};
+  doll.style.setProperty('--al',P.l+'deg');doll.style.setProperty('--ar',P.r+'deg');doll.style.setProperty('--t',P.t+'deg');
+  doll.classList.toggle('posed',done>0);
+  document.getElementById('cap').textContent=done>0?'📸 모델 포즈! 몸에 걸친 유물을 눌러 보세요.':'옷을 입히면 모델처럼 포즈를 잡아요.';
+  document.getElementById('flash').classList.toggle('on',done===6);
   document.getElementById('cnt').textContent=done;
   document.getElementById('bar').style.width=(done*100/6)+'%';
   document.getElementById('msg').textContent=done===6?'완성! 금관부터 치마까지 여섯 가지 신라식 착장을 모두 갖췄어요.':'금관·귀걸이·목걸이·상의·허리띠·치마를 모두 골라 보세요.';
+  renderBubble();
 }
 document.getElementById('rand').addEventListener('click',function(){
   CATS.forEach(function(c){state[c.id]=1+Math.floor(Math.random()*(c.opts.length-1));});
-  render();document.getElementById('info').textContent='무작위로 골랐어요. 마음에 안 들면 하나씩 바꿔 보세요.';
+  poseIdx=(poseIdx+1)%POSES.length;
+  render();infoEl.textContent='무작위로 골랐어요. 마음에 안 들면 하나씩 바꿔 보세요.';
 });
 document.getElementById('reset').addEventListener('click',function(){
   CATS.forEach(function(c){state[c.id]=0;});
-  render();document.getElementById('info').textContent='처음으로 돌아왔어요. 하나씩 골라 보세요.';
+  thanks=null;newOrders();
+  render();infoEl.textContent='처음으로 돌아왔어요. 하나씩 골라 보세요.';
 });
-render();
+newOrders();render();
 })();
 </script>
 </body>
