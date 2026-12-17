@@ -43,7 +43,7 @@
 
   <section class="scene" data-scene="2" hidden>
     <h2>장면 2 · 옷 고르기</h2>
-    <p>데이트 날 입을 옷부터 골라 보자. 고르면 그림이 바뀌어!</p>
+    <p>두 사람의 데이트 옷부터 골라 보자. 고르면 그림에 바로 입혀지고, 다음 장면에도 이어져!</p>
     <div class="dressup" id="dressup"></div>
     <p class="pick-label">나의 드레스</p>
     <div class="choices row">
@@ -52,13 +52,18 @@
     </div>
     <p class="pick-label">나의 가방 (선택사항)</p>
     <div class="choices row">
-      <button class="choice" data-bag="handbag" data-name="핸드백">👜 핸드백</button>
-      <button class="choice" data-bag="pouch" data-name="리본 주머니">🎀 리본 주머니</button>
+      <button class="choice" data-bag="ribbon" data-name="리본 가방">🎀 리본 가방</button>
+      <button class="choice" data-bag="heart" data-name="파란 하트 가방">💙 파란 하트 가방</button>
     </div>
-    <p class="pick-label">루이 14세의 가발</p>
+    <p class="pick-label">루이 14세의 가발 (왕자복은 남색이야)</p>
     <div class="choices row">
       <button class="choice" data-wig="#8d8d8d" data-name="회색">👑 회색 가발</button>
       <button class="choice" data-wig="#f7f7f2" data-name="하얀색">👑 하얀색 가발</button>
+    </div>
+    <p class="pick-label">루이 14세의 왕관 (선택사항)</p>
+    <div class="choices row">
+      <button class="choice" data-crown="diamond" data-name="다이아 왕관">💎 다이아 왕관</button>
+      <button class="choice" data-crown="gold" data-name="골드 왕관">👑 골드 왕관</button>
     </div>
     <p class="result" id="dressMsg" hidden></p>
     <button class="next" data-go="3" id="to3" hidden>발레하러 가기 →</button>
@@ -68,7 +73,13 @@
     <h2>장면 3 · 발레하기 🩰</h2>
     <p>루이 14세는 춤을 정말 좋아했고 궁정 발레 무대에도 직접 올랐대. 우리도 함께 춰 볼까?</p>
     <div class="stage" id="ballet" aria-label="두 사람이 발레를 추는 그림"></div>
-    <button class="choice" id="danceBtn">🎵 발레 시작!</button>
+    <p class="pick-label">발레 음악 고르기 (클래식 2곡)</p>
+    <div class="choices row">
+      <button class="choice" data-music="elise">🎹 엘리제를 위하여 (베토벤)</button>
+      <button class="choice" data-music="minuet">🎻 미뉴에트 G장조 (바로크)</button>
+    </div>
+    <button class="choice" id="stopBtn" hidden>⏹ 음악 멈추기</button>
+    <p class="note">두 곡 모두 저작권이 끝난 클래식이고, 이 페이지에서 직접 만든 단순한 소리로 연주해. 미뉴에트는 루이 14세 궁정에서도 유행한 춤곡 형식이야.</p>
     <p class="result" id="danceMsg" hidden>둘은 박자를 맞춰 빙글빙글 돌았어. 거울의 방에 박수 소리가 가득했지! 👏</p>
     <button class="next" data-go="4" id="to4" hidden>정원 상점으로 →</button>
   </section>
