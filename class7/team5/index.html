@@ -33,6 +33,10 @@ svg.posed .spark{opacity:1;animation:tw 1.6s ease-in-out infinite}
 svg.posed .spark.b{animation-delay:.5s}svg.posed .spark.c{animation-delay:1s}
 @keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 .spark{transform-box:fill-box;transform-origin:center}
+svg.m .onlyF,svg:not(.m) .onlyM{display:none}
+.gsel{display:flex;gap:8px;margin-bottom:6px}
+.gsel button{flex:1;font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:12px;border:2px solid #6b3fa0;background:#fff;color:#6b3fa0;cursor:pointer}
+.gsel button[aria-pressed=true]{background:#6b3fa0;color:#fff}
 #crown,#earring,#necklace,#top,#belt,#skirt{cursor:pointer}
 @media(prefers-reduced-motion:reduce){#fig,.al,.ar{transition:none}svg.posed .spark{animation:none}}
 .info{margin-top:8px;background:#fff;border:1px solid #e3d5ac;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.5;max-height:17vh;overflow-y:auto}
@@ -58,9 +62,10 @@ section.cat h2{font-size:21px;margin:0 0 10px}
 <main>
 <div class="label">2학년 7반 · 5모둠</div>
 <h1>신라시대 의상 체험</h1>
-<p class="intro">금관, 금귀걸이, 금목걸이, 신라 시대 옷을 직접 골라 입어 보세요. 고르면 바로 인물에게 입혀져요.</p>
+<p class="intro">여자·남자 인물을 고르고, 금관, 금귀걸이, 금목걸이, 신라 시대 옷을 직접 골라 입어 보세요. 고르면 바로 인물에게 입혀져요.</p>
 
 <div class="stage">
+  <div class="gsel" role="group" aria-label="인물 고르기"><button type="button" id="gF" aria-pressed="true">여자 인물</button><button type="button" id="gM" aria-pressed="false">남자 인물</button></div>
   <div class="stagebox">
     <div class="flash" id="flash">📸 찰칵!</div>
     <div class="fig">
@@ -72,11 +77,14 @@ section.cat h2{font-size:21px;margin:0 0 10px}
       <ellipse cx="150" cy="500" rx="105" ry="12" fill="#00000014"/>
       <g id="fig">
       <!-- 뒷머리 -->
-      <path d="M104 112 Q100 50 150 48 Q200 50 196 112 L198 160 Q150 150 102 160 Z" fill="#2a1d1a"/>
+      <path class="onlyF" d="M104 112 Q100 50 150 48 Q200 50 196 112 L198 160 Q150 150 102 160 Z" fill="#2a1d1a"/>
+      <path class="onlyM" d="M104 112 Q100 50 150 48 Q200 50 196 112 L194 126 Q150 108 106 126 Z" fill="#2a1d1a"/>
       <!-- 속옷(기본) -->
       <rect x="138" y="150" width="24" height="34" fill="#f1cfae"/>
       <path d="M102 182 L198 182 L202 330 L98 330 Z" fill="#f5efe0"/>
-      <path d="M108 305 L192 305 L226 488 L74 488 Z" fill="#f5efe0" stroke="#d8cfba"/>
+      <path class="onlyF" d="M108 305 L192 305 L226 488 L74 488 Z" fill="#f5efe0" stroke="#d8cfba"/>
+      <path class="onlyM" d="M98 326 L202 326 L206 402 L94 402 Z" fill="#f5efe0" stroke="#d8cfba"/>
+      <g class="onlyM"><path d="M104 380 L150 380 L148 480 L98 480 Q93 430 104 380Z M150 380 L196 380 Q207 430 202 480 L152 480 Z" fill="#f5efe0" stroke="#d8cfba"/></g>
       <!-- 신발 -->
       <path d="M96 482 Q96 470 118 472 L132 490 L96 492 Z M204 482 Q204 470 182 472 L168 490 L204 492 Z" fill="#3a2a2a"/>
       <g class="al"><path d="M102 184 L72 214 L60 352 L92 358 L104 252 Z" fill="#f5efe0" stroke="#d8cfba"/><circle cx="75" cy="368" r="9" fill="#f5d8bb"/></g>
@@ -89,7 +97,8 @@ section.cat h2{font-size:21px;margin:0 0 10px}
       <path d="M107 100 Q108 60 150 58 Q192 60 193 100 Q180 78 150 76 Q120 78 107 100 Z" fill="#2a1d1a"/>
       <circle cx="135" cy="112" r="3.6" fill="#2b2233"/><circle cx="165" cy="112" r="3.6" fill="#2b2233"/>
       <path d="M141 134 Q150 141 159 134" stroke="#b5504a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="124" cy="126" r="6" fill="#f0a89a" opacity=".45"/><circle cx="176" cy="126" r="6" fill="#f0a89a" opacity=".45"/>
+      <g class="onlyF"><circle cx="124" cy="126" r="6" fill="#f0a89a" opacity=".45"/><circle cx="176" cy="126" r="6" fill="#f0a89a" opacity=".45"/></g>
+      <g class="onlyM"><path d="M124 100 L145 98 M155 98 L176 100" stroke="#2a1d1a" stroke-width="4.5" stroke-linecap="round"/><path d="M138 128 Q150 124 162 128" stroke="#2a1d1a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
       <g id="earring"></g>
       <g id="necklace"></g>
       <g id="crown"></g>
@@ -123,7 +132,7 @@ section.cat h2{font-size:21px;margin:0 0 10px}
   <h2>조선 시대 한복과 다른 점</h2>
   <ul>
     <li>신라 상의는 엉덩이 근처까지 내려오는 <b>긴 저고리 모양</b>이고, 허리에 띠를 매요. 조선 한복의 짧은 저고리와 고름 모양이 아니에요.</li>
-    <li>치마는 <b>세로 줄 색을 맞춘 주름치마</b>로 그렸어요.</li>
+    <li>여자 치마는 <b>세로 줄 색을 맞춘 주름치마</b>로, 남자 옷은 <b>긴 겉옷과 통 넓은 바지</b>로 그렸어요.</li>
     <li>금관·귀걸이·목걸이는 무덤에서 나온 유물을 바탕으로 한 모습이에요. 옷은 천이 남아 있지 않아 그림·흙 인형·기록을 참고한 예시예요.</li>
   </ul>
 </div>
@@ -231,7 +240,7 @@ var H={
  'belt:2':'금판을 이어 만든 허리띠(과대)에 긴 드리개를 늘어뜨린 모양이 천마총·금관총 같은 큰 무덤에서 나왔어요. 드리개에는 여러 가지 장식이 달렸어요.',
  'skirt':'줄무늬 주름치마는 고구려 고분벽화에 뚜렷하게 보여요. 신라는 비슷한 자료가 적어서, 이웃 나라 그림과 흙 인형을 참고해 그린 예시예요. 색 배색은 상상이에요.'
 };
-function detail(c,i){return H[c+':'+i]||H[c]||'';}
+function detail(c,i){if(gender==='m'&&HM[c])return HM[c];return H[c+':'+i]||H[c]||'';}
 var W={
  'crown:1':'나는 출(出)자 금관을 쓰고 싶어!','crown:2':'나는 곡옥이 달린 금관을 쓰고 싶어!','crown:3':'나는 간단한 금동관을 쓰고 싶어!',
  'earring:1':'나는 굵은 금고리 귀걸이를 하고 싶어!','earring:2':'나는 잎장식 드리개 귀걸이를 달고 싶어!','earring:3':'나는 곡옥 드리개 귀걸이를 달고 싶어!',
@@ -240,38 +249,79 @@ var W={
  'belt:1':'나는 노란 허리띠를 매고 싶어!','belt:2':'나는 금 허리띠를 두르고 싶어!',
  'skirt:1':'나는 보라·노랑 줄무늬 주름치마를 입고 싶어!','skirt:2':'나는 붉은·연두 줄무늬 주름치마를 입고 싶어!','skirt:3':'나는 남색·흰색 줄무늬 주름치마를 입고 싶어!'
 };
+function trousers(c,cuff){
+  return '<path d="M104 372 L150 372 L148 482 L96 482 Q92 420 104 372Z M150 372 L196 372 Q208 420 204 482 L152 482 Z" fill="'+c+'" stroke="#0003" stroke-width="1.5"/>'+
+  '<path d="M126 380 L123 470 M174 380 L177 470" stroke="#0002" stroke-width="2"/>'+
+  '<path d="M97 470 L148 470 L148 482 L96 482 Z M152 470 L203 470 L204 482 L152 482 Z" fill="'+cuff+'"/>';
+}
+function robe(c,trim){
+  return '<path d="M96 182 L204 182 L212 405 L88 405 Z" fill="'+c+'"/>'+
+  '<g class="al"><path d="M98 184 L68 214 L56 352 L90 358 L102 252 Z" fill="'+c+'" stroke="#0003"/><path d="M56 352 L90 358" stroke="'+trim+'" stroke-width="8"/></g>'+
+  '<g class="ar"><path d="M202 184 L232 214 L244 352 L210 358 L198 252 Z" fill="'+c+'" stroke="#0003"/><path d="M244 352 L210 358" stroke="'+trim+'" stroke-width="8"/></g>'+
+  '<path d="M88 405 L212 405" stroke="'+trim+'" stroke-width="8"/>'+
+  '<path d="M124 182 L172 270 M176 182 L150 232" stroke="'+trim+'" stroke-width="8" fill="none" stroke-linecap="round"/>'+
+  '<path d="M172 270 L172 405" stroke="'+trim+'" stroke-width="3"/>';
+}
+var MALE={
+ top:{name:'겉옷(긴 겉옷)',opts:[
+  {n:'기본 속옷',c:'#f5efe0',d:'아직 겉옷을 입지 않았어요.',s:''},
+  {n:'연한 살구색',c:'#f0c9a4',d:'<b>연한 살구색 긴 겉옷</b> — 깃·소매·단에 검은 테두리를 두른 무릎 위까지 오는 긴 겉옷이에요.',s:robe('#f0c9a4','#1f1b22')},
+  {n:'짙은 남색',c:'#26407a',d:'<b>짙은 남색 긴 겉옷</b> — 같은 모양의 긴 겉옷을 금빛 테두리로 꾸몄어요.',s:robe('#26407a','#e8c85a')},
+  {n:'갈색',c:'#7a4a2a',d:'<b>갈색 긴 겉옷</b> — 같은 모양의 긴 겉옷을 밝은 테두리로 꾸몄어요.',s:robe('#7a4a2a','#f1dba0')}
+ ]},
+ skirt:{name:'바지',opts:[
+  {n:'기본 속바지',c:'#f5efe0',d:'아직 겉바지를 입지 않았어요.',s:''},
+  {n:'연보라 바지',c:'#b9a4dc',d:'<b>연보라 바지</b> — 통이 넉넉하고 발목에 단을 댄 바지예요.',s:trousers('#b9a4dc','#8f78bd')},
+  {n:'회청색 바지',c:'#7f93a8',d:'<b>회청색 바지</b> — 통이 넉넉한 바지를 차분한 색으로 입었어요.',s:trousers('#7f93a8','#596b7d')},
+  {n:'흰 베이지 바지',c:'#eee5cf',d:'<b>흰 베이지 바지</b> — 통이 넉넉한 바지를 밝은 색으로 입었어요.',s:trousers('#eee5cf','#cbbf9f')}
+ ]}
+};
+var gender='f';
+function cur(c){return gender==='m'&&MALE[c.id]?MALE[c.id]:c;}
+var HM={
+ top:'남자 옷도 천이 거의 남지 않아서, 흙 인형(토우)·이웃 나라 고분벽화·삼국사기 기록으로 짐작해요. 긴 겉옷에 허리띠를 맨 모습은 그런 자료를 참고한 예시이고, 깃·소매·단의 테두리와 색은 상상이 섞여 있어요.',
+ skirt:'저고리와 함께 통이 넓은 바지를 입었다고 알려져 있어요. 바지의 색과 발목 단 모양은 정확히 알기 어려워 상상해 그린 예시예요.'
+};
+var WM={
+ 'top:1':'나는 연한 살구색 긴 겉옷을 입고 싶어!','top:2':'나는 짙은 남색 긴 겉옷을 입고 싶어!','top:3':'나는 갈색 긴 겉옷을 입고 싶어!',
+ 'skirt:1':'나는 연보라 바지를 입고 싶어!','skirt:2':'나는 회청색 바지를 입고 싶어!','skirt:3':'나는 흰 베이지 바지를 입고 싶어!'
+};
+function ph(c,i){var k=c+':'+i;return (gender==='m'&&WM[k])||W[k];}
 var state={};
 CATS.forEach(function(c){state[c.id]=0;});
 var POSES=[{l:14,r:-26,t:-2},{l:26,r:-12,t:2},{l:8,r:-42,t:-3}];
 var poseIdx=0,orders=[],thanks=null,thanksTimer=null;
 var doll=document.getElementById('doll'),infoEl=document.getElementById('info'),bubble=document.getElementById('bubble');
 function newOrders(){
-  orders=CATS.map(function(c){return {c:c.id,i:1+Math.floor(Math.random()*(c.opts.length-1))};});
+  orders=CATS.map(function(c){return {c:c.id,i:1+Math.floor(Math.random()*(cur(c).opts.length-1))};});
   for(var k=orders.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1));var t=orders[k];orders[k]=orders[r];orders[r]=t;}
 }
 function pending(){return orders.filter(function(o){return state[o.c]!==o.i;})[0];}
 function showInfo(id){
-  var c=CATS.filter(function(x){return x.id===id;})[0],o=c.opts[state[id]];
+  var c=cur(CATS.filter(function(x){return x.id===id;})[0]),o=c.opts[state[id]];
   var h=state[id]>0?detail(id,state[id]):'';
   infoEl.innerHTML=o.d+(h?'<div class="h">🔎 '+h+'</div>':'');
   infoEl.scrollTop=0;
 }
 var catsEl=document.getElementById('cats');
-CATS.forEach(function(c){
+function buildOpts(){
+  catsEl.innerHTML='';
+  CATS.forEach(function(base){
+  var c=cur(base);var cid=base.id;
   var sec=document.createElement('section');sec.className='cat';
   var h=document.createElement('h2');h.textContent=c.name;sec.appendChild(h);
   var g=document.createElement('div');g.className='opts';
   c.opts.forEach(function(o,i){
     var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed','false');
-    b.dataset.cat=c.id;b.dataset.i=i;
+    b.dataset.cat=cid;b.dataset.i=i;
     var sw=document.createElement('span');sw.className='sw';sw.style.background=o.c;
     var t=document.createElement('span');t.textContent=o.n;
     b.appendChild(sw);b.appendChild(t);
     b.addEventListener('click',function(){
       var before=pending();
-      state[c.id]=i;
+      state[cid]=i;
       if(i>0)poseIdx=(poseIdx+1)%POSES.length;
-      render();showInfo(c.id);
+      render();showInfo(cid);
       if(before&&state[before.c]===before.i){
         thanks=before;clearTimeout(thanksTimer);
         thanksTimer=setTimeout(function(){thanks=null;renderBubble();},1800);renderBubble();
@@ -281,6 +331,8 @@ CATS.forEach(function(c){
   });
   sec.appendChild(g);catsEl.appendChild(sec);
 });
+}
+buildOpts();
 CATS.forEach(function(c){
   document.getElementById(c.id).addEventListener('click',function(){if(state[c.id]>0)showInfo(c.id);});
 });
@@ -291,7 +343,7 @@ function renderBubble(){
     bubble.classList.add('ok');
     bubble.innerHTML='고마워! 딱 마음에 들어!';
   }else if(p){
-    bubble.innerHTML=W[p.c+':'+p.i]+'<small>아래 목록에서 골라 줘! (말풍선을 누르면 새 주문)</small>';
+    bubble.innerHTML=ph(p.c,p.i)+'<small>아래 목록에서 골라 줘! (말풍선을 누르면 새 주문)</small>';
   }else{
     bubble.innerHTML='주문한 옷을 다 입었어! 모델 같지?<small>말풍선을 누르면 새 주문을 해요</small>';
   }
@@ -300,7 +352,7 @@ bubble.addEventListener('click',function(){thanks=null;newOrders();renderBubble(
 function render(){
   var done=0;
   CATS.forEach(function(c){
-    document.getElementById(c.id).innerHTML=c.opts[state[c.id]].s;
+    document.getElementById(c.id).innerHTML=cur(c).opts[state[c.id]].s;
     if(state[c.id]>0)done++;
     var bs=catsEl.querySelectorAll('button[data-cat="'+c.id+'"]');
     for(var k=0;k<bs.length;k++)bs[k].setAttribute('aria-pressed',String(k===state[c.id]));
@@ -312,11 +364,11 @@ function render(){
   document.getElementById('flash').classList.toggle('on',done===6);
   document.getElementById('cnt').textContent=done;
   document.getElementById('bar').style.width=(done*100/6)+'%';
-  document.getElementById('msg').textContent=done===6?'완성! 금관부터 치마까지 여섯 가지 신라식 착장을 모두 갖췄어요.':'금관·귀걸이·목걸이·상의·허리띠·치마를 모두 골라 보세요.';
+  document.getElementById('msg').textContent=done===6?'완성! 금관부터 '+(gender==='m'?'바지':'치마')+'까지 여섯 가지 신라식 착장을 모두 갖췄어요.':'금관·귀걸이·목걸이·'+(gender==='m'?'겉옷':'상의')+'·허리띠·'+(gender==='m'?'바지':'치마')+'를 모두 골라 보세요.';
   renderBubble();
 }
 document.getElementById('rand').addEventListener('click',function(){
-  CATS.forEach(function(c){state[c.id]=1+Math.floor(Math.random()*(c.opts.length-1));});
+  CATS.forEach(function(c){state[c.id]=1+Math.floor(Math.random()*(cur(c).opts.length-1));});
   poseIdx=(poseIdx+1)%POSES.length;
   render();infoEl.textContent='무작위로 골랐어요. 마음에 안 들면 하나씩 바꿔 보세요.';
 });
@@ -325,6 +377,17 @@ document.getElementById('reset').addEventListener('click',function(){
   thanks=null;newOrders();
   render();infoEl.textContent='처음으로 돌아왔어요. 하나씩 골라 보세요.';
 });
+function setGender(g){
+  if(g===gender)return;
+  gender=g;state.top=0;state.skirt=0;poseIdx=0;thanks=null;
+  doll.classList.toggle('m',g==='m');
+  document.getElementById('gF').setAttribute('aria-pressed',String(g==='f'));
+  document.getElementById('gM').setAttribute('aria-pressed',String(g==='m'));
+  buildOpts();newOrders();render();
+  infoEl.textContent=g==='m'?'남자 인물이에요. 겉옷과 바지는 남자 옷으로, 금관·귀걸이·목걸이·허리띠는 그대로 함께 쓸 수 있어요.':'여자 인물이에요. 저고리와 치마를 골라 보세요.';
+}
+document.getElementById('gF').addEventListener('click',function(){setGender('f');});
+document.getElementById('gM').addEventListener('click',function(){setGender('m');});
 newOrders();render();
 })();
 </script>
