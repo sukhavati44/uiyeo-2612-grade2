@@ -24,12 +24,13 @@ button{font:inherit;cursor:pointer}
 .stage{position:relative;border-radius:16px;overflow:hidden;border:2px solid #3d3360;margin:10px 0;background:#000}
 svg{display:block;width:100%;height:auto;touch-action:manipulation}
 .hot{cursor:pointer}
-.glint{animation:tw 2.2s infinite}
-@keyframes tw{0%,100%{opacity:.15}50%{opacity:.85}}
-.hint .glint{animation:tw .7s infinite;opacity:1}
 .prop{cursor:pointer}
-.bar{display:flex;gap:8px;margin-top:6px}
-.bar button{flex:1;background:#2d2547;color:#f1ecff;border:1px solid #4a3f78;border-radius:10px;padding:10px;font-size:16px}
+.wig{animation:wig .45s}
+@keyframes wig{20%{transform:translate(-3px,0)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,0)}80%{transform:translate(2px,1px)}}
+.keyitem{cursor:pointer;animation:bob 1.4s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.keyitem.taken{animation:fly .6s forwards}
+@keyframes fly{to{transform:translateY(-120px) scale(.2);opacity:0}}
 .caption{min-height:54px;background:#1b1630;border-left:4px solid #ffcf6b;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:16px;color:#e9e2ff}
 .door.open .doorlock{display:none}
 .door.open{animation:glow 1.2s infinite}
@@ -62,39 +63,40 @@ var ROOMS=[
  q:"방 안의 십자가 책, '멸만흥한' 깃발, 토지 그림이 가리키는 운동은? 이 운동을 이끈 사람과 맞게 짝지은 것을 고르자.",
  c:["홍수전이 이끈 태평천국 운동","캉유웨이가 이끈 변법자강 운동","쑨원이 이끈 신해혁명","이홍장이 이끈 양무운동"],a:0,
  why:"태평천국 운동(1851~1864)은 홍수전이 기독교의 영향을 받은 상제회를 바탕으로 일으킨 농민 중심 봉기예요. 만주족 왕조인 청을 몰아내자는 '멸만흥한'을 내세웠고 난징을 도읍으로 삼았어요. 아편전쟁 뒤 어려워진 백성의 삶이 배경이었다고 설명하는 경우가 많아요.",
- decoys:{flag:"붉은 깃발에 '멸만흥한'이라고 쓰여 있다. 청(만주족 왕조)을 몰아내자는 구호로 알려져 있어요.",book:"십자가가 그려진 작은 책이다. 이 운동은 기독교의 영향을 받았다고 해요.",scroll:"토지를 나누어 가지는 모습을 그린 두루마리다. 이 운동은 토지를 고르게 나누자는 이상을 내세웠다고 해요.",lamp:"붉은 등불이 방을 비춘다."}},
+ decoys:{flag:"붉은 깃발에 '멸만흥한'이라고 쓰여 있다. 청(만주족 왕조)을 몰아내자는 구호로 알려져 있어요.",book:"십자가가 그려진 작은 책이다. 이 운동은 기독교의 영향을 받았다고 해요.",scroll:"토지를 나누어 가지는 모습을 그린 두루마리다. 이 운동은 토지를 고르게 나누자는 이상을 내세웠다고 해요.",lamp:"붉은 등불이 방을 비춘다.",drawer:"서랍을 열어 보았지만 비어 있다. 다른 곳도 살펴보자."}},
 {key:"양",name:"양무운동",title:"제2방 · 무기 공장 창고(1860년대~)",
  story:"첫 열쇠 '태'로 문이 열렸다. 증기기관과 대포가 있는 공장이다. 책상 위 책이 이상하게 반짝인다.",
  hot:{label:"책",intro:"'기계 설계서'라고 적힌 책 사이에서 문제지가 떨어졌다."},
  q:"벽에 걸린 '중체서용'은 어떤 생각일까? 먼저 골라 보자.",
  c:["서양 제도를 모두 받아들여 나라를 완전히 바꾸자","중국의 전통 정신과 제도는 지키고 서양의 기술과 무기를 받아들이자","외국 세력을 모두 몰아내자","황제를 없애고 공화국을 세우자"],a:1,
  why:"양무운동(1860년대~)은 증국번, 이홍장 같은 관료들이 중심이 되어 서양의 무기·기계·기술을 들여온 개혁이에요. 제도는 그대로 두고 기술만 배우려 했기 때문에 한계가 있었고, 청일전쟁(1894)에서 패하면서 그 한계가 드러났다고 평가해요.",
- decoys:{engine:"증기기관 모형이다. 서양의 기계 기술을 들여오려 했던 모습이에요.",cannon:"서양식 대포다. 군수 공장과 무기 도입이 양무운동의 중요한 부분이었어요.",scroll:"'중체서용'이라고 쓴 두루마리가 걸려 있다.",gear:"커다란 톱니바퀴다."}},
+ decoys:{engine:"증기기관 모형이다. 서양의 기계 기술을 들여오려 했던 모습이에요.",cannon:"서양식 대포다. 군수 공장과 무기 도입이 양무운동의 중요한 부분이었어요.",scroll:"'중체서용'이라고 쓴 두루마리가 걸려 있다.",gear:"커다란 톱니바퀴다. 손으로 밀자 덜컹 돌아간다.",crate:"나무 상자를 열어 보니 공구뿐이다. 다른 곳을 살펴보자."}},
 {key:"변",name:"변법자강 운동",title:"제3방 · 궁궐 서재(1898)",
  story:"두 번째 열쇠 '양'을 얻었다. 화려한 서재가 나왔다. 책상 서랍이 살짝 열려 반짝인다.",
  hot:{label:"서랍",intro:"서랍 속에 찢긴 상소문과 문제가 들어 있다."},
  q:"변법자강 운동(1898)은 어떻게 끝났을까?",
  c:["외국 군대가 들어와 곧바로 성공했다","약 100일 만에 서태후 등 보수파의 정변으로 중단되었다","황제가 스스로 개혁을 그만두었다","전국 농민이 일어나 개혁을 이어 갔다"],a:1,
  why:"캉유웨이·량치차오 등이 광서제와 함께 제도 자체를 바꾸는 개혁(입헌 군주제 방향)을 추진했어요. 하지만 서태후를 중심으로 한 보수파가 정변(무술정변)을 일으켜 약 100일 만에 끝나서 '백일천하'라고도 불러요.",
- decoys:{throne:"황제의 자리다. 이 개혁은 광서제와 함께 추진되었어요.",shelf:"책장에는 서양 제도와 헌법을 다룬 책이 꽂혀 있다.",seal:"황제의 옥새다.",candle:"촛대의 불빛이 흔들린다."}},
+ decoys:{throne:"황제의 자리다. 이 개혁은 광서제와 함께 추진되었어요.",shelf:"책장에는 서양 제도와 헌법을 다룬 책이 꽂혀 있다.",seal:"황제의 옥새다.",candle:"촛대의 불빛이 흔들린다.",drawer:"서랍을 열어 보았지만 먼지뿐이다. 다른 곳도 살펴보자."}},
 {key:"의",name:"의화단 운동",title:"제4방 · 불탄 거리의 가게(1899~1901)",
  story:"세 번째 열쇠 '변'을 얻었다. 연기가 자욱한 거리의 허름한 가게다. 나무 궤짝 서랍이 반짝인다.",
  hot:{label:"서랍",intro:"궤짝 서랍에서 구겨진 종이가 나왔다. 문제가 적혀 있다."},
  q:"'부청멸양'의 뜻과 이 운동의 결과로 가장 알맞은 것은?",
  c:["청을 도와 서양 세력을 물리치자는 뜻이며, 결과적으로 8개국 연합군에 진압되고 큰 배상금을 물게 되었다","청을 무너뜨리고 한족 나라를 세우자는 뜻이며, 청이 곧바로 멸망했다","서양 기술을 배우자는 뜻이며, 청이 강해졌다","황제의 권한을 줄이자는 뜻이며, 의회가 만들어졌다"],a:0,
  why:"의화단 운동(1899~1901)은 산둥 지방에서 시작해 서양 세력과 기독교를 배척하며 '청을 도와 서양을 멸하자(부청멸양)'를 내세웠어요. 8개국 연합군에 진압된 뒤 신축조약(1901)으로 막대한 배상금을 물게 되어 청의 위신이 크게 떨어졌어요.",
- decoys:{flag:"'부청멸양'이라고 쓴 깃발이다.",map:"8개 나라의 깃발이 그려진 지도다. 연합군이 8개국이었다고 해요.",church:"창밖으로 부서진 서양식 교회가 보인다. 서양 세력과 기독교가 배척 대상이었어요.",lamp:"깨진 등불이 흔들린다."}},
+ decoys:{flag:"'부청멸양'이라고 쓴 깃발이다.",map:"8개 나라의 깃발이 그려진 지도다. 연합군이 8개국이었다고 해요.",church:"창밖으로 부서진 서양식 교회가 보인다. 서양 세력과 기독교가 배척 대상이었어요.",lamp:"깨진 등불이 흔들린다.",barrel:"통 안을 들여다보니 재만 가득하다."}},
 {key:"신",name:"신해혁명",title:"제5방 · 혁명 사무실(1911)",
  story:"네 번째 열쇠 '의'까지 모았다. 새 시대의 분위기가 나는 사무실이다. 책상 위 책이 반짝인다.",
  hot:{label:"책",intro:"'삼민주의'라고 적힌 책을 펴자 마지막 문제가 나왔다."},
  q:"신해혁명(1911)의 결과로 알맞은 것은?",
  c:["쑨원 등이 중심이 된 혁명으로 청이 무너지고 중화민국이 세워졌다","서태후가 개혁을 허락해 청이 오래 이어졌다","홍수전이 난징에서 새 왕조를 세웠다","8개국 연합군이 베이징에 새 정부를 세웠다"],a:0,
  why:"1911년 우창에서 시작된 봉기가 여러 지방으로 퍼지며 신해혁명이 되었고, 1912년 중화민국이 세워졌어요. 쑨원은 민족·민권·민생의 '삼민주의'를 내세웠고, 청의 마지막 황제가 물러나며 2000년 넘게 이어진 황제 체제가 끝났어요.",
- decoys:{flag:"새 깃발과 오래된 용 깃발이 함께 걸려 있다.",tele:"우창에서 온 전보를 받는 기계다. 1911년 우창에서 봉기가 시작되었어요.",cal:"1911년 달력이다. 이듬해 1912년에 중화민국이 세워졌어요.",lamp:"전등이 방을 밝힌다."}}
+ decoys:{flag:"새 깃발과 오래된 용 깃발이 함께 걸려 있다.",tele:"우창에서 온 전보를 받는 기계다. 1911년 우창에서 봉기가 시작되었어요.",cal:"1911년 달력이다. 이듬해 1912년에 중화민국이 세워졌어요.",lamp:"전등이 방을 밝힌다.",drawer:"서랍을 열어 보았지만 빈 서류뿐이다. 다른 곳도 살펴보자."}}
 ];
+var KPOS=[[99,248],[225,258],[223,262],[90,255],[100,226]];
 var ORDER=["태평천국 운동","양무운동","변법자강 운동","의화단 운동","신해혁명"];
 var app=document.getElementById("app"),modal=document.getElementById("modal"),sheet=document.getElementById("sheet");
-var S={room:-1,keys:[],seq:[],solved:false};
+var S={room:-1,keys:[],seq:[],solved:false,qd:[]};
 
 /* ---------- SVG helpers ---------- */
 function R(x,y,w,h,f,x2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(x2||'')+'/>'}
@@ -105,10 +107,10 @@ function G(id,inner,cls){return '<g class="prop '+(cls||'')+'" data-p="'+id+'">'
 function door(){return '<g class="door" id="door">'+R(272,238,70,200,"#3b2a1e")+R(278,244,58,188,"#5a4030")+C(290,340,4,"#ffcf6b")+
  '<g class="doorlock">'+R(296,296,24,20,"#ffcf6b")+'<path d="M300 296v-8a8 8 0 0116 0v8" fill="none" stroke="#ffcf6b" stroke-width="4"/></g>'+
  '<rect x="272" y="238" width="70" height="200" fill="transparent" data-door="1" class="hotarea"/></g>'}
-function hot(inner,x,y,w,h){ // hidden-but-findable hotspot
- return '<g class="hot" data-hot="1">'+inner+'<g class="glint">'+C(x+w/2,y+h/2,Math.max(w,h)*0.55,"none").replace('fill="none"','fill="none" stroke="#fff6c8" stroke-width="2" stroke-dasharray="3 4"')+
- '<path d="M'+(x+w-6)+' '+(y-2)+'l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff6c8"/></g>'+
- '<rect x="'+(x-14)+'" y="'+(y-14)+'" width="'+(w+28)+'" height="'+(h+28)+'" fill="transparent"/></g>'}
+function hot(inner,x,y,w,h){
+ return '<g class="hot" data-hot="1">'+inner+'<rect x="'+(x-10)+'" y="'+(y-10)+'" width="'+(w+20)+'" height="'+(h+20)+'" fill="transparent"/></g>'}
+function keyG(i){var k=KPOS[i];
+ return '<g class="keyitem" data-key="1" transform="translate('+k[0]+' '+k[1]+')"><circle r="26" fill="rgba(255,207,107,.22)"/><circle cx="-10" cy="0" r="9" fill="none" stroke="#ffcf6b" stroke-width="5"/><path d="M-1 0h24M16 0v8M22 0v6" stroke="#ffcf6b" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="-30" y="-28" width="64" height="56" fill="transparent"/></g>'}
 function frame(wall,floor,extra,horizon){
  return '<svg viewBox="0 0 360 460" role="img" aria-label="방 그림">'+R(0,0,360,460,wall)+R(0,horizon||330,360,130,floor)+
  '<rect x="0" y="'+((horizon||330)-6)+'" width="360" height="6" fill="rgba(0,0,0,.35)"/>'+extra+door()+'</svg>'}
@@ -123,7 +125,7 @@ function scene(i){
    G("lamp",R(214,50,2,40,"#222")+C(215,106,22,"#d93a2b")+R(203,82,24,6,"#ffcf6b")+R(203,124,24,6,"#ffcf6b")+C(215,106,34,"rgba(255,180,80,.18)"))+
    G("book",R(128,280,46,10,"#e8d8b0")+R(130,270,42,10,"#4b6b9a")+P("M148 262h6v8h-6z","#ffd36b")+R(128,270,2,20,"#222"))+
    G("scroll",R(206,190,56,8,"#caa45c")+R(210,198,48,64,"#f0e0b8")+R(206,262,56,8,"#caa45c")+'<path d="M218 210h32M218 222h32M218 234h20" stroke="#8a6a2a" stroke-width="2"/>')+
-   R(40,300,170,30,"#3b2417",' opacity=".0"')+
+   G("drawer",R(176,296,86,34,"#5a3a20")+R(180,300,78,12,"#6b4527")+R(180,314,78,12,"#6b4527")+C(219,306,3,"#ffd36b")+C(219,320,3,"#ffd36b"))+
    hot(R(34,266,130,64,"#6b4527")+R(34,262,130,8,"#8a5c32")+R(42,274,114,48,"#7a5030")+R(50,282,98,34,"#5a381f")+C(99,299,4,"#ffd36b")+R(66,288,66,2,"#3a2412"),34,262,130,68));
  }
  if(i===1){ // 양무: 공장
@@ -133,7 +135,7 @@ function scene(i){
    G("engine",R(30,170,120,110,"#59656d")+R(24,266,132,18,"#3a444a")+R(60,110,30,64,"#59656d")+R(54,100,42,14,"#3a444a")+C(75,225,26,"#9aa7ae")+C(75,225,12,"#3a444a")+C(75,80,10,"rgba(220,220,220,.5)")+C(88,62,14,"rgba(220,220,220,.35)"))+
    G("cannon",R(170,252,88,24,"#33393d")+C(186,286,18,"#5b4a36")+C(186,286,7,"#2a2218")+C(228,286,18,"#5b4a36")+C(228,286,7,"#2a2218")+R(250,256,26,16,"#222"))+
    G("scroll",R(176,96,84,10,"#caa45c")+R(182,106,72,52,"#f0e0b8")+R(176,158,84,10,"#caa45c")+T(218,140,24,"중체서용","#5a2a0e"))+
-   R(24,296,128,34,"#4a3a2a",' opacity="0"')+
+   G("crate",R(30,298,92,32,"#6a4a2a")+'<path d="M30 298l92 32M122 298l-92 32" stroke="#4a3018" stroke-width="3"/>'+R(30,298,92,4,"#8a6a3a"))+
    hot(R(176,296,92,12,"#7a5a38")+R(184,308,6,22,"#5a4028")+R(254,308,6,22,"#5a4028")+R(194,282,34,14,"#2f5b8a")+R(198,284,26,3,"#e8d8b0")+R(230,286,26,10,"#7a2b2b"),190,278,70,34));
  }
  if(i===2){ // 변법자강: 궁궐 서재
@@ -143,6 +145,7 @@ function scene(i){
    G("throne",R(172,80,80,70,"#a8741a")+R(180,88,64,54,"#7a1f1f")+C(212,115,14,"#e8c24a")+R(166,150,92,10,"#a8741a"))+
    G("seal",R(196,262,22,18,"#2a7a5a")+R(202,254,10,10,"#2a7a5a"))+
    G("candle",R(238,248,8,34,"#f0e8d0")+P("M242 232q-7 10 0 16q7-6 0-16","#ffb23a")+C(242,238,16,"rgba(255,200,100,.2)"))+
+   G("drawer",R(26,292,112,40,"#4a2a14")+R(30,296,104,14,"#6a3a1a")+R(30,312,104,14,"#6a3a1a")+C(82,303,3,"#ffd36b")+C(82,319,3,"#ffd36b"))+
    hot(R(180,278,86,14,"#6a3a1a")+R(184,292,78,40,"#7a4522")+R(190,298,66,28,"#5a3418")+C(223,312,4,"#ffd36b")+R(188,332,8,0,"#000")+R(186,284,28,4,"#f0e0b8"),180,278,86,54));
  }
  if(i===3){ // 의화단: 불탄 거리
@@ -152,6 +155,7 @@ function scene(i){
    G("flag",R(150,30,3,160,"#2a1c14")+P("M153 36h92v66h-92z","#d9ae2a")+T(199,66,22,"부청",'#7a1a1a')+T(199,92,22,"멸양",'#7a1a1a'))+
    G("map",R(160,190,80,56,"#e8d8b0")+'<path d="M170 205l20 10 16-8 22 14M172 230l28-8 30 8" stroke="#8a6a2a" stroke-width="2" fill="none"/>'+C(184,214,4,"#c0392b")+C(224,214,4,"#2a5a8a"))+
    G("lamp",R(256,50,2,30,"#222")+P("M246 80h22l-4 30h-14z","#7a2a1a")+C(257,126,26,"rgba(255,160,60,.2)"))+
+   G("barrel",R(172,272,56,58,"#6a4528")+'<path d="M172 288h56M172 314h56" stroke="#2a1a0c" stroke-width="4"/>'+R(172,272,56,5,"#8a5c32"))+
    P("M290 330q10-60 24-14q12-50 30-6q8 20 0 20z","rgba(255,120,30,.55)")+
    hot(R(30,286,120,44,"#6a4528")+R(30,282,120,6,"#8a5c32")+R(40,292,100,32,"#7a5030")+C(90,308,4,"#ffd36b")+R(54,296,72,2,"#3a2412")+R(30,292,4,40,"#3a2412"),30,282,120,48));
  }
@@ -162,6 +166,7 @@ function scene(i){
   G("cal",R(236,52,60,76,"#f2ecd8")+R(236,52,60,18,"#c0392b")+T(266,66,13,"1911","#fff")+T(266,112,34,"10",'#222'))+
   G("tele",R(196,244,70,34,"#2a2a2a")+R(204,232,36,14,"#5a5a5a")+C(256,262,8,"#ffd36b")+R(214,250,24,4,"#999"))+
   G("lamp",R(80,150,2,50,"#222")+P("M64 200h34l-8 -26h-18z","#e8c24a")+C(81,206,40,"rgba(255,230,120,.2)"))+
+  G("drawer",R(188,284,76,46,"#4a5a64")+R(194,290,64,16,"#6a7a84")+R(194,310,64,16,"#6a7a84")+R(220,296,12,3,"#222")+R(220,316,12,3,"#222"))+
   hot(R(24,276,150,12,"#8a6a3a")+R(34,288,8,42,"#5a4028")+R(156,288,8,42,"#5a4028")+R(56,254,52,22,"#2a7a5a")+R(56,266,52,8,"#f0e8d0")+R(112,262,34,14,"#8a2a2a")+T(82,268,9,"삼민주의","#fff"),50,252,100,36));
 }
 
@@ -169,43 +174,46 @@ function scene(i){
 function keysHtml(pop){
  return '<div class="keys">'+ROOMS.map(function(r){var g=S.keys.indexOf(r.key)>=0;return '<div class="key'+(g?' got':'')+(g&&r.key===pop?' pop':'')+'">'+(g?r.key:'🔒')+'</div>'}).join('')+'</div>'}
 function intro(){
- S={room:-1,keys:[],seq:[],solved:false};
+ S={room:-1,keys:[],seq:[],solved:false,qd:[]};
  app.innerHTML='<div class="tag">2학년 7반 4모둠</div><h1>청나라 근대화 운동<br>태양변의신 방탈출</h1>'+
- '<div class="card story">기말고사 범위였던 <b>태양변의신</b>을 주제로 만든 방탈출이에요. 방마다 그 시대의 물건이 놓여 있어요. <b>그림 속 서랍이나 책</b>을 눌러 문제를 풀고, 열쇠를 얻어 다음 방으로 가세요. 공부를 한 사람이라면 쉽게 깰 수 있어요!<br><br><span class="note">태(태평천국) · 양(양무운동) · 변(변법자강 운동) · 의(의화단 운동) · 신(신해혁명) — 총 5개 방</span></div>'+
+ '<div class="card story">기말고사 범위였던 <b>태양변의신</b>을 주제로 만든 방탈출이에요. 방마다 그 시대의 물건이 놓여 있어요. 방 안의 물건을 이것저것 눌러 보세요. 서랍이나 책에서 문제를 찾아 풀면 열쇠가 나타나요. 열쇠를 직접 집어 문을 열고 다음 방으로 가세요. 공부를 한 사람이라면 쉽게 깰 수 있어요!<br><br><span class="note">태(태평천국) · 양(양무운동) · 변(변법자강 운동) · 의(의화단 운동) · 신(신해혁명) — 총 5개 방</span></div>'+
  '<button class="big" id="go">방탈출 시작하기</button>';
  document.getElementById("go").onclick=function(){S.room=0;room()};
 }
 function room(pop){
  var r=ROOMS[S.room];S.solved=S.keys.indexOf(r.key)>=0;
  app.innerHTML='<div class="top"><div><div class="tag">'+(S.room+1)+' / 5 · '+r.title+'</div><h2>'+r.name+'</h2></div>'+keysHtml(pop)+'</div>'+
- '<div class="stage" id="stage">'+scene(S.room)+'</div>'+
- '<div class="caption" id="cap">'+r.story+'</div>'+
- '<div class="bar"><button id="hint">💡 힌트: 반짝이는 곳</button></div>';
+ '<div class="stage" id="stage">'+scene(S.room).replace('</svg>',(S.qd[S.room]&&!S.solved?keyG(S.room):'')+'</svg>')+'</div>'+
+ '<div class="caption" id="cap">'+(S.qd[S.room]&&!S.solved?'열쇠가 나타났다! 열쇠를 눌러 집어 보자.':r.story)+'</div>';
  var stage=document.getElementById("stage");
  stage.onclick=function(e){
   var t=e.target;
+  if(t.closest('[data-key]')){takeKey(t.closest('[data-key]'));return}
   if(t.closest('[data-door]')){enterDoor();return}
   if(t.closest('[data-hot]')){openQuiz();return}
   var p=t.closest('[data-p]');
-  if(p){var m=r.decoys[p.getAttribute("data-p")];say(m||"오래된 물건이다.")}
+  if(p){var m=r.decoys[p.getAttribute("data-p")];say(m||"오래된 물건이다.");p.classList.remove("wig");void p.getBoundingClientRect();p.classList.add("wig")}
  };
- document.getElementById("hint").onclick=function(){
-  stage.classList.add("hint");setTimeout(function(){stage.classList.remove("hint")},2600);
-  say(S.solved?"문이 열렸다! 오른쪽 문을 눌러 다음 방으로 가자.":"반짝이는 "+r.hot.label+"을(를) 눌러 보자.")};
  if(S.solved)unlock(true);
 }
 function say(t){document.getElementById("cap").innerHTML=t}
 function unlock(silent){
  var d=document.getElementById("door");if(d)d.classList.add("open");
- if(!silent)say("🔑 열쇠를 얻었다! 문이 열렸다. 오른쪽 <b>문</b>을 눌러 다음 방으로 가자.");
+ if(!silent)say("🔑 열쇠를 주웠다! 이제 오른쪽 <b>문</b>을 눌러 열고 다음 방으로 가자.");
+}
+function takeKey(g){
+ var r=ROOMS[S.room];if(S.solved)return;
+ S.solved=true;if(S.keys.indexOf(r.key)<0)S.keys.push(r.key);
+ g.classList.add("taken");
+ setTimeout(function(){room(r.key);unlock()},550);
 }
 function enterDoor(){
- if(!S.solved){say("문이 잠겨 있다. 방 안의 "+ROOMS[S.room].hot.label+"을(를) 찾아 문제를 풀어 열쇠를 얻자.");return}
+ if(!S.solved){say(S.qd[S.room]?"문이 잠겨 있다. 나타난 열쇠를 먼저 집어 보자.":"문이 잠겨 있다. 방 안을 눌러 살펴보며 열쇠를 찾아보자.");return}
  if(S.room<4){S.room++;room()}else finale();
 }
 function openQuiz(){
  var r=ROOMS[S.room];
- if(S.solved){say("이미 열쇠를 얻었다. 문으로 가자.");return}
+ if(S.solved||S.qd[S.room]){say("이미 문제를 풀었다. 열쇠를 집어 문으로 가자.");return}
  var h='<div class="tag">'+r.hot.label+' 속 문제</div><p class="story">'+r.hot.intro+'</p><p><b>'+r.q+'</b></p><div id="ch">';
  r.c.forEach(function(t,i){h+='<button class="choice" data-i="'+i+'">'+(i+1)+'. '+t+'</button>'});
  h+='</div><div class="why" id="why"></div><button class="close" id="cl">닫기</button>';
@@ -220,10 +228,10 @@ function pick(i,btns){
  btns[i].classList.add(ok?"right":"wrong");
  if(ok){
   btns.forEach(function(b){b.disabled=true});
-  if(S.keys.indexOf(r.key)<0)S.keys.push(r.key);S.solved=true;
-  why.innerHTML='<b>✅ 정답! 열쇠 \''+r.key+'\'를 얻었다.</b><br>'+r.why+'<button class="big" id="ok">'+(S.room<4?'열쇠로 문 열기':'마지막 문으로')+'</button>';
+  S.qd[S.room]=true;
+  why.innerHTML='<b>✅ 정답! 방 안에 열쇠 \''+r.key+'\'가 나타났다.</b><br>'+r.why+'<button class="big" id="ok">열쇠 찾으러 가기</button>';
   why.classList.add("show");
-  document.getElementById("ok").onclick=function(){close();room(r.key);unlock();};
+  document.getElementById("ok").onclick=function(){close();room()};
   document.getElementById("cl").style.display="none";
  }else{
   btns[i].disabled=true;
