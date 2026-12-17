@@ -3,231 +3,498 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>조선시대에 간 현대인이 주막에서 알바하기 · 2학년 7반 3모둠</title>
+<title>조선시대에 떨어진 현대인의 주막 알바 · 2학년 7반 3모둠</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#efe0c0;color:#3a2616;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.65;font-size:19px}
-main{max-width:640px;margin:auto;padding:18px 14px 60px}
-.top{background:#5b3a22;color:#fff3dc;border-radius:20px;padding:0 0 18px;text-align:center;overflow:hidden}
-.top svg{display:block;width:100%;height:auto}
-.top small{display:block;font-size:16px;opacity:.85;margin-top:12px}
-.top h1{font-size:clamp(24px,6.3vw,33px);line-height:1.3;margin:6px 12px 0}
-.card{background:#fff7e6;border:2px solid #d9b77e;border-radius:20px;padding:18px 16px;margin:16px 0}
-.tag{display:inline-block;background:#a8582a;color:#fff;border-radius:999px;padding:2px 14px;font-size:16px;font-weight:700}
-h2{font-size:23px;margin:8px 0 6px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#efe0c0;color:#3a2616;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.55;font-size:18px}
+main{max-width:640px;margin:auto;padding:12px 12px 90px}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:clamp(23px,6vw,31px);line-height:1.3;margin:10px 4px 4px;text-align:center}
+h2{font-size:22px;margin:8px 0}
 p{margin:8px 0}
-.head{display:flex;gap:12px;align-items:center}
-.head svg{flex:0 0 96px;width:96px;height:96px;border-radius:16px;border:2px solid #d9b77e;background:#f3e2bd}
-.say{background:#f3deb0;border-left:6px solid #a8582a;padding:10px 14px;border-radius:8px;margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:15px}
-.stats div{background:#fff7e6;border:2px solid #d9b77e;border-radius:14px;padding:6px 2px}
-.stats b{display:block;font-size:20px}
-.stats .hearts{color:#b0412a;letter-spacing:1px}
-button.big,.opts button{display:block;width:100%;text-align:left;font:inherit;background:#fffdf6;border:2px solid #c29a5a;border-radius:14px;padding:14px 16px;margin:10px 0;cursor:pointer;color:inherit}
-button.big{text-align:center;background:#a8582a;color:#fff;border-color:#a8582a;font-weight:700}
-.opts button:active{background:#f6e3b8}
+.card{background:#fff7e6;border:2px solid #d9b77e;border-radius:18px;padding:16px 14px;margin:12px 0}
+.tag{display:inline-block;background:#a8582a;color:#fff;border-radius:999px;padding:1px 12px;font-size:15px;font-weight:700}
+.sub{text-align:center;color:#6d5a46;font-size:15px;margin:0}
+button{font:inherit;color:inherit}
+button.big{display:block;width:100%;background:#a8582a;color:#fff;border:2px solid #a8582a;border-radius:14px;padding:13px;margin:10px 0;font-weight:700;cursor:pointer}
+button.big.alt{background:#fffdf6;color:#6b4226;border-color:#c29a5a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{background:#fffdf6;border:2px solid #c29a5a;border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip.on{background:#a8582a;color:#fff;border-color:#a8582a}
+.preview{font-size:24px;font-weight:800;text-align:center;background:#f3deb0;border-radius:12px;padding:8px;margin:8px 0}
+/* 무대 */
+.stage{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:2px solid #d9b77e;background:#f1dcae;user-select:none}
+.stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.actor{position:absolute;bottom:2%;width:20%;z-index:2}
+.actor svg{display:block;width:100%;height:auto;overflow:visible}
+.actor .nm{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:#fff7e6;border:1px solid #c29a5a;border-radius:8px;font-size:11px;line-height:1.3;padding:0 6px;white-space:nowrap}
+.bob svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4%)}}
+.walkin{animation:walkin 1s ease-out both}
+@keyframes walkin{from{transform:translateX(220%)}to{transform:none}}
+.walkpath{animation:walkpath 9s linear both}
+@keyframes walkpath{from{transform:translateX(-120%)}to{transform:translateX(480%)}}
+.fall{animation:fall 1.6s cubic-bezier(.5,0,.8,.5) both}
+@keyframes fall{0%{transform:translateY(-160%) rotate(-40deg);opacity:0}15%{opacity:1}80%{transform:translateY(0) rotate(10deg)}90%{transform:translateY(-8%) rotate(-4deg)}100%{transform:none}}
+.flash{position:absolute;inset:0;background:#fff;z-index:5;opacity:0;pointer-events:none;animation:flash 1.4s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.hop svg{animation:hop .5s ease-out}
+@keyframes hop{40%{transform:translateY(-14%)}}
+.shake{animation:shake .35s 2}
+@keyframes shake{25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
+.bubble{pointer-events:none;position:absolute;z-index:4;background:#fffdf6;border:2px solid #6b4226;border-radius:12px;padding:4px 9px;font-size:clamp(11px,3.3vw,15px);line-height:1.35;max-width:49%;animation:pop .3s ease-out}
+.bubble.l{left:2%;top:4%}.bubble.r{right:2%;top:4%}.bubble.b{left:20%;right:20%;max-width:none;top:6%;text-align:center}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.fx{position:absolute;z-index:6;font-size:26px;font-weight:800;pointer-events:none;animation:rise 1.3s ease-out forwards}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}
+.drop{outline:3px dashed #a8582a;outline-offset:2px;border-radius:12px}
+#guest{cursor:pointer}
+/* SVG 배경 애니메이션 */
+.cloud{animation:cloud 50s linear infinite}
+@keyframes cloud{from{transform:translateX(-90px)}to{transform:translateX(400px)}}
+.smoke circle{animation:smoke 3s ease-out infinite;opacity:0}
+.smoke circle:nth-child(2){animation-delay:1s}.smoke circle:nth-child(3){animation-delay:2s}
+@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:.7}100%{transform:translate(8px,-28px) scale(1.5);opacity:0}}
+.lantern{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:wave 1.4s ease-in-out infinite alternate}
+@keyframes wave{from{transform:skewY(-5deg)}to{transform:skewY(5deg)}}
+.walk{animation:walkx 14s linear infinite}
+@keyframes walkx{from{transform:translateX(-40px)}to{transform:translateX(360px)}}
+.steam{animation:steam 2s ease-out infinite}
+@keyframes steam{from{opacity:.9;transform:translateY(2px)}to{opacity:0;transform:translateY(-6px)}}
+.glow{animation:glow 1.2s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.4}to{opacity:1}}
+/* 화면 요소 */
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:14px;margin-bottom:8px}
+.hud>div{background:#fff7e6;border:2px solid #d9b77e;border-radius:12px;padding:3px 2px}
+.hud b{display:block;font-size:18px}
+.hearts{color:#b0412a;letter-spacing:1px}
+.who{text-align:center;font-weight:700;margin:2px 0 6px}
+.vaultrow{text-align:center;font-size:15px;margin:6px 0}
+.vaultrow span{display:inline-block;width:36px;height:36px;line-height:36px;border-radius:10px;background:#e6d3a6;border:2px solid #c29a5a;margin:0 3px;font-size:20px}
+.vaultrow span.k{background:#ecefd9;border-color:#6a9a4a}
+.orders{display:flex;gap:10px;margin:10px 0 4px}
+.ord{flex:1;border:2px dashed #c29a5a;border-radius:12px;text-align:center;padding:4px 2px;font-weight:700;font-size:15px;position:relative;background:#fffdf6}
+.ord svg{width:60px;height:46px;display:block;margin:0 auto}
+.ord.done{background:#ecefd9;border-style:solid;border-color:#6a9a4a}
+.ord.done:after{content:"✔";position:absolute;right:8px;top:2px;color:#3f7a2a}
+.hint{font-size:15px;color:#6d5a46;margin:4px 2px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.food{touch-action:none;background:#fffdf6;border:2px solid #c29a5a;border-radius:14px;padding:4px 2px 6px;text-align:center;cursor:grab;font-size:15px;font-weight:700;user-select:none;-webkit-user-select:none}
+.food svg{display:block;width:100%;height:46px;pointer-events:none}
+.food.sel{background:#fbe0a8;border-color:#a8582a;box-shadow:0 0 0 3px #a8582a55}
+.food.lift{opacity:.4}
+.ghost{position:fixed;z-index:60;width:74px;pointer-events:none;transform:translate(-50%,-60%) scale(1.1);filter:drop-shadow(0 4px 4px #0006)}
+.opts button{display:block;width:100%;text-align:left;background:#fffdf6;border:2px solid #c29a5a;border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer}
 .opts button:disabled{opacity:.55}
-.result{background:#ecefd9;border-radius:12px;padding:12px 14px;margin-top:12px}
-.scold{background:#f5d9cb}
-.fact{background:#f3e6c9;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:17px}
-.secret{background:#e9dff0;border:2px dashed #7a63b0;border-radius:12px;padding:12px 14px;margin-top:12px}
-.note{font-size:15px;color:#6d5a46;margin-top:22px}
-.hide{display:none}
-ul{padding-left:22px}
-.ending svg{width:100%;height:auto;border-radius:14px;border:2px solid #d9b77e}
+.result{border-radius:12px;padding:10px 12px;margin-top:10px;background:#ecefd9}
+.result.bad{background:#f5d9cb}
+.secret{background:#e9dff0;border:2px dashed #7a63b0;border-radius:12px;padding:10px 12px;margin-top:10px}
+.skip{display:block;margin:8px 0 0 auto;background:#fffdf6;border:2px solid #c29a5a;border-radius:999px;padding:4px 16px;cursor:pointer;font-size:15px}
+.dots{text-align:center;margin:8px 0}.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d9b77e;margin:0 3px}.dots i.on{background:#a8582a}
+.cap{background:#fff7e6;border:2px solid #d9b77e;border-radius:14px;padding:10px 14px;margin-top:8px;min-height:84px}
+#snd{position:fixed;right:10px;bottom:10px;z-index:80;background:#5b3a22;color:#fff3dc;border:2px solid #fff3dc;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 3px 8px #0005}
+.note{font-size:14px;color:#6d5a46;margin-top:18px}
+.vault svg{width:100%;height:auto;border-radius:14px;border:2px solid #d9b77e;background:#d9c6a0}
+.vdoor{transform-box:fill-box;transform-origin:0 50%}
+.vdoor.open{animation:vopen 2s .5s ease-in-out forwards}
+.vdoor.locked{animation:shake .5s 2}
+@keyframes vopen{to{transform:scaleX(.1)}}
+.ul{padding-left:20px;margin:6px 0}
 </style>
 </head>
 <body>
 <main>
-<div class="top">
-<div id="heroArt"></div>
-<small>2학년 7반 · 3모둠</small>
-<h1>조선시대에 간 현대인이<br>억지로 주막에서 알바하기</h1>
-</div>
 
-<div id="intro" class="card">
-<span class="tag">프롤로그</span>
-<h2>눈 떠 보니 조선시대?!</h2>
-<p>스마트폰을 보며 걷던 어느 날, 눈을 떠 보니 낯선 길가였어요. 휴대폰은 먹통, 주머니엔 돈 한 푼 없어요. 살아남으려면 일을 해야 해요. 마침 길가 주막의 주모가 일손을 구하고 있어요!</p>
-<div class="say">"일을 잘하면 엽전을 주마. 하지만 실수가 쌓이면 믿고 맡길 수 없지. 손님들과 잘 지내면 좋은 일도 있을 게다."</div>
-<ul>
-<li><b>주문 받고 음식 나르기</b>: 손님마다 선택지를 눌러 처리해요.</li>
-<li><b>돈(엽전)과 신뢰도</b>: 일을 잘하면 오르고, 실수하면 신뢰도가 떨어져요. 신뢰도가 0이 되면 주막에서 나가야 해요.</li>
-<li><b>친밀도</b>: 손님마다 따로 쌓여요. 친해지면 비밀 이야기와 숨겨진 단서를 들을 수 있어요.</li>
-<li>선택에 따라 이야기와 결말이 달라져요. 손님은 모두 6번 와요.</li>
+<!-- 1. 시작: 별명 만들기 -->
+<section id="sTitle" class="screen on">
+<div class="stage" id="titleStage"></div>
+<h1>조선시대에 떨어진 현대인의<br>주막 알바</h1>
+<p class="sub">2학년 7반 · 3모둠</p>
+<div class="card">
+<span class="tag">별명 만들기</span>
+<p>조선시대에서 불릴 <b>가상 별명</b>을 조각을 골라 만들어요. (실제 이름은 쓰지 않아요!)</p>
+<b>① 성격</b><div class="chips" id="pA"></div>
+<b>② 친구</b><div class="chips" id="pB"></div>
+<b>③ 끝말</b><div class="chips" id="pC"></div>
+<div class="preview" id="pv"></div>
+<button class="big alt" id="rnd">🎲 무작위로 섞기</button>
+<button class="big" id="go">이 별명으로 시작하기</button>
+</div>
+<div class="card">
+<b>게임 방법</b>
+<ul class="ul">
+<li>손님이 오면 주문한 <b>음식 2개</b>를 손으로 끌어서(또는 눌러서) 내드려요.</li>
+<li>손님은 하루에 <b>5명</b>, 순서와 주문은 매번 랜덤!</li>
+<li>손님 한 명당 <b>5엽전</b>. 실수하면 꾸중을 듣고 신뢰도가 떨어져요.</li>
+<li>말을 잘 고르면 <b>비밀</b>을 알 수 있어요. 비밀 5개를 모으면 <b>비밀 금고</b>가 열려요!</li>
 </ul>
-<button class="big" id="start">알바 시작하기</button>
+<p class="hint">🔈 오른쪽 아래 버튼으로 국악풍 소리를 켜고 끌 수 있어요.</p>
 </div>
+</section>
 
-<div id="game" class="hide">
-<div class="stats">
-<div>손님<b id="sRound">1/6</b></div>
-<div>신뢰도<b class="hearts" id="sTrust">♥♥♥</b></div>
-<div>엽전<b id="sPay">0</b></div>
-</div>
-<div class="card" id="scene"></div>
-</div>
+<!-- 2. 도입 애니메이션 -->
+<section id="sIntro" class="screen">
+<div class="stage" id="introStage"></div>
+<div class="dots" id="introDots"></div>
+<div class="cap" id="introCap"></div>
+<button class="skip" id="skipBtn">건너뛰기 ▶▶</button>
+</section>
 
-<p class="note">이 게임은 2학년 7반 3모둠이 정한 이야기를 바탕으로 만든 상상 속 이야기예요. 손님의 이름·대사·비밀 이야기·단서는 지어낸 것이고 실제 역사 기록이 아니에요. 그림은 직접 그린 단순한 삽화예요. 조선시대 주막과 생활은 시대와 지역에 따라 달랐을 수 있어요.</p>
+<!-- 3. 게임 -->
+<section id="sGame" class="screen">
+<div class="who" id="who"></div>
+<div class="hud">
+<div>손님<b id="hRound">1/5</b></div>
+<div>신뢰도<b class="hearts" id="hTrust">♥♥♥♡♡</b></div>
+<div>엽전<b id="hCoin">0</b></div>
+</div>
+<div class="vaultrow" id="vrow"></div>
+<div class="stage" id="stage"></div>
+<div id="panel"></div>
+</section>
+
+<!-- 4. 결말 -->
+<section id="sEnd" class="screen">
+<div class="card" id="endBox"></div>
+</section>
+
+<p class="note">이 게임은 2학년 7반 3모둠이 정한 이야기를 바탕으로 만든 상상 속 이야기예요. 주막·손님·대사·비밀은 모두 지어낸 것이고, 시대 배경(임금과 재위 시기)만 실제 기록에 맞춰 골랐어요. 모든 그림과 소리는 직접 만든 것이에요. 별명은 가상으로만 쓰고 개인정보는 입력하지 않아요.</p>
 </main>
+<button id="snd" type="button" aria-pressed="false">🔈 국악 소리 켜기</button>
+
 <script>
-/* ===== 삽화 (SVG, 외부 이미지 없음) ===== */
-var SK="#f3d3a8",BR="#6b4226",OC="#c98a3d",BG="#f3e2bd",DK="#3a2616";
-function hero(){
-return '<svg viewBox="0 0 320 170" role="img" aria-label="초가집 지붕과 기와지붕이 있는 주막 마당">'+
-'<rect width="320" height="170" fill="#f1dcae"/>'+
-'<circle cx="268" cy="34" r="20" fill="#f7c873"/>'+
-'<path d="M0 118 Q80 100 160 116 T320 112 V170 H0Z" fill="#d9a85a"/>'+
-'<rect x="0" y="132" width="320" height="38" fill="#c98a3d"/>'+
-/* 한옥 */
-'<rect x="70" y="72" width="140" height="58" fill="#f7ead0" stroke="'+BR+'" stroke-width="3"/>'+
-'<rect x="82" y="84" width="34" height="46" fill="#a8723c" stroke="'+BR+'" stroke-width="2"/>'+
-'<path d="M99 84v46M82 107h34" stroke="'+BR+'" stroke-width="2"/>'+
-'<rect x="128" y="86" width="26" height="30" fill="#e8c88a" stroke="'+BR+'" stroke-width="2"/>'+
-'<path d="M141 86v30M128 101h26" stroke="'+BR+'" stroke-width="1.5"/>'+
-'<rect x="166" y="84" width="34" height="46" fill="#a8723c" stroke="'+BR+'" stroke-width="2"/>'+
-'<path d="M183 84v46M166 107h34" stroke="'+BR+'" stroke-width="2"/>'+
-'<path d="M52 76 Q62 74 70 62 L140 36 L210 62 Q218 74 228 76 Q140 70 52 76Z" fill="#4a3020" stroke="'+DK+'" stroke-width="2"/>'+
-'<path d="M70 62 L140 36 L210 62" fill="none" stroke="#7a5233" stroke-width="3"/>'+
-/* 등롱 */
-'<path d="M62 78v12" stroke="'+BR+'" stroke-width="2"/><ellipse cx="62" cy="98" rx="9" ry="12" fill="#d9533a" stroke="'+BR+'" stroke-width="2"/>'+
-'<path d="M218 78v12" stroke="'+BR+'" stroke-width="2"/><ellipse cx="218" cy="98" rx="9" ry="12" fill="#d9533a" stroke="'+BR+'" stroke-width="2"/>'+
-/* 깃발 */
-'<path d="M242 130V50" stroke="'+BR+'" stroke-width="4"/><rect x="244" y="52" width="40" height="22" fill="#f7ead0" stroke="'+BR+'" stroke-width="2"/>'+
-'<text x="264" y="68" font-size="14" font-weight="700" text-anchor="middle" fill="'+BR+'">주막</text>'+
-/* 초가집 */
-'<rect x="8" y="104" width="46" height="28" fill="#f7ead0" stroke="'+BR+'" stroke-width="2"/>'+
-'<path d="M0 108 Q31 62 62 108Z" fill="#d6a94e" stroke="'+BR+'" stroke-width="2"/>'+
-'<path d="M14 100 Q31 80 48 100M20 92 Q31 82 42 92" fill="none" stroke="#b7852f" stroke-width="2"/>'+
-'<rect x="26" y="116" width="12" height="16" fill="#a8723c"/>'+
-/* 현대인 */
-'<g transform="translate(180,100)"><circle cx="0" cy="8" r="9" fill="'+SK+'" stroke="'+DK+'" stroke-width="1.5"/><path d="M-9 6Q0 -6 9 6Z" fill="'+DK+'"/>'+
-'<rect x="-9" y="17" width="18" height="22" rx="4" fill="#4e7cb8" stroke="'+DK+'" stroke-width="1.5"/><rect x="9" y="22" width="6" height="10" rx="1" fill="#222"/>'+
-'<path d="M-5 39v14M5 39v14" stroke="#2b3f66" stroke-width="5"/></g>'+
-/* 주모 */
-'<g transform="translate(112,102)"><circle cx="0" cy="8" r="9" fill="'+SK+'" stroke="'+DK+'" stroke-width="1.5"/><circle cx="0" cy="-2" r="6" fill="'+DK+'"/>'+
-'<path d="M-9 17 L9 17 L13 36 L-13 36Z" fill="#e0a43a" stroke="'+DK+'" stroke-width="1.5"/><path d="M-13 36 H13 L17 52 H-17Z" fill="#b0412a" stroke="'+DK+'" stroke-width="1.5"/></g>'+
-'</svg>';}
-function face(){return '<circle cx="60" cy="66" r="24" fill="'+SK+'" stroke="'+DK+'" stroke-width="2"/><circle cx="51" cy="66" r="2.5" fill="'+DK+'"/><circle cx="69" cy="66" r="2.5" fill="'+DK+'"/><path d="M52 77Q60 83 68 77" fill="none" stroke="'+DK+'" stroke-width="2"/>';}
-var ART={
-bobusang:function(){return '<svg viewBox="0 0 120 120" role="img" aria-label="큰 짐을 진 보부상"><rect width="120" height="120" fill="'+BG+'"/><rect x="26" y="78" width="68" height="44" rx="10" fill="#5e7a45" stroke="'+DK+'" stroke-width="2"/><rect x="14" y="62" width="30" height="40" rx="6" fill="#a8723c" stroke="'+DK+'" stroke-width="2"/><rect x="76" y="62" width="30" height="40" rx="6" fill="#a8723c" stroke="'+DK+'" stroke-width="2"/>'+face()+'<ellipse cx="60" cy="46" rx="38" ry="8" fill="#c98a3d" stroke="'+DK+'" stroke-width="2"/><path d="M42 46Q60 24 78 46Z" fill="#d6a94e" stroke="'+DK+'" stroke-width="2"/></svg>'},
-seonbi:function(){return '<svg viewBox="0 0 120 120" role="img" aria-label="갓을 쓴 선비"><rect width="120" height="120" fill="'+BG+'"/><path d="M22 122Q60 80 98 122Z" fill="#f7ead0" stroke="'+DK+'" stroke-width="2"/><path d="M50 96L60 112L70 96" fill="none" stroke="#a8582a" stroke-width="3"/>'+face()+'<path d="M52 74Q60 71 68 74" fill="none" stroke="'+DK+'" stroke-width="2"/><ellipse cx="60" cy="46" rx="40" ry="8" fill="#2a1d14" stroke="#000" stroke-width="1.5"/><path d="M44 46L47 22H73L76 46Z" fill="#2a1d14" stroke="#000" stroke-width="1.5"/></svg>'},
-grandpa:function(){return '<svg viewBox="0 0 120 120" role="img" aria-label="지팡이를 짚은 흰 수염 할아버지"><rect width="120" height="120" fill="'+BG+'"/><path d="M22 122Q60 82 98 122Z" fill="#d7c4a0" stroke="'+DK+'" stroke-width="2"/><path d="M104 40V120" stroke="'+BR+'" stroke-width="5"/>'+face()+'<path d="M38 70Q60 112 82 70Q60 86 38 70Z" fill="#fff" stroke="'+DK+'" stroke-width="1.5"/><path d="M38 58Q60 28 82 58Q60 44 38 58Z" fill="#fff" stroke="'+DK+'" stroke-width="1.5"/><circle cx="60" cy="30" r="8" fill="#fff" stroke="'+DK+'" stroke-width="1.5"/></svg>'},
-jumo:function(){return '<svg viewBox="0 0 120 120" role="img" aria-label="주모"><rect width="120" height="120" fill="'+BG+'"/><path d="M24 122Q60 84 96 122Z" fill="#e0a43a" stroke="'+DK+'" stroke-width="2"/><path d="M50 96L60 108L70 96" fill="#b0412a"/>'+face()+'<circle cx="60" cy="38" r="12" fill="'+DK+'"/><path d="M36 60Q60 26 84 60Q60 40 36 60Z" fill="'+DK+'"/></svg>'}
+var DK="#3a2616",SK="#f3d3a8";
+function $(i){return document.getElementById(i)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ===== 별명·조사 ===== */
+var NA=["씩씩한","느긋한","엉뚱한","용감한","꾀많은"],NB=["까치","호랑이","도토리","달팽이","다람쥐"],NC=["돌이","순이","바우","별이","동이"];
+function jo(n,a,b){var c=n.charCodeAt(n.length-1);return(c>=44032&&c<=55203&&(c-44032)%28!==0)?a:b}
+function T(s){
+ var n=st&&st.name||"나그네";
+ return s.replace(/\{N(아|이|은|을)?\}/g,function(m,k){
+  if(!k)return n;
+  return n+(k==="아"?jo(n,"아","야"):k==="이"?jo(n,"이","가"):k==="은"?jo(n,"은","는"):jo(n,"을","를"))});
+}
+
+/* ===== 그림: 캐릭터 ===== */
+function eyes(y){return '<circle cx="35" cy="'+y+'" r="1.8" fill="'+DK+'"/><circle cx="45" cy="'+y+'" r="1.8" fill="'+DK+'"/><path d="M36 '+(y+7)+'Q40 '+(y+10)+' 44 '+(y+7)+'" fill="none" stroke="'+DK+'" stroke-width="1.5"/>'}
+function headS(){return '<circle cx="40" cy="30" r="14" fill="'+SK+'" stroke="'+DK+'" stroke-width="2"/>'+eyes(30)}
+function legs(c,sh){return '<rect x="30" y="92" width="8" height="22" fill="'+c+'"/><rect x="42" y="92" width="8" height="22" fill="'+c+'"/><rect x="27" y="112" width="13" height="6" rx="3" fill="'+(sh||DK)+'" stroke="'+DK+'"/><rect x="40" y="112" width="13" height="6" rx="3" fill="'+(sh||DK)+'" stroke="'+DK+'"/>'}
+var CH={
+bobusang:function(){return '<rect x="2" y="44" width="26" height="46" rx="6" fill="#a8723c" stroke="'+DK+'" stroke-width="2"/>'+legs("#e8dcc0")+'<path d="M24 46H56L60 94H20Z" fill="#6f8f55" stroke="'+DK+'" stroke-width="2"/>'+headS()+'<ellipse cx="40" cy="19" rx="25" ry="5" fill="#c98a3d" stroke="'+DK+'" stroke-width="2"/><path d="M28 19Q40 2 52 19Z" fill="#d6a94e" stroke="'+DK+'" stroke-width="2"/>'},
+seonbi:function(){return '<path d="M24 46H56L64 116H16Z" fill="#f7ead0" stroke="'+DK+'" stroke-width="2"/><path d="M34 46L40 64L46 46" fill="none" stroke="#a8582a" stroke-width="3"/>'+headS()+'<path d="M34 37Q40 34 46 37" fill="none" stroke="'+DK+'" stroke-width="2"/><ellipse cx="40" cy="18" rx="26" ry="5" fill="#2a1d14" stroke="#000"/><path d="M30 18L32 2H48L50 18Z" fill="#2a1d14" stroke="#000"/>'},
+grandpa:function(){return '<rect x="64" y="44" width="4" height="74" fill="#6b4226"/><path d="M24 46H56L64 116H16Z" fill="#d7c4a0" stroke="'+DK+'" stroke-width="2"/>'+headS()+'<path d="M27 36Q40 66 53 36Q40 48 27 36Z" fill="#fff" stroke="'+DK+'"/><path d="M26 24Q40 6 54 24Q40 14 26 24Z" fill="#fff" stroke="'+DK+'"/><circle cx="40" cy="10" r="6" fill="#fff" stroke="'+DK+'"/>'},
+mason:function(){return legs("#5a6c80")+'<path d="M24 46H56L58 94H22Z" fill="#f4ead2" stroke="'+DK+'" stroke-width="2"/><path d="M28 46H52L52 90H28Z" fill="#8a5a33"/>'+headS()+'<path d="M26 24Q40 10 54 24Z" fill="#fff"/><rect x="26" y="22" width="28" height="6" fill="#fff" stroke="'+DK+'"/><path d="M54 25L62 30" stroke="#fff" stroke-width="3"/><path d="M60 70L72 52" stroke="#6b4226" stroke-width="4"/><rect x="66" y="46" width="12" height="8" fill="#7a7a80" stroke="'+DK+'"/>'},
+saedaek:function(){return '<path d="M20 58L60 58L70 116H10Z" fill="#c4453a" stroke="'+DK+'" stroke-width="2"/><path d="M26 44H54L56 62H24Z" fill="#8fb06a" stroke="'+DK+'" stroke-width="2"/>'+headS()+'<path d="M26 30Q26 10 40 12Q54 10 54 30Q40 20 26 30Z" fill="'+DK+'"/><circle cx="40" cy="10" r="6" fill="'+DK+'"/><rect x="38" y="14" width="4" height="10" fill="#d9533a"/>'},
+jumo:function(){return '<path d="M20 58L60 58L70 116H10Z" fill="#b0412a" stroke="'+DK+'" stroke-width="2"/><path d="M26 44H54L56 62H24Z" fill="#e0a43a" stroke="'+DK+'" stroke-width="2"/><rect x="30" y="66" width="20" height="40" rx="4" fill="#fff7e6" opacity=".9"/>'+headS()+'<path d="M26 30Q26 10 40 12Q54 10 54 30Q40 20 26 30Z" fill="'+DK+'"/><circle cx="40" cy="9" r="7" fill="'+DK+'"/>'},
+modern:function(){return legs("#2b3f66","#fff")+'<rect x="25" y="46" width="30" height="48" rx="8" fill="#4e7cb8" stroke="'+DK+'" stroke-width="2"/><rect x="52" y="60" width="9" height="15" rx="2" fill="#111"/><rect x="53.5" y="62" width="6" height="11" fill="#9fd4ff" class="glow"/>'+headS()+'<path d="M26 28Q28 10 40 12Q52 10 54 28Q48 18 40 20Q32 18 26 28Z" fill="'+DK+'"/>'}
 };
-function endArt(kind){
- var sky={home:"#f6d98f",stay:"#f1dcae",clue:"#e8d2a6",ok:"#ead7ae",fired:"#cdb890"}[kind];
- var s='<svg viewBox="0 0 320 130" role="img" aria-label="결말 삽화"><rect width="320" height="130" fill="'+sky+'"/><rect y="96" width="320" height="34" fill="#c98a3d"/>';
- if(kind==="home"){s+='<circle cx="160" cy="58" r="34" fill="#fff4cf" opacity=".8"/><circle cx="160" cy="58" r="22" fill="#f7c873"/><rect x="146" y="40" width="28" height="56" rx="3" fill="#4e7cb8" opacity=".8"/><path d="M60 96V50M60 70 Q44 50 28 54M60 66Q78 46 96 50" stroke="#6b4226" stroke-width="5" fill="none"/><circle cx="28" cy="54" r="8" fill="#e0792a"/><circle cx="96" cy="50" r="8" fill="#e0792a"/><circle cx="50" cy="60" r="7" fill="#e0792a"/>';}
- else if(kind==="fired"){s+='<path d="M200 96v-52h70v52z" fill="#f7ead0" stroke="#6b4226" stroke-width="3"/><path d="M190 48Q235 20 280 48Z" fill="#4a3020"/><circle cx="90" cy="72" r="10" fill="'+SK+'" stroke="'+DK+'" stroke-width="2"/><rect x="82" y="82" width="16" height="22" rx="4" fill="#4e7cb8"/><path d="M60 90h-20" stroke="#6b4226" stroke-width="4"/>';}
- else {s+='<path d="M60 96V54L120 30L180 54V96Z" fill="#f7ead0" stroke="#6b4226" stroke-width="3"/><path d="M44 58L120 24L196 58Z" fill="#4a3020"/><circle cx="240" cy="52" r="10" fill="'+SK+'" stroke="'+DK+'" stroke-width="2"/><rect x="230" y="62" width="20" height="30" rx="5" fill="#b0412a"/>'+(kind==="stay"?'<ellipse cx="270" cy="92" rx="12" ry="5" fill="#e8c26a"/><ellipse cx="270" cy="86" rx="12" ry="5" fill="#f1d37d"/>':'')+(kind==="clue"?'<path d="M280 96V60M280 74Q270 62 262 64" stroke="#6b4226" stroke-width="4" fill="none"/>':'');}
+function actor(kind,cls,style,name){return '<div class="actor '+(cls||'')+'" style="'+(style||'')+'">'+(name?'<span class="nm">'+name+'</span>':'')+'<svg viewBox="0 0 80 120">'+CH[kind]()+'</svg></div>'}
+
+/* ===== 그림: 배경 ===== */
+function hanok(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')"><rect x="0" y="44" width="150" height="56" fill="#f7ead0" stroke="#6b4226" stroke-width="3"/><rect x="12" y="56" width="34" height="44" fill="#a8723c" stroke="#6b4226" stroke-width="2"/><path d="M29 56v44M12 78h34" stroke="#6b4226" stroke-width="2"/><rect x="58" y="58" width="32" height="28" fill="#e8c88a" stroke="#6b4226" stroke-width="2"/><path d="M74 58v28M58 72h32" stroke="#6b4226" stroke-width="1.5"/><rect x="102" y="56" width="34" height="44" fill="#a8723c" stroke="#6b4226" stroke-width="2"/><path d="M119 56v44M102 78h34" stroke="#6b4226" stroke-width="2"/><path d="M-20 50Q-8 48 0 36L75 6L150 36Q158 48 170 50Q75 42 -20 50Z" fill="#4a3020" stroke="'+DK+'" stroke-width="2"/><path d="M0 36L75 6L150 36" fill="none" stroke="#7a5233" stroke-width="3"/></g>'}
+function choga(x,y){return '<g transform="translate('+x+','+y+')"><rect x="6" y="30" width="46" height="30" fill="#f7ead0" stroke="#6b4226" stroke-width="2"/><path d="M-4 34Q29 -14 62 34Z" fill="#d6a94e" stroke="#6b4226" stroke-width="2"/><path d="M12 28Q29 8 46 28M18 18Q29 8 40 18" fill="none" stroke="#b7852f" stroke-width="2"/><rect x="24" y="42" width="12" height="18" fill="#a8723c"/></g>'}
+function mini(col,hat){return '<circle cx="0" cy="0" r="5" fill="'+SK+'" stroke="'+DK+'"/>'+(hat?'<ellipse cx="0" cy="-4" rx="8" ry="2.5" fill="#2a1d14"/><rect x="-4" y="-10" width="8" height="7" fill="#2a1d14"/>':'<circle cx="0" cy="-6" r="3.5" fill="'+DK+'"/>')+'<path d="M-6 6L6 6L9 28L-9 28Z" fill="'+col+'" stroke="'+DK+'"/>'}
+function cloudG(y,d){return '<g class="cloud" style="animation-duration:'+d+'s;animation-delay:-'+(d/3)+'s"><ellipse cx="0" cy="'+y+'" rx="26" ry="8" fill="#fffaf0" opacity=".85"/><ellipse cx="18" cy="'+(y-5)+'" rx="16" ry="8" fill="#fffaf0" opacity=".85"/></g>'}
+function bg(kind){
+ var s='<svg class="bg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+ if(kind==="modern"){
+  s+='<rect width="320" height="200" fill="#bfe0f5"/>'+cloudG(30,40)+cloudG(55,55)+
+  '<rect x="10" y="40" width="70" height="110" fill="#9aa5b5" stroke="#6c7686" stroke-width="2"/><rect x="95" y="20" width="60" height="130" fill="#b4bcc8" stroke="#6c7686" stroke-width="2"/><rect x="170" y="52" width="80" height="98" fill="#8e99aa" stroke="#6c7686" stroke-width="2"/><rect x="262" y="30" width="54" height="120" fill="#a9b2bf" stroke="#6c7686" stroke-width="2"/>';
+  for(var r=0;r<5;r++)for(var c=0;c<3;c++)s+='<rect x="'+(18+c*20)+'" y="'+(50+r*20)+'" width="12" height="12" fill="#e6f4ff"/>';
+  s+='<rect y="150" width="320" height="50" fill="#5d636d"/><rect y="150" width="320" height="8" fill="#c9ced6"/><path d="M0 178H320" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/>';
+ }else if(kind==="road"){
+  s+='<rect width="320" height="200" fill="#f1dcae"/><circle cx="270" cy="36" r="19" fill="#f7c873"/>'+cloudG(34,45)+'<path d="M0 124Q80 100 160 120T320 114V200H0Z" fill="#d9a85a"/><rect y="146" width="320" height="54" fill="#c98a3d"/><path d="M0 168Q160 156 320 170V184Q160 172 0 184Z" fill="#e0b872"/>'+
+  choga(14,96)+hanok(150,56,.78)+
+  '<g transform="translate(0,138)"><g class="walk" style="animation-duration:11s">'+mini("#8fb06a",0)+'</g></g><g transform="translate(0,150)"><g class="walk" style="animation-duration:15s;animation-delay:-6s">'+mini("#6f8f55",1)+'</g></g><g transform="translate(0,142)"><g class="walk" style="animation-duration:19s;animation-delay:-12s">'+mini("#c4453a",0)+'</g></g>';
+ }else{ /* yard */
+  s+='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e6bf"/><stop offset="1" stop-color="#f1d49a"/></linearGradient></defs><rect width="320" height="200" fill="url(#sk)"/><circle cx="272" cy="34" r="19" fill="#f7c873"/>'+cloudG(30,45)+cloudG(54,60)+
+  '<path d="M0 120Q80 96 160 116T320 110V200H0Z" fill="#d9a85a"/><rect y="142" width="320" height="58" fill="#c98a3d"/><path d="M0 168Q160 156 320 170V190Q160 178 0 190Z" fill="#e0b872"/>'+
+  choga(8,86)+hanok(76,44,1.02)+
+  '<rect x="212" y="42" width="12" height="20" fill="#6b4226"/><g class="smoke" fill="#fffaf0"><circle cx="218" cy="40" r="6"/><circle cx="218" cy="40" r="6"/><circle cx="218" cy="40" r="6"/></g>'+
+  '<g class="lantern"><path d="M72 88v10" stroke="#6b4226" stroke-width="2"/><ellipse cx="72" cy="108" rx="8" ry="11" fill="#d9533a" stroke="#6b4226" stroke-width="2"/></g><g class="lantern" style="animation-delay:-1.5s"><path d="M240 88v10" stroke="#6b4226" stroke-width="2"/><ellipse cx="240" cy="108" rx="8" ry="11" fill="#d9533a" stroke="#6b4226" stroke-width="2"/></g>'+
+  '<path d="M290 150V56" stroke="#6b4226" stroke-width="4"/><g class="flag"><rect x="292" y="58" width="26" height="42" fill="#f7ead0" stroke="#6b4226" stroke-width="2"/><text x="305" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#6b4226">주</text><text x="305" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#6b4226">막</text></g>';
+ }
  return s+'</svg>';
 }
-/* ===== 이야기 데이터 ===== */
-var G={
- bobusang:{name:"보부상 방 씨",secret:"“장터마다 소문이 달라. 이 근처 고개에서 길을 잃는 나그네가 많으니 해 지기 전에 꼭 큰길로 다니라고 전해 줘.”",clue:"단서 ① 큰길: 안개 낀 고개 말고 ‘큰길’을 따라가야 한다."},
- seonbi:{name:"선비 한 씨",secret:"“사실 나는 과거 시험에서 몇 번 떨어졌다네. 그래도 포기하지 않고 책을 읽는 중이지. 이 주막에서 이상한 옷을 입은 사람이 나타나 달빛 아래 사라진 이야기를 들은 적이 있네.”",clue:"단서 ② 달빛: 이상한 옷의 사람은 달이 뜰 때 사라졌다는 소문이 있다."},
- grandpa:{name:"할아버지 손님",secret:"“이 주막 뒤 오래된 감나무 밑이 주모가 힘들 때 혼자 쉬던 자리란다. 주모도 처음엔 알바생이었지. 보름달 밤엔 그 나무 아래가 유난히 환해 보이곤 했어.”",clue:"단서 ③ 감나무: 보름달이 뜨면 감나무 아래가 환해진다."}
+
+/* ===== 그림: 음식 ===== */
+var FOODS={
+gukbap:{n:"국밥",svg:'<path d="M10 24H50Q48 44 30 44Q12 44 10 24Z" fill="#7a4a2a" stroke="'+DK+'" stroke-width="2"/><ellipse cx="30" cy="24" rx="20" ry="5" fill="#d8a15a" stroke="'+DK+'" stroke-width="2"/><circle cx="22" cy="23" r="1.6" fill="#5a8a3a"/><circle cx="32" cy="25" r="1.6" fill="#5a8a3a"/><circle cx="38" cy="23" r="1.6" fill="#5a8a3a"/><path class="steam" d="M24 16Q20 10 24 4M34 16Q38 10 34 4" fill="none" stroke="#fff" stroke-width="2"/>'},
+doenjang:{n:"된장찌개",svg:'<path d="M8 22H52L48 42Q30 48 12 42Z" fill="#3b2a22" stroke="'+DK+'" stroke-width="2"/><ellipse cx="30" cy="22" rx="22" ry="5" fill="#b0662a" stroke="'+DK+'" stroke-width="2"/><rect x="20" y="19" width="6" height="5" fill="#fff4d6"/><rect x="31" y="20" width="6" height="5" fill="#fff4d6"/><circle cx="42" cy="22" r="2" fill="#5a8a3a"/><path class="steam" d="M22 14Q18 8 22 2M36 14Q40 8 36 2" fill="none" stroke="#fff" stroke-width="2"/>'},
+jeon:{n:"전",svg:'<ellipse cx="30" cy="32" rx="26" ry="10" fill="#f1e6d0" stroke="'+DK+'" stroke-width="2"/><ellipse cx="30" cy="30" rx="20" ry="7" fill="#e6a63a" stroke="#b7742a" stroke-width="2"/><circle cx="22" cy="29" r="2" fill="#5a8a3a"/><circle cx="32" cy="31" r="2" fill="#5a8a3a"/><circle cx="38" cy="28" r="2" fill="#c4453a"/><circle cx="27" cy="33" r="1.6" fill="#b7742a"/>'},
+makgeolli:{n:"막걸리",svg:'<path d="M8 26H38Q36 44 23 44Q10 44 8 26Z" fill="#f7f2e6" stroke="'+DK+'" stroke-width="2"/><ellipse cx="23" cy="26" rx="15" ry="4" fill="#f3efe4" stroke="'+DK+'" stroke-width="2"/><rect x="42" y="14" width="12" height="30" rx="4" fill="#b9a37a" stroke="'+DK+'" stroke-width="2"/><rect x="45" y="8" width="6" height="8" fill="#b9a37a" stroke="'+DK+'" stroke-width="2"/>'},
+bap:{n:"밥",svg:'<path d="M10 26H50Q48 44 30 44Q12 44 10 26Z" fill="#8a5a33" stroke="'+DK+'" stroke-width="2"/><path d="M12 27Q16 10 30 10Q44 10 48 27Z" fill="#fffdf6" stroke="'+DK+'" stroke-width="2"/><circle cx="24" cy="18" r="1.2" fill="#e4dcc6"/><circle cx="33" cy="15" r="1.2" fill="#e4dcc6"/><path class="steam" d="M26 8Q22 2 26 -2" fill="none" stroke="#fff" stroke-width="2"/>'},
+guksu:{n:"국수",svg:'<path d="M8 24H52Q50 44 30 44Q10 44 8 24Z" fill="#f7f2e6" stroke="'+DK+'" stroke-width="2"/><ellipse cx="30" cy="24" rx="22" ry="5" fill="#f3e3b8" stroke="'+DK+'" stroke-width="2"/><path d="M14 24Q22 18 30 24T46 24M18 22Q26 16 34 22" fill="none" stroke="#fffaf0" stroke-width="2"/><rect x="36" y="19" width="7" height="3" fill="#6aa04a"/><rect x="20" y="21" width="6" height="3" fill="#f2c94a"/><path class="steam" d="M24 14Q20 8 24 2" fill="none" stroke="#fff" stroke-width="2"/>'}
 };
-var ROUNDS=[
-{g:"bobusang",title:"점심때, 보부상이 도착!",text:"짐이 큰 보부상이 지친 얼굴로 들어와요. “국밥 한 그릇 빨리 주게!”",
- fact:"보부상은 장터를 돌며 물건을 팔던 상인을 말해요. 장날을 따라 이동했다고 전해져요.",
- opts:[
- {t:"바로 국밥을 떠서 따끈하게 내간다",short:"국밥을 빨리 내줬다",perf:2,bond:1,r:"“허, 빠르구먼!” 국물도 따뜻해서 손님이 흐뭇해해요. 주모도 고개를 끄덕여요."},
- {t:"국밥을 내면서 “무거운 짐 여기 두세요” 하고 짐을 받아 준다",short:"보부상의 짐을 받아 줬다",perf:1,bond:2,r:"보부상이 깜짝 놀라며 고마워해요. “자네 마음이 좋구먼.” 대신 국밥은 조금 늦게 나갔어요."},
- {t:"휴대폰이 없나 두리번거리다 주문을 놓친다",short:"주문을 놓쳤다",perf:-1,bond:0,r:"“국밥은 언제 나오나?” 주모의 꾸중이 날아와요. “정신 차려라, 알바야!”"}]},
-{g:"seonbi",title:"오후, 선비가 조용히 앉았다",text:"책을 든 선비가 구석에 앉아 한숨을 쉬어요. “막걸리 한 사발과 안주를 부탁하네.”",
- fact:"선비는 책을 읽고 공부하는 사람을 가리키는 말이에요. 모든 선비의 생활이 같았던 건 아니에요.",
- opts:[
- {t:"주문대로 조용히 내고 방해하지 않는다",short:"조용히 주문만 처리했다",perf:2,bond:0,r:"주문을 정확히 냈어요. 선비는 책에 집중해요. 할 일은 잘했지만 대화는 없었어요."},
- {t:"음식을 내면서 “무슨 책 읽으세요?” 하고 말을 붙인다",short:"선비에게 책 이야기를 물었다",perf:1,bond:2,r:"선비의 얼굴이 환해져요. “오, 관심이 있나?” 잠깐 책 이야기를 나눴어요."},
- {t:"막걸리를 엎어서 선비의 책에 튀게 한다",short:"선비의 책에 막걸리를 엎었다",perf:-2,bond:-1,r:"“이런, 내 책이!” 주모에게 크게 꾸중을 들어요. 선비도 불편해해요."}]},
-{g:"grandpa",title:"저녁, 할아버지 손님",text:"지팡이를 짚은 할아버지가 천천히 들어와요. “다리가 아파서 좀 쉬었다 가련다.”",
- fact:"나이 많은 사람을 공경하는 것을 중요하게 여겼다고 알려져 있어요.",
- opts:[
- {t:"자리를 안내하고 따뜻한 물을 드린다",short:"따뜻한 물을 드렸다",perf:1,bond:2,r:"“착한 알바생이구나.” 할아버지가 환하게 웃어요."},
- {t:"바쁘다며 빈자리에 알아서 앉으시라고 한다",short:"자리를 알아서 앉으시라고 했다",perf:0,bond:-1,r:"할아버지가 조금 서운해하세요. 주모가 눈치를 줘요."},
- {t:"주모에게 달려가 “손님 한 분이 힘드신 것 같아요!” 하고 알린다",short:"주모에게 도움을 요청했다",perf:2,bond:1,r:"주모가 방을 내어 드렸어요. 일 처리가 빨랐다고 칭찬받아요."}]},
-{g:"bobusang",title:"밤, 보부상이 다시 왔다",text:"낮에 왔던 보부상이 다시 들어와요. 이번엔 장사를 마치고 한결 여유로운 얼굴이에요.",
- fact:"엽전은 가운데 구멍이 뚫린 동전이에요. 꿰미에 꿰어 다녔다고 하며, 물건 값은 시기마다 달랐어요.",
- opts:[
- {t:"국밥과 막걸리를 정성껏 낸다",short:"음식을 정성껏 냈다",perf:2,bond:1,r:"보부상이 맛있게 먹어요. 실수 없이 마쳤어요."},
- {t:"“오늘 장사는 어땠어요?” 하고 묻는다",short:"장사 이야기를 물었다",perf:1,bond:1,r:"보부상이 장터 이야기를 들려줘요."},
- {t:"계산할 때 엽전을 세다 틀린다",short:"엽전을 잘못 셌다",perf:-1,bond:0,r:"주모가 다시 세어 보고 꾸중해요. “셈은 정확히 해야지!”"}],
- unlock:{need:2,t:"“낮에 짐 받아 주셔서 고마웠어요” 하고 따뜻한 차를 직접 챙겨 드린다",short:"낮의 일을 기억하며 차를 드렸다",perf:2,bond:2,r:"보부상이 감동해서 팁까지 줘요! 처음에 쌓은 친밀도 덕분이에요."}},
-{g:"seonbi",title:"밤, 선비의 방",text:"선비가 하룻밤 묵겠다고 해요. 방에 불을 때고 이부자리를 깔아야 해요.",
- fact:"온돌은 아궁이에 불을 때 방바닥을 데우는 난방 방식이에요.",
- opts:[
- {t:"아궁이에 불을 알맞게 때고 이불을 깔아 드린다",short:"방을 알맞게 데웠다",perf:2,bond:1,r:"따뜻한 방이 되었어요. 선비가 만족해해요."},
- {t:"“책 이야기 더 들려주세요” 하고 대화를 이어 간다",short:"선비와 책 이야기를 더 나눴다",perf:0,bond:2,r:"선비가 신나서 말이 길어져요. 일은 조금 밀렸어요."},
- {t:"불을 너무 세게 때서 방이 뜨거워진다",short:"방을 너무 뜨겁게 했다",perf:-1,bond:-1,r:"선비가 “앗, 뜨거워!” 하고 놀라요. 주모의 꾸중이 나가요."}],
- unlock:{need:2,t:"낮에 나눈 책 이야기를 떠올리며 읽던 책 이야기를 건넨다",short:"낮의 책 이야기를 기억해 건넸다",perf:2,bond:2,r:"선비가 크게 반가워해요. “이런 알바생은 처음이군!”"}},
-{g:"grandpa",title:"새벽, 할아버지가 떠나기 전",text:"날이 밝아 와요. 할아버지가 떠날 채비를 해요.",
- fact:"주막은 길손이 쉬며 소식을 주고받던 곳이었다고 해요.",
- opts:[
- {t:"짐을 챙겨 드리고 인사한다",short:"짐을 챙겨 드렸다",perf:2,bond:1,r:"할아버지가 고개를 끄덕여요."},
- {t:"“주모는 어떤 분이세요?” 하고 묻는다",short:"주모에 대해 물었다",perf:1,bond:1,r:"할아버지가 빙그레 웃어요."},
- {t:"졸려서 인사를 못 하고 하품만 한다",short:"인사를 못 했다",perf:-1,bond:-1,r:"주모에게 꾸중을 들어요. “손님 가시는데 인사부터!”"}],
- unlock:{need:2,t:"처음에 따뜻한 물을 드렸던 일을 떠올리며 지팡이를 챙겨 드린다",short:"처음의 일을 기억하며 지팡이를 챙겼다",perf:2,bond:2,r:"할아버지가 “고맙구나, 이건 보답이란다” 하며 마음을 열어요."}}
-];
-var st;
-function $(i){return document.getElementById(i)}
-function reset(){st={i:0,trust:3,pay:0,bond:{bobusang:0,seonbi:0,grandpa:0},secrets:[],scolds:0,log:[]}}
+function foodSvg(f){return '<svg viewBox="0 0 60 50" aria-hidden="true">'+FOODS[f].svg+'</svg>'}
+var FKEYS=["gukbap","doenjang","jeon","makgeolli","bap","guksu"];
+
+/* ===== 손님·비밀 (이야기는 허구, 시대 배경은 정조 재위기) ===== */
+var GUESTS={
+bobusang:{name:"보부상 방 씨",kind:"bobusang",
+ greet:"{N아}, 장터 다녀오는 길이라 배가 고프구나!",
+ opts:[{t:"먼 길 오셨네요! 장터 소식 좀 들려주세요.",good:1},{t:"빨리 계산이나 하세요.",good:0},{t:"혹시 휴대폰 충전기 있어요?",good:0}],
+ ok:"“허허, 말을 붙일 줄 아는구먼!”",bad:"“허, 말투가 퉁명스럽구먼.” 보부상이 입을 다물어요.",
+ secret:"“신해년(1791년)부터 장사 규칙이 바뀌어서 작은 장사꾼도 장사하기가 쉬워졌다네.”",clue:"신해년(1791), 장사 규칙이 바뀜"},
+seonbi:{name:"선비 한 씨",kind:"seonbi",
+ greet:"조용한 자리가 있느냐, {N아}.",
+ opts:[{t:"무슨 책을 읽고 계세요? 궁금해요.",good:1},{t:"책 말고 게임이나 하실래요?",good:0},{t:"조용히 하세요, 시끄러워요!",good:0}],
+ ok:"“오, 책에 관심이 있나? 마음에 드는군.”",bad:"“허… 예의를 배우고 오게.” 선비가 헛기침을 해요.",
+ secret:"“임금님께서 규장각이라는 곳을 두고 책과 학자를 아끼신다네. 나도 그곳 사람들을 닮고 싶구나.”",clue:"규장각을 두고 학문을 아끼는 임금"},
+grandpa:{name:"할아버지 손님",kind:"grandpa",
+ greet:"다리가 아프구나. 잠깐 쉬어 가련다, {N아}.",
+ opts:[{t:"편히 앉으세요, 어르신. 따뜻한 물도 드릴게요.",good:1},{t:"바쁘니까 알아서 앉으세요.",good:0},{t:"어르신, 빨리 주문하세요!",good:0}],
+ ok:"“착한 아이로구나. 고맙다.”",bad:"“요즘 젊은이들은…” 할아버지가 서운해해요.",
+ secret:"“수원에 큰 성을 쌓는다더구나. 이름을 화성이라 한다지(1794~1796년 공사).”",clue:"수원 화성 축성(1794~1796)"},
+mason:{name:"석공 아저씨",kind:"mason",
+ greet:"하루 종일 돌을 날랐더니 힘들구나. 배고프다, {N아}!",
+ opts:[{t:"고생 많으셨어요! 오늘은 무슨 일을 하셨어요?",good:1},{t:"몸에서 냄새나요. 저리 가세요.",good:0},{t:"돌이 뭐 그렇게 힘들어요?",good:0}],
+ ok:"“허허, 알아주니 고맙구나!”",bad:"“…내 일을 우습게 보지 말게.” 석공이 인상을 써요.",
+ secret:"“성 쌓는 곳에는 무거운 돌을 쉽게 드는 거중기라는 기계를 쓴다고 전해지지. 일꾼들 삯도 나라에서 준다더군.”",clue:"거중기를 쓰는 성 쌓는 공사"},
+saedaek:{name:"새댁 장꾼",kind:"saedaek",
+ greet:"장에 가는 길이에요. 잠깐 쉬어 갈게요, {N아}.",
+ opts:[{t:"어서 오세요! 장에는 무얼 팔러 가세요?",good:1},{t:"주문 안 하면 나가세요.",good:0},{t:"바구니 안에 뭐가 들었어요? 내놔요!",good:0}],
+ ok:"“어머, 친절하시네요!”",bad:"“어머, 무서워라…” 새댁이 놀라 뒷걸음질해요.",
+ secret:"“곧 임금님 행차가 있다고 길이 북적여요. 아버님 묘에 참배하러 수원으로 가신다더라고요.”",clue:"임금님의 수원 행차"}
+};
+var ERA={king:"정조",reign:"1776년~1800년",mid:"1790년대 중반 (수원 화성을 쌓던 때)"};
+
+/* ===== 상태 ===== */
+var st=null,pick={a:0,b:0,c:0};
+function newState(name){return{name:name,queue:shuffle(Object.keys(GUESTS)),idx:0,trust:3,coin:0,secrets:[],scolds:0,phase:"",orders:[],served:[],wrong:0,sel:null,run:1}}
 function hearts(){var s="";for(var k=0;k<5;k++)s+=k<st.trust?"♥":"♡";return s}
-function hud(){$("sRound").textContent=Math.min(st.i+1,6)+"/6";$("sTrust").textContent=hearts();$("sPay").textContent=st.pay}
-function lastOf(key){return ROUNDS.filter(function(x,idx){return x.g===key&&idx>st.i}).length===0}
-function show(){
- hud();
- var r=ROUNDS[st.i],g=G[r.g],sc=$("scene"),opts=r.opts.slice();
- var unlocked=r.unlock&&st.bond[r.g]>=r.unlock.need;
- if(unlocked)opts.push(r.unlock);
- var h='<span class="tag">손님 '+(st.i+1)+'</span><div class="head">'+ART[r.g]()+'<div><h2>'+r.title+'</h2><small>'+g.name+' · 친밀도 '+st.bond[r.g]+'</small></div></div><p>'+r.text+'</p>';
- if(unlocked)h+='<div class="secret">✨ 이전에 쌓은 친밀도 덕분에 새로운 선택지가 생겼어요!</div>';
- h+='<p><b>어떻게 할까요?</b></p><div class="opts" id="opts"></div><div id="out"></div>';
- sc.innerHTML=h;
- var box=$("opts");
- opts.forEach(function(o){var b=document.createElement("button");b.textContent=o.t;b.onclick=function(){pick(o)};box.appendChild(b)});
- window.scrollTo(0,0);
+function hud(){
+ $("hRound").textContent=Math.min(st.idx+1,5)+"/5";$("hTrust").textContent=hearts();$("hCoin").textContent=st.coin;
+ $("who").textContent="👤 "+st.name;
+ var v="";for(var i=0;i<5;i++)v+='<span class="'+(i<st.secrets.length?"k":"")+'">'+(i<st.secrets.length?"🗝️":"🔒")+'</span>';
+ $("vrow").innerHTML="비밀 금고 "+v;
 }
-function pick(o){
- var r=ROUNDS[st.i],key=r.g;
- document.querySelectorAll("#opts button").forEach(function(b){b.disabled=true});
- st.bond[key]+=o.bond;st.log.push({g:key,s:o.short,bad:o.perf<0});
- var pay=0,html='<div class="result'+(o.perf<0?' scold':'')+'">'+o.r+'</div>';
- if(o.perf>=2){pay=3;st.trust=Math.min(5,st.trust+1)}else if(o.perf===1)pay=1;
- if(o.perf<0){st.scolds++;st.trust=Math.max(0,st.trust+(o.perf<=-2?-2:-1));html+='<div class="result scold">실수! 신뢰도가 떨어졌고 이번 엽전은 없어요. (주모의 꾸중만 들었어요.)</div>'}
- else html+='<div class="result">이번에 번 엽전: '+pay+'개'+(o.perf>=2?' · 신뢰도 ▲':'')+'</div>';
- html+='<div class="fact">📖 조선 생활 한 줄: '+r.fact+'</div>';
- if(lastOf(key)&&st.secrets.indexOf(key)<0){
-  if(st.bond[key]>=3){st.secrets.push(key);html+='<div class="secret"><b>🔓 비밀 이야기 해금!</b><br>'+G[key].secret+'<br><b>'+G[key].clue+'</b></div>'}
-  else html+='<div class="secret">🔒 '+G[key].name+'은(는) 아직 마음을 다 열지 않았어요. (친밀도 3 이상이면 비밀 이야기와 단서를 들을 수 있어요.)</div>';
+function show(id){["sTitle","sIntro","sGame","sEnd"].forEach(function(x){$(x).classList.toggle("on",x===id)});window.scrollTo(0,0)}
+
+/* ===== 소리 (자체 생성 국악풍) ===== */
+var AC=null,snd={on:false,timer:null,step:0,next:0,master:null};
+var SCL=[329.63,392,440,523.25,587.33,659.25,783.99];
+var PH=[[2,-1,3,2,1,-1,0,-1],[3,-1,4,3,2,-1,1,2],[4,5,4,3,2,-1,1,-1],[0,1,2,-1,1,0,-1,-1]];
+function pluck(f,t,v){
+ var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";
+ o.frequency.setValueAtTime(f*1.035,t);o.frequency.exponentialRampToValueAtTime(f,t+.1);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1);
+ o.connect(g);g.connect(snd.master);o.start(t);o.stop(t+1.05);
+}
+function drum(t,low){
+ if(low){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(60,t+.18);
+  g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(snd.master);o.start(t);o.stop(t+.3);return}
+ var n=Math.floor(AC.sampleRate*.08),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+ for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g2=AC.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=1800;g2.gain.value=.28;
+ s.connect(f);f.connect(g2);g2.connect(snd.master);s.start(t);
+}
+function tick(){
+ if(!AC||!snd.on)return;
+ while(snd.next<AC.currentTime+.35){
+  var s=snd.step,ph=PH[Math.floor(s/8)%4],n=ph[s%8];
+  if(n>=0)pluck(SCL[n],snd.next,.22);
+  if(s%8===0)pluck(SCL[0]/2,snd.next,.18);
+  if(s%4===0)drum(snd.next,true);else if(s%4===2)drum(snd.next,false);
+  snd.next+=.4;snd.step++;
  }
- st.pay+=pay;hud();
- var over=st.trust<=0,last=st.i===ROUNDS.length-1;
- if(over)html+='<div class="result scold"><b>신뢰도가 0이 되었어요…</b> 주모가 한숨을 쉬어요.</div>';
- html+='<button class="big" id="next">'+((over||last)?'이야기의 결말 보기':'다음 손님')+'</button>';
- $("out").innerHTML=html;
- $("next").onclick=function(){if(over||last)end();else{st.i++;show()}};
+}
+function setSound(on){
+ var b=$("snd");
+ if(on){
+  try{
+   if(!AC){var C=window.AudioContext||window.webkitAudioContext;AC=new C();snd.master=AC.createGain();snd.master.gain.value=.5;snd.master.connect(AC.destination)}
+   if(AC.resume)AC.resume();
+   snd.on=true;snd.next=AC.currentTime+.05;snd.step=0;clearInterval(snd.timer);snd.timer=setInterval(tick,100);tick();
+  }catch(e){snd.on=false}
+ }else{snd.on=false;clearInterval(snd.timer);snd.timer=null}
+ b.textContent=snd.on?"🔇 소리 끄기":"🔈 국악 소리 켜기";b.setAttribute("aria-pressed",snd.on?"true":"false");
+}
+function sfx(kind){
+ if(!snd.on||!AC)return;var t=AC.currentTime;
+ if(kind==="ok"){pluck(783.99,t,.2);pluck(1046.5,t+.12,.2)}
+ else if(kind==="bad"){pluck(196,t,.3);pluck(174.6,t+.15,.3)}
+ else if(kind==="coin"){pluck(1318.5,t,.18);pluck(1568,t+.08,.18)}
+}
+
+/* ===== 별명 화면 ===== */
+function chips(id,arr,key){
+ var box=$(id);box.innerHTML="";
+ arr.forEach(function(w,i){var b=document.createElement("button");b.type="button";b.className="chip"+(pick[key]===i?" on":"");b.textContent=w;
+  b.onclick=function(){pick[key]=i;drawName()};box.appendChild(b)});
+}
+function curName(){return NA[pick.a]+" "+NB[pick.b]+NC[pick.c]}
+function drawName(){chips("pA",NA,"a");chips("pB",NB,"b");chips("pC",NC,"c");$("pv").textContent=curName()}
+$("rnd").onclick=function(){pick.a=Math.floor(Math.random()*5);pick.b=Math.floor(Math.random()*5);pick.c=Math.floor(Math.random()*5);drawName()};
+function titleStage(){
+ st=st||null;var n=curName();
+ $("titleStage").innerHTML=bg("yard")+actor("jumo","bob","left:30%;width:20%")+actor("modern","bob","left:54%;width:20%");
+}
+
+/* ===== 도입 애니메이션 ===== */
+var PANELS=[
+ {bg:"modern",chars:function(){return actor("modern","walkpath","left:0;width:18%;bottom:6%",st.name)},t:"{N은} 오늘도 스마트폰을 보며 길을 걷고 있었어요."},
+ {bg:"road",flash:1,chars:function(){return actor("modern","fall","left:40%;width:20%;bottom:6%",st.name)},t:"그때 눈앞이 번쩍! 정신을 차려 보니 {N은} 조선시대에 떨어지게 되었어요!"},
+ {bg:"road",chars:function(){return actor("modern","bob","left:20%;width:20%;bottom:4%",st.name)+actor("seonbi","bob","left:68%;width:15%;bottom:2%")},t:"한옥과 초가집, 한복을 입은 사람들… 길가에는 주막이 보여요. 국악 가락이 들리는 것 같아요."},
+ {bg:"yard",chars:function(){return actor("jumo","bob","left:44%;width:24%;bottom:2%")+actor("modern","bob","left:18%;width:20%;bottom:2%",st.name)},bub:"{N아}, 우리 주막에서 일하거라! 일을 잘하면 돈을 주고, 일을 잘못하면 꾸중을 듣게 될 것이야!",t:"주막에서 나온 주인아주머니가 말해요. 이제 {N은} 살아남기 위해 알바를 시작해요!"}
+];
+var intro={i:0,timer:null,on:false};
+function introPanel(){
+ var p=PANELS[intro.i];
+ $("introStage").innerHTML=bg(p.bg)+p.chars().replace(/\{N\}/g,st.name)+(p.flash?'<div class="flash"></div>':'')+(p.bub?'<div class="bubble b">'+T(p.bub)+'</div>':'');
+ $("introCap").textContent=T(p.t);
+ var d="";for(var i=0;i<PANELS.length;i++)d+='<i class="'+(i===intro.i?"on":"")+'"></i>';$("introDots").innerHTML=d;
+ $("skipBtn").textContent=intro.i===PANELS.length-1?"주막에서 일 시작 ▶":"건너뛰기 ▶▶";
+ clearTimeout(intro.timer);
+ intro.timer=setTimeout(function(){if(intro.on)introNext()},5500);
+}
+function introNext(){if(intro.i>=PANELS.length-1){introEnd();return}intro.i++;introPanel()}
+function introEnd(){intro.on=false;clearTimeout(intro.timer);beginDay()}
+$("introCap").onclick=$("introStage").onclick=function(){if(intro.on)introNext()};
+$("skipBtn").onclick=function(){introEnd()};
+$("go").onclick=function(){st=newState(curName());intro.i=0;intro.on=true;show("sIntro");introPanel()};
+
+/* ===== 게임 진행 ===== */
+function beginDay(){show("sGame");nextGuest()}
+function nextGuest(){
+ var key=st.queue[st.idx],g=GUESTS[key];
+ st.cur=key;st.phase="order";st.served=[];st.wrong=0;st.sel=null;st.run++;
+ st.orders=shuffle(FKEYS).slice(0,2);
+ $("stage").innerHTML=bg("yard")+actor("jumo","bob","left:2%",T("주모"))+actor("modern","bob","left:26%",st.name)+
+  '<div class="actor walkin bob" id="guest" role="button" tabindex="0" aria-label="'+g.name+'" style="right:5%;width:22%"><span class="nm">'+g.name+'</span><svg viewBox="0 0 80 120">'+CH[g.kind]()+'</svg></div>'+
+  '<div class="bubble l" id="jb"></div><div class="bubble r" id="gb"></div>';
+ say("jb",T("{N아}, 손님 주문대로 음식을 내드려라!"));
+ setTimeout(function(){say("gb",FOODS[st.orders[0]].n+", "+FOODS[st.orders[1]].n+" 주세요!")},900);
+ $("guest").onclick=function(){guestTap()};
+ $("guest").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();guestTap()}};
+ orderPanel();hud();
+}
+function say(id,txt){var b=$(id);if(!b)return;b.textContent=txt;b.style.display=txt?"block":"none";b.style.animation="none";void b.offsetWidth;b.style.animation=""}
+function fx(txt,left,top){var d=document.createElement("div");d.className="fx";d.textContent=txt;d.style.left=left;d.style.top=top;$("stage").appendChild(d);setTimeout(function(){d.remove()},1400)}
+function orderPanel(){
+ var h='<div class="orders" id="ords">';
+ st.orders.forEach(function(f,i){h+='<div class="ord" id="ord'+i+'">'+foodSvg(f)+FOODS[f].n+'</div>'});
+ h+='</div><p class="hint" id="hint">🖐 음식을 <b>손으로 끌어서 손님에게</b> 놓아요. (끌기 어려우면 음식을 누르고 → 손님을 눌러요)</p><div class="shelf" id="shelf"></div>';
+ $("panel").innerHTML=h;
+ FKEYS.forEach(function(f){
+  var b=document.createElement("button");b.type="button";b.className="food";b.dataset.f=f;b.innerHTML=foodSvg(f)+FOODS[f].n;
+  $("shelf").appendChild(b);bindFood(b,f);
+ });
+}
+function mkGhost(f){var d=document.createElement("div");d.className="ghost";d.innerHTML=foodSvg(f);document.body.appendChild(d);return d}
+function bindFood(el,f){
+ var sx=0,sy=0,drag=false,ghost=null,pid=null,sup=false;
+ function over(e){var t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.closest&&t.closest("#guest")}
+ function clean(){if(ghost){ghost.remove();ghost=null}el.classList.remove("lift");var g=$("guest");if(g)g.classList.remove("drop");pid=null;drag=false}
+ el.addEventListener("pointerdown",function(e){if(st.phase!=="order")return;sx=e.clientX;sy=e.clientY;drag=false;pid=e.pointerId;try{el.setPointerCapture(pid)}catch(x){}});
+ el.addEventListener("pointermove",function(e){
+  if(pid===null)return;
+  if(!drag&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){drag=true;ghost=mkGhost(f);el.classList.add("lift")}
+  if(drag){ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";var g=$("guest");if(g)g.classList.toggle("drop",!!over(e))}
+ });
+ el.addEventListener("pointerup",function(e){
+  if(pid===null)return;
+  if(drag){sup=true;setTimeout(function(){sup=false},60);var hit=over(e);clean();if(hit)serve(f)}else pid=null;
+ });
+ el.addEventListener("pointercancel",clean);
+ el.addEventListener("click",function(){
+  if(sup)return;if(st.phase!=="order")return;
+  st.sel=(st.sel===f)?null:f;
+  document.querySelectorAll(".food").forEach(function(x){x.classList.toggle("sel",x.dataset.f===st.sel)});
+  $("hint").innerHTML=st.sel?"👉 <b>"+FOODS[f].n+"</b> 선택! 이제 <b>손님을 눌러</b> 내드려요.":"🖐 음식을 손으로 끌어서 손님에게 놓아요.";
+ });
+}
+function guestTap(){
+ if(st.phase!=="order")return;
+ if(st.sel){serve(st.sel)}else{$("hint").innerHTML="먼저 <b>음식을 눌러서 고른 뒤</b> 손님을 눌러요. (또는 음식을 끌어다 놓아요)"}
+}
+function scold(msg){
+ st.scolds++;say("jb",T(msg));
+ var j=document.querySelector("#stage .actor");if(j){j.classList.remove("shake");void j.offsetWidth;j.classList.add("shake")}
+ fx("❗","16%","30%");sfx("bad");
+}
+function serve(f){
+ if(st.phase!=="order")return;
+ st.sel=null;document.querySelectorAll(".food").forEach(function(x){x.classList.remove("sel")});
+ if(st.served.indexOf(f)>=0){say("jb","그건 이미 드렸단다.");return}
+ var k=st.orders.indexOf(f);
+ if(k<0){
+  st.wrong++;st.trust=Math.max(0,st.trust-1);
+  scold("{N아}, 손님이 주문한 음식이 아니잖니! 꾸중이다!");say("gb","어? 이건 주문 안 했는데…");hud();
+  if(st.trust<=0){st.phase="done";var r=st.run;setTimeout(function(){if(st.run===r)finish()},1400)}
+  return;
+ }
+ st.served.push(f);$("ord"+k).classList.add("done");
+ fx("😋","74%","28%");sfx("ok");
+ var pl=document.querySelectorAll("#stage .actor")[1];if(pl){pl.classList.remove("hop");void pl.offsetWidth;pl.classList.add("hop")}
+ say("gb",FOODS[f].n+" 잘 먹겠소!");
+ if(st.served.length===2){
+  st.phase="pay";var amt=Math.max(0,5-st.wrong);st.coin+=amt;hud();
+  setTimeout(function(){fx("🪙 +"+amt,"38%","20%");sfx("coin");say("jb",T("잘했다, {N아}! 엽전 "+amt+"개를 주마."))},500);
+  var r2=st.run;setTimeout(function(){if(st.run===r2)talk()},1800);
+ }
+}
+function talk(){
+ st.phase="talk";var g=GUESTS[st.cur];
+ say("gb",T(g.greet));say("jb","");
+ var h='<p><b>손님에게 어떤 말을 할까요?</b></p><div class="opts" id="opts"></div><div id="out"></div>';
+ $("panel").innerHTML=h;
+ shuffle(g.opts).forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o.t;b.onclick=function(){choose(o)};$("opts").appendChild(b)});
+}
+function choose(o){
+ if(st.phase!=="talk")return;st.phase="result";
+ var g=GUESTS[st.cur],h="";
+ document.querySelectorAll("#opts button").forEach(function(b){b.disabled=true});
+ if(o.good){
+  st.trust=Math.min(5,st.trust+1);if(st.secrets.indexOf(st.cur)<0)st.secrets.push(st.cur);
+  say("gb",g.ok);fx("♥","76%","30%");sfx("ok");
+  h+='<div class="result">신뢰도가 올랐어요! ▲</div><div class="secret"><b>🗝️ 비밀을 알게 되었어요!</b><br>'+g.secret+'<br><small>단서: '+g.clue+'</small></div>';
+ }else{
+  st.trust=Math.max(0,st.trust-1);
+  say("gb",g.bad);scold("{N아}, 손님께 말을 가려서 하거라! 꾸중이다!");
+  h+='<div class="result bad">말이 좋지 않아 신뢰도가 떨어졌어요. ▼ 이 손님의 비밀은 듣지 못했어요.</div>';
+ }
+ hud();
+ var over=st.trust<=0,last=st.idx>=4;
+ h+='<button class="big" id="next">'+((over||last)?"하루 마무리하기":"다음 손님")+'</button>';
+ $("out").innerHTML=h;
+ $("next").onclick=function(){if(over||last)finish();else{st.idx++;nextGuest()}};
  $("next").scrollIntoView({block:"center"});
 }
-function end(){
- st.i=Math.min(st.i,5);hud();
- var s=st.secrets.length,p=st.pay,t=st.trust,kind,title,msg;
- if(t<=0){kind="fired";title="결말 ④ 쫓겨난 알바생";msg="실수가 쌓여 주모의 신뢰를 잃고 말았어요. 주모는 마지막 국밥 한 그릇을 건네며 말해요. “다음엔 손님 마음부터 살펴라.” 아직 조선에서 살아남는 법을 배우는 중이에요."}
- else if(s>=3&&t>=3){kind="home";title="결말 ① 달빛 아래 감나무";msg="세 손님의 단서를 모아 보니 ‘큰길’, ‘달빛’, ‘감나무’가 이어져요. 보름달이 뜬 밤, 주모의 신뢰 덕분에 뒷마당 감나무로 갈 수 있었어요. 환한 빛이 번지고… 현대인은 자기 방으로 돌아간 것 같아요. (이야기 속 상상이에요!)"}
- else if(p>=12&&t>=3){kind="stay";title="결말 ② 주막의 새 식구";msg="엽전도 두둑하고 신뢰도도 높아요. 주모는 알바생에게 정식으로 일해 보라며 웃어요. 돌아가는 길은 아직 모르지만, 이곳에서 살아남을 힘이 생겼어요."}
- else if(s>=1){kind="clue";title="결말 ③ 단서를 쥔 나그네";msg="손님들의 비밀 이야기로 단서를 얻었지만 아직 퍼즐이 다 맞춰지지 않았어요. 더 많은 손님과 친해지면 돌아가는 길이 보일지도 몰라요."}
- else{kind="ok";title="결말 ⑤ 아직은 서툰 알바생";msg="큰 사고 없이 하루를 마쳤지만 단서도 월급도 아쉬워요. 손님과 조금 더 이야기해 보면 어떨까요? 다시 도전해 볼까요?"}
- var h='<span class="tag">결과</span><h2>'+title+'</h2><div class="ending">'+endArt(kind)+'</div><p>'+msg+'</p><ul><li>엽전: '+p+'개</li><li>신뢰도: '+hearts()+'</li><li>꾸중 들은 횟수: '+st.scolds+'번</li><li>얻은 단서: '+s+'/3</li></ul>';
- st.secrets.forEach(function(k){h+='<div class="secret"><b>'+G[k].name+'</b><br>'+G[k].clue+'</div>'});
- h+='<p><b>내 선택 돌아보기</b></p><ul>';
- st.log.forEach(function(l){h+='<li>'+G[l.g].name+': '+l.s+(l.bad?' (실수)':'')+'</li>'});
- h+='</ul><button class="big" id="again">다시 하기 (다른 선택으로!)</button>';
- $("scene").innerHTML=h;$("again").onclick=function(){reset();show()};
- window.scrollTo(0,0);
+
+/* ===== 결말 ===== */
+function vaultSvg(open){
+ return '<svg viewBox="0 0 200 150" role="img" aria-label="비밀 금고"><rect width="200" height="150" fill="#d9c6a0"/><rect x="30" y="10" width="140" height="130" rx="10" fill="#5e5e66" stroke="'+DK+'" stroke-width="3"/><rect x="42" y="22" width="116" height="106" fill="#fff4cf"/>'+
+ (open?'<circle cx="100" cy="75" r="40" fill="#f7c873" class="glow"/><text x="100" y="84" font-size="34" text-anchor="middle">📜</text>':'')+
+ '<g class="vdoor '+(open?"open":"locked")+'"><rect x="42" y="22" width="116" height="106" fill="#8e8e96" stroke="'+DK+'" stroke-width="3"/><circle cx="100" cy="75" r="26" fill="#a9a9b1" stroke="'+DK+'" stroke-width="3"/><path d="M100 55V95M80 75H120M86 61L114 89M114 61L86 89" stroke="'+DK+'" stroke-width="3"/><circle cx="100" cy="75" r="6" fill="#c4453a"/></g></svg>';
 }
-$("heroArt").innerHTML=hero();
-$("start").onclick=function(){$("intro").classList.add("hide");$("game").classList.remove("hide");reset();show()};
+function finish(){
+ st.phase="end";st.run++;show("sEnd");
+ var n=st.secrets.length,h="";
+ if(st.trust<=0){
+  h='<span class="tag">결말 · 쫓겨난 알바생</span><h2>신뢰도가 0이 되었어요</h2><div class="vault">'+vaultSvg(false)+'</div><p>실수와 말실수가 쌓여 주모의 신뢰를 잃고 말았어요. 주모는 마지막 국밥 한 그릇을 건네며 말해요.</p><div class="secret">“'+T("{N아}, 다음엔 손님 마음부터 살펴라.")+'”</div>';
+ }else if(n===5){
+  h='<span class="tag">결말 · 비밀 금고가 열렸다!</span><h2>'+T("{N은} 금고를 열었어요")+'</h2><div class="vault">'+vaultSvg(true)+'</div>'+
+  '<div class="secret"><b>금고 속 쪽지</b><br>다섯 손님의 비밀을 맞춰 보니 이런 단서가 모였어요.<ul class="ul">';
+  st.secrets.forEach(function(k){h+='<li>'+GUESTS[k].clue+'</li>'});
+  h+='</ul><b>📜 때는 '+ERA.mid+', 임금님은 '+ERA.king+'(재위 '+ERA.reign+')이에요!</b></div>'+
+  '<div class="result">※ <b>허구와 사실 구분</b>: 정조의 재위 기간, 규장각, 신해통공(1791), 수원 화성 축성(1794~1796), 거중기, 수원 행차는 실제 역사에서 가져온 배경이에요. 주막·손님·대사·비밀 이야기와 현대인이 떨어진 일은 모두 지어낸 이야기예요.</div>';
+ }else{
+  h='<span class="tag">결말 · 아직 잠긴 금고</span><h2>비밀 '+n+'/5개</h2><div class="vault">'+vaultSvg(false)+'</div><p>하루 알바를 무사히 마쳤지만 비밀이 다 모이지 않아 금고는 아직 잠겨 있어요. 손님에게 좋은 말을 건네면 비밀을 들을 수 있어요. 다시 도전해 볼까요?</p>';
+  if(n)h+='<div class="secret"><b>지금까지 모은 단서</b><ul class="ul">'+st.secrets.map(function(k){return'<li>'+GUESTS[k].clue+'</li>'}).join("")+'</ul></div>';
+ }
+ h+='<ul class="ul"><li>이름: '+st.name+'</li><li>번 엽전: '+st.coin+'개 (최대 25)</li><li>신뢰도: '+hearts()+'</li><li>꾸중 들은 횟수: '+st.scolds+'번</li><li>들은 비밀: '+n+'/5</li></ul><button class="big" id="again">다시 하기 (손님·주문이 바뀌어요)</button><button class="big alt" id="rename">별명 다시 만들기</button>';
+ $("endBox").innerHTML=h;
+ $("again").onclick=function(){st=newState(st.name);beginDay()};
+ $("rename").onclick=function(){titleStage();show("sTitle")};
+}
+
+$("snd").onclick=function(){setSound(!snd.on)};
+drawName();titleStage();
 </script>
 </body>
 </html>
