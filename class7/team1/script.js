@@ -1,57 +1,28 @@
 (function () {
   var scenes = document.querySelectorAll('.scene');
   var total = scenes.length;
-  var state = { dress: null, wig: null, bag: null, crown: null, crown: null, flowers: [], danced: false };
+  var state = { dress: null, wig: null, bag: null, crown: null, ballet: false, flowers: [], danced: false };
 
   function $(id) { return document.getElementById(id); }
 
   function show(n) {
     if (n !== 3) stopMusic();
+    if (n === 5) startWalk();
     scenes.forEach(function (s) { s.hidden = s.getAttribute('data-scene') !== String(n); });
     $('stepText').textContent = '장면 ' + n + ' / ' + total;
     $('bar').style.width = (n / total * 100) + '%';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* 사람 그림(SVG) */
-  function bagSvg(bag) {
-    if (bag === 'ribbon') return '<path d="M-52 152q0-20 14-20t14 20" fill="none" stroke="#d94a7a" stroke-width="3"/><rect x="-58" y="150" width="36" height="28" rx="6" fill="#ff9ec4" stroke="#fff8" stroke-width="2"/><path d="M-40 158l-12-7v14zM-40 158l12-7v14z" fill="#d94a7a"/><circle cx="-40" cy="158" r="3.5" fill="#a02858"/>';
-    if (bag === 'heart') return '<path d="M-52 150q0-20 14-20t14 20" fill="none" stroke="#1d4ed8" stroke-width="3"/><path d="M-40 184c-22-14-26-26-18-32 6-4 14-1 18 6 4-7 12-10 18-6 8 6 4 18-18 32z" fill="#3b82f6" stroke="#fff8" stroke-width="2"/><path d="M-50 158q4-4 7-1" stroke="#fff" stroke-width="2" fill="none"/>';
-    return '';
-  }
-  function crownSvg(crown) {
-    if (crown === 'gold') return '<path d="M-17 36l-5-20 10 8 7-14 7 14 10-8-5 20z" fill="#e8b92c" stroke="#8a6a14" stroke-width="2"/><circle cx="-5" cy="30" r="2.5" fill="#b3261e"/><circle cx="5" cy="30" r="2.5" fill="#b3261e"/>';
-    if (crown === 'diamond') return '<path d="M-17 36l-5-20 10 8 7-14 7 14 10-8-5 20z" fill="#d9e4ee" stroke="#6b8ba4" stroke-width="2"/><path d="M0 22l5 6-5 6-5-6z" fill="#8fe3ff" stroke="#2b8fb8" stroke-width="1.5"/><circle cx="-10" cy="30" r="2" fill="#8fe3ff"/><circle cx="10" cy="30" r="2" fill="#8fe3ff"/>';
-    return '';
-  }
-  function me(dress, x, cls, bag) {
-    return '<g transform="translate(' + x + ',0)"><g class="' + (cls || '') + '">' +
-      '<ellipse cx="0" cy="70" rx="26" ry="30" fill="#5a3a22"/>' +
-      '<circle cx="0" cy="75" r="20" fill="#f1cfaa"/>' +
-      '<circle cx="-7" cy="73" r="2.5" fill="#2b1a10"/><circle cx="7" cy="73" r="2.5" fill="#2b1a10"/>' +
-      '<path d="M-6 83q6 5 12 0" stroke="#a24a3a" stroke-width="2" fill="none"/>' +
-      '<path d="M-22 98l22-6 22 6 18 100h-80z" fill="' + dress + '" stroke="#fff6" stroke-width="2"/>' +
-      '<path d="M-14 100h28" stroke="#fff8" stroke-width="3"/>' + bagSvg(bag) + '</g></g>';
-  }
-  function king(wig, x, cls, crown) {
-    return '<g transform="translate(' + x + ',0)"><g class="' + (cls || '') + '">' +
-      '<ellipse cx="0" cy="68" rx="30" ry="36" fill="' + wig + '" stroke="#0004" stroke-width="1"/>' +
-      '<path d="M-30 70c-10 30-4 56 8 66 4-20 2-40-2-56zM30 70c10 30 4 56-8 66-4-20-2-40 2-56z" fill="' + wig + '" stroke="#0004" stroke-width="1"/>' +
-      '<circle cx="0" cy="76" r="20" fill="#f1cfaa"/>' +
-      '<circle cx="-7" cy="74" r="2.5" fill="#2b1a10"/><circle cx="7" cy="74" r="2.5" fill="#2b1a10"/>' +
-      '<path d="M-6 84q6 5 12 0" stroke="#a24a3a" stroke-width="2" fill="none"/>' +
-      '<path d="M-26 100l26-8 26 8 12 98h-76z" fill="#14235c" stroke="#d9b24c" stroke-width="3"/>' +
-      '<path d="M-10 98l10 20 10-20z" fill="#f4efe2"/><circle cx="0" cy="140" r="2.5" fill="#d9b24c"/><circle cx="0" cy="158" r="2.5" fill="#d9b24c"/><circle cx="0" cy="176" r="2.5" fill="#d9b24c"/>' +
-      crownSvg(crown) + '</g></g>';
-  }
-  function scene(dress, wig, extra, cls, on) {
-    var bag = state.bag;
-    return '<svg viewBox="0 0 240 210" class="' + (cls || '') + '">' +
-      '<rect width="240" height="210" fill="#7b1e2b"/>' + (extra || '') + me(dress || '#cccccc', 70, on ? 'a' : '', bag) + king(wig || '#cccccc', 170, on ? 'b' : '', state.crown) + '</svg>';
+  var ME_X = 64, KING_X = 178;
+  function pair(opts) {
+    opts = opts || {};
+    return Art.me({ dress: state.dress || '#cccccc', bag: state.bag, ballet: opts.ballet, x: ME_X, cls: opts.a }) +
+      Art.king({ wig: state.wig || '#cccccc', crown: state.crown, x: KING_X, cls: opts.b });
   }
 
   function drawDress() {
-    $('dressup').innerHTML = scene(state.dress, state.wig);
+    $('dressup').innerHTML = '<svg viewBox="0 0 240 210">' + Art.palaceBg(240) + pair() + '</svg>';
     var ready = state.dress && state.wig;
     $('dressMsg').hidden = !ready;
     if (ready) $('dressMsg').textContent = '완성! 나: ' + state.dressName + ' 드레스' + (state.bag ? ', ' + state.bagName : '') + ' / 루이 14세: 남색 왕자복, ' + state.wigName + ' 가발' + (state.crown ? ', ' + state.crownName : '') + ' ✨';
@@ -73,10 +44,28 @@
   pickGroup('data-bag', 'bag', 'bagName');
   pickGroup('data-crown', 'crown', 'crownName');
 
+  var CURT = '<g class="curt l"><rect width="122" height="210" fill="#a3202b"/><path d="M20 0V210M45 0V210M70 0V210M95 0V210" stroke="#7a1520" stroke-width="3"/><rect x="118" width="4" height="210" fill="#e8b92c"/></g>' +
+    '<g class="curt r"><rect x="118" width="122" height="210" fill="#a3202b"/><path d="M144 0V210M169 0V210M194 0V210M219 0V210" stroke="#7a1520" stroke-width="3"/><rect x="118" width="4" height="210" fill="#e8b92c"/></g>';
   function drawBallet(on) {
-    $('ballet').innerHTML = scene(state.dress || '#ff7eb6', state.wig || '#f7f7f2',
-      on ? '<g class="spin"><text x="120" y="40" font-size="22" text-anchor="middle">✨ 🎵 ✨</text></g>' : '', on ? 'dance' : '', on);
+    if (!$('bsvg')) {
+      $('ballet').innerHTML = '<svg id="bsvg" viewBox="0 0 240 210">' + Art.palaceBg(240) + '<g id="chars"></g><text class="notes" x="120" y="46" font-size="20" text-anchor="middle" opacity="0">🎵 ✨ 🎶</text>' + CURT + '</svg>';
+    }
+    $('chars').innerHTML = pair({ ballet: state.ballet, a: on ? 'a' : '', b: on ? 'b' : '' });
+    $('bsvg').classList.toggle('dance', !!on);
   }
+  $('changeBtn').addEventListener('click', function () {
+    var btn = $('changeBtn');
+    btn.disabled = true;
+    $('bsvg').classList.add('closed');
+    $('danceMsg').hidden = false;
+    $('danceMsg').textContent = '🎭 무대 커튼이 닫혔어요. 갈아입는 중…';
+    setTimeout(function () { state.ballet = true; drawBallet(false); }, 1200);
+    setTimeout(function () {
+      $('bsvg').classList.remove('closed');
+      $('danceMsg').textContent = '짜잔! 예쁜 발레복으로 갈아입었어요 🩰 이제 음악을 골라 보세요.';
+      $('musicBox').hidden = false;
+    }, 1900);
+  });
   /* 직접 합성한 클래식 (저작권 만료 곡, 단순 편곡). [음높이(Hz), 박] */
   var N = { C4:261.6, D4:293.7, E4:329.6, G4:392, A4:440, B4:493.9, C5:523.3, D5:587.3, E5:659.3, Ds5:622.3, Fs5:740, G5:784, Gs4:415.3 };
   var pieces = {
@@ -127,7 +116,7 @@
       var ok = playMusic(b.getAttribute('data-music'));
       $('stopBtn').hidden = false;
       $('danceMsg').hidden = false;
-      $('danceMsg').textContent = (ok ? '음악에 맞춰 ' : '소리는 나지 않지만 ') + '둘은 빙글빙글 발레를 췄어. 거울의 방에 박수 소리가 가득했지! 👏';
+      $('danceMsg').textContent = (ok ? '음악에 맞춰 ' : '소리는 나지 않지만 ') + '발레복을 입은 내가 왕과 함께 빙글빙글 춤을 췄어. 박수 소리가 가득했지! 👏';
       $('to4').hidden = false;
     });
   });
@@ -141,20 +130,54 @@
     b.addEventListener('click', function () {
       if (!state.flowers.length) $('garden').innerHTML = '';
       state.flowers.push(b.getAttribute('data-f'));
-      var s = document.createElement('span');
-      s.className = 'f';
-      s.textContent = b.getAttribute('data-f');
-      $('garden').appendChild(s);
+      var sp = document.createElement('span');
+      sp.className = 'f';
+      sp.textContent = b.getAttribute('data-f');
+      $('garden').appendChild(sp);
       b.classList.add('done');
-      $('to5').hidden = false;
+      $('finishGarden').hidden = false;
+      if (!$('showcase').hidden) drawGarden();
     });
   });
+  function drawGarden() {
+    $('gardenArt').innerHTML = Art.gardenArt(state.flowers);
+    var names = {}, order = [];
+    document.querySelectorAll('[data-f]').forEach(function (b) { names[b.getAttribute('data-f')] = b.getAttribute('data-n'); });
+    var cnt = {};
+    state.flowers.forEach(function (f) { if (!cnt[f]) { cnt[f] = 0; order.push(f); } cnt[f]++; });
+    $('gardenCap').textContent = '🖼 나의 정원 작품 · 심은 꽃: ' + order.map(function (f) { return f + ' ' + names[f] + ' ×' + cnt[f]; }).join(', ');
+  }
+  $('finishGarden').addEventListener('click', function () {
+    drawGarden();
+    $('showcase').hidden = false;
+    $('to5').hidden = false;
+    $('showcase').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* 정원 산책 → 다른 애인 만나기 애니메이션 */
+  var walkTimer = null;
+  function fig(str) { return '<g transform="translate(0,36) scale(.82)">' + str + '</g>'; }
+  function startWalk() {
+    if (walkTimer) clearTimeout(walkTimer);
+    $('fork').hidden = true; $('forkQ').hidden = true;
+    $('walkMsg').textContent = '정원을 함께 걷는 중… 🌿';
+    $('walk').innerHTML = '<svg viewBox="0 0 320 210">' + Art.gardenBg(320) +
+      '<g class="wk-l">' +
+        fig(Art.me({ dress: state.dress || '#ff7eb6', bag: state.bag, x: 82, cls: 'bob' }) + Art.king({ wig: state.wig || '#f7f7f2', crown: state.crown, x: 188, cls: 'bob' })) +
+      '</g><g class="wk-r">' + fig(Art.other({ x: 316, cls: 'bob' })) + '</g>' +
+      '<text class="bang" x="262" y="62" font-size="28">❗</text></svg>';
+    walkTimer = setTimeout(function () {
+      $('walkMsg').textContent = '앗! 왕 곁에서 낯선 사람(다른 애인)을 발견했어요. (가상 이야기)';
+      $('forkQ').hidden = false;
+      $('fork').hidden = false;
+    }, 3600);
+  }
 
   function drawComfort() {
-    $('comfort').innerHTML = '<svg viewBox="0 0 240 210"><rect width="240" height="210" fill="#2f5d34"/>' +
-      me(state.dress || '#ff7eb6', 70, '', state.bag) +
-      '<text class="tear" x="60" y="95" font-size="16">💧</text>' +
-      king(state.wig || '#f7f7f2', 170, 'king', state.crown) + '<text class="hanky" x="120" y="140" font-size="22">🤍</text>' +
+    $('comfort').innerHTML = '<svg viewBox="0 0 240 210">' + Art.gardenBg(240) +
+      Art.me({ dress: state.dress || '#ff7eb6', bag: state.bag, x: ME_X }) +
+      '<text class="tear" x="46" y="86" font-size="16">💧</text>' +
+      Art.king({ wig: state.wig || '#f7f7f2', crown: state.crown, x: KING_X, cls: 'king' }) + '<text class="hanky" x="112" y="150" font-size="22">🤍</text>' +
       '<text class="heart" x="100" y="60" font-size="22">💗</text>' +
       '<text class="heart" x="125" y="70" font-size="22">💗</text>' +
       '<text class="heart" x="115" y="80" font-size="22">💗</text></svg>';
@@ -187,7 +210,12 @@
   function resetAll() {
     stopMusic();
     $('stopBtn').hidden = true;
-    state = { dress: null, wig: null, bag: null, crown: null, flowers: [], danced: false };
+    $('musicBox').hidden = true;
+    $('changeBtn').disabled = false;
+    if (walkTimer) clearTimeout(walkTimer);
+    $('bsvg') && $('bsvg').remove();
+    $('showcase').hidden = true; $('finishGarden').hidden = true;
+    state = { dress: null, wig: null, bag: null, crown: null, ballet: false, flowers: [], danced: false };
     document.querySelectorAll('#dressMsg, #danceMsg, #stopBtn, #f-fight, #f-ignore, #f-cry, #quizResult, #to3, #to4, #to5, #to6, #to7').forEach(function (e) { e.hidden = true; });
     document.querySelectorAll('.choice').forEach(function (c) {
       c.disabled = false;

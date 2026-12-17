@@ -71,14 +71,17 @@
 
   <section class="scene" data-scene="3" hidden>
     <h2>장면 3 · 발레하기 🩰</h2>
-    <p>루이 14세는 춤을 정말 좋아했고 궁정 발레 무대에도 직접 올랐대. 우리도 함께 춰 볼까?</p>
+    <p>루이 14세는 춤을 정말 좋아했고 궁정 발레 무대에도 직접 올랐대. 무대에서 발레복으로 갈아입고 함께 춰 볼까?</p>
     <div class="stage" id="ballet" aria-label="두 사람이 발레를 추는 그림"></div>
-    <p class="pick-label">발레 음악 고르기 (클래식 2곡)</p>
-    <div class="choices row">
-      <button class="choice" data-music="elise">🎹 엘리제를 위하여 (베토벤)</button>
-      <button class="choice" data-music="minuet">🎻 미뉴에트 G장조 (바로크)</button>
+    <button class="choice" id="changeBtn">🩰 발레복으로 갈아입기 (커튼이 닫혀요)</button>
+    <div id="musicBox" hidden>
+      <p class="pick-label">발레 음악 고르기 (클래식 2곡)</p>
+      <div class="choices row">
+        <button class="choice" data-music="elise">🎹 엘리제를 위하여 (베토벤)</button>
+        <button class="choice" data-music="minuet">🎻 미뉴에트 G장조 (바로크)</button>
+      </div>
+      <button class="choice" id="stopBtn" hidden>⏹ 음악 멈추기</button>
     </div>
-    <button class="choice" id="stopBtn" hidden>⏹ 음악 멈추기</button>
     <p class="note">두 곡 모두 저작권이 끝난 클래식이고, 이 페이지에서 직접 만든 단순한 소리로 연주해. 미뉴에트는 루이 14세 궁정에서도 유행한 춤곡 형식이야.</p>
     <p class="result" id="danceMsg" hidden>둘은 박자를 맞춰 빙글빙글 돌았어. 거울의 방에 박수 소리가 가득했지! 👏</p>
     <button class="next" data-go="4" id="to4" hidden>정원 상점으로 →</button>
@@ -96,6 +99,8 @@
       <button class="choice" data-f="🪷" data-n="연꽃">🪷 연꽃</button>
     </div>
     <div class="garden" id="garden" aria-live="polite"><span class="empty">아직 심은 꽃이 없어요</span></div>
+    <button class="choice" id="finishGarden" hidden>🖼 정원 완성! 작품 보기</button>
+    <figure class="frame" id="showcase" hidden><div id="gardenArt"></div><figcaption id="gardenCap"></figcaption></figure>
     <p class="note">베르사유의 정원은 앙드레 르 노트르가 설계했고, 반듯한 꽃밭과 분수가 유명해.</p>
     <button class="next" data-go="5" id="to5" hidden>정원 산책하러 가기 →</button>
   </section>
@@ -103,8 +108,10 @@
   <section class="scene" data-scene="5" hidden>
     <h2>장면 5 · 정원에서 생긴 일</h2>
     <p class="fiction">⚠ 가상 이야기야.</p>
-    <p>정원에 갔는데, 왕 곁에서 다른 애인이 있다는 걸 알게 됐어! 그 사람에게 어떻게 할까?</p>
-    <div class="choices" id="fork">
+    <div class="stage" id="walk" aria-label="정원을 걷다가 다른 애인을 만나는 그림"></div>
+    <p class="walkmsg" id="walkMsg">정원을 함께 걷는 중… 🌿</p>
+    <p id="forkQ" hidden>그 사람에게 어떻게 할까?</p>
+    <div class="choices" id="fork" hidden>
       <button class="choice" data-fork="fight">💢 화가 나서 다툰다</button>
       <button class="choice" data-fork="ignore">😒 무시한다</button>
       <button class="choice" data-fork="cry">😭 운다</button>
@@ -157,6 +164,7 @@
   </section>
 </main>
 <footer>2학년 7반 1모둠 · 탐구 주제 루이 14세</footer>
+<script src="art.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

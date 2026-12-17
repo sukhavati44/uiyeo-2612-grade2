@@ -46,7 +46,7 @@ footer{text-align:center;color:#8f98b5;font-size:14px;padding:16px 0 30px}
 .dance .a{transform-origin:50% 100%;animation:sway 1.2s ease-in-out infinite alternate}
 .dance .b{transform-origin:50% 100%;animation:sway 1.2s ease-in-out infinite alternate-reverse}
 .dance .spin{transform-origin:50% 50%;animation:spin 3s linear infinite}
-@keyframes sway{from{transform:rotate(-10deg) translateY(0)}to{transform:rotate(10deg) translateY(-12px)}}
+@keyframes sway{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-8px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .comfort .king{animation:walk 2.5s ease-out forwards}
 @keyframes walk{from{transform:translateX(70px)}to{transform:translateX(0)}}
@@ -59,3 +59,29 @@ footer{text-align:center;color:#8f98b5;font-size:14px;padding:16px 0 30px}
 .comfort .tear{animation:drop 1.4s infinite}
 @keyframes drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(24px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* 검수 수정 4 */
+.scene{box-shadow:0 0 0 3px #16213e,0 0 0 5px #d9b24c}
+.stage{background:#f3d27a;border-color:#b98a1f}
+.curt{transition:transform 1s ease-in-out;transform-box:fill-box}
+.curt.l{transform:translateX(-100%)}.curt.r{transform:translateX(100%)}
+.closed .curt.l,.closed .curt.r{transform:translateX(0)}
+.dance .notes{opacity:1;animation:tw 1.2s infinite}
+.tw{animation:tw 2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.wk-l{animation:walkl 3s ease-out both}
+.wk-r{animation:walkr 2.8s ease-out both}
+@keyframes walkl{from{transform:translateX(-150px)}to{transform:translateX(0)}}
+@keyframes walkr{from{transform:translateX(130px)}to{transform:translateX(0)}}
+.bob{animation:bob .45s ease-in-out 7}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.bang{transform-box:fill-box;transform-origin:center;animation:bang .5s ease-out 3s both}
+@keyframes bang{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.walkmsg{font-size:16px;color:#f6e2a0;margin:8px 0}
+.frame{margin:14px 0;padding:8px;background:#f3d27a;border:6px double #b98a1f;border-radius:6px;text-align:center}
+.frame svg{width:100%;height:auto;display:block}
+.frame figcaption{color:#3a2a08;font-size:15px;font-weight:700;margin-top:6px}
+.sw{transform-box:fill-box;transform-origin:50% 100%;animation:swing 2.4s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.dr{animation:fall 1.2s ease-in infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:1}100%{transform:translateY(20px);opacity:0}}
