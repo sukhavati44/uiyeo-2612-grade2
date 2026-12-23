@@ -4,10 +4,37 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,"Malgun Gothic",sans-serif;background:#f6f1e7;color:#2b2118}
-header{text-align:center;padding:48px 20px 32px;background:linear-gradient(135deg,#7a1f2b,#b8742a);color:#fff}
+header{position:relative;text-align:center;padding:48px 182px 32px;background:linear-gradient(135deg,#7a1f2b,#b8742a);color:#fff}
 header small{letter-spacing:.3em;font-size:15px;opacity:.9}
 header h1{margin:10px 0 6px;font-size:clamp(30px,6vw,52px)}
 header p{margin:0;font-size:clamp(16px,2.4vw,20px);opacity:.95}
+.qr-open{position:absolute;top:50%;right:max(20px,calc(50% - 500px));transform:translateY(-50%);border-radius:12px;background:#fff;color:#71212a;font-weight:700;font-size:14px;box-shadow:0 4px 14px #421b1933;text-decoration:none;padding-bottom:9px}
+.qr-open img{display:block;width:159px;height:auto;border-radius:12px}
+.qr-open b{display:block;color:#2b2118;font-size:14px;margin-bottom:2px}
+.qr-open span{display:block;font-size:12px}
+.qr-open span::after{content:" ↗"}
+.qr-open:hover,.qr-open:focus-visible{outline:3px solid #ffdb93;outline-offset:3px}
+#qr-view{border:0;border-radius:16px;text-align:center;padding:16px;background:#fff;color:#2b2118;max-width:96vw;max-height:96dvh}
+#qr-view::backdrop{background:#180d0bce}
+#qr-view strong{display:block;color:#7a1f2b;font-size:18px}
+#qr-view img{display:block;width:min(742px,84vw,calc(100dvh - 140px));height:auto;margin:auto}
+#qr-view form{display:flex;gap:10px;justify-content:center}
+#qr-view a,#qr-view button{display:grid;place-items:center;border:1px solid #7a1f2b;color:#7a1f2b;border-radius:8px;line-height:1.3;font-family:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 18px;background:#fff;cursor:pointer;text-decoration:none}
+#qr-view a{background:#7a1f2b;color:#fff}
+@media(max-width:939px){
+ header{padding:36px 148px 30px 20px}
+ .qr-open img{width:106px}
+}
+@media(min-width:740px){
+ header{min-height:234px;display:grid;align-content:center}
+ .qr-open img{width:159px}
+}
+@media(min-width:740px) and (max-width:939px){header{padding-right:197px}}
+@media(max-width:639px){
+ header{padding:26px 16px 20px}
+ header p{word-break:keep-all;text-wrap:balance}
+ .qr-open{display:flex;align-items:center;justify-content:center;gap:4px;position:static;transform:none;width:fit-content;margin:16px auto 0;padding:0 16px 0 0}
+}
 main{max-width:1040px;margin:0 auto;padding:32px 20px 24px}
 h2{font-size:22px;margin:0 0 16px;border-left:6px solid #7a1f2b;padding-left:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
@@ -26,7 +53,22 @@ h2{font-size:22px;margin:0 0 16px;border-left:6px solid #7a1f2b;padding-left:12p
 .teacher span{font-size:15px;font-weight:600;word-break:keep-all;text-wrap:balance}
 footer{text-align:center;padding:24px;font-size:13px;color:#7b6c5b}
 </style></head><body>
-<header><small>2026 의림예술제</small><h1>타임슬립 역사 체험관</h1><p>2학년 7반 역사 · 우리가 직접 만든 역사 속 하루로 들어오세요</p></header>
+<header><small>2026 의림예술제</small><h1>타임슬립 역사 체험관</h1><p>2학년 7반 역사 · 우리가 직접 만든 역사 속 하루로 들어오세요</p>
+<a class="qr-open" id="show-qr" href="festival-qr.png" aria-haspopup="dialog" aria-controls="qr-view"><img src="festival-qr.png" width="1696" height="1696" alt="전시 첫 화면 접속용"><span><b>내 폰으로 접속</b>QR 크게 보기</span></a>
+</header>
+<dialog id="qr-view" aria-labelledby="qr-title">
+<strong id="qr-title">휴대폰 카메라로 QR을 비추세요</strong>
+<img src="festival-qr.png" width="1696" height="1696" alt="휴대전화 카메라로 비추면 전시 첫 화면이 열립니다">
+<form method="dialog"><a href="festival-qr.png" download="의림예술제_출품페이지_QR.png">QR 저장</a><button type="submit" autofocus>닫기</button></form>
+</dialog>
+<script>
+const qrView=document.getElementById('qr-view');
+document.getElementById('show-qr').addEventListener('click',event=>{
+  if(!qrView.showModal)return;
+  event.preventDefault();
+  qrView.showModal();
+});
+</script>
 <main>
 <h2>학생 작품 전시 (1~6모둠)</h2>
 <div class="grid">
