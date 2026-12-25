@@ -1,0 +1,16 @@
+{
+  "id": "/uiyeo-2612-grade2/",
+  "name": "의림예술제 · 타임슬립 역사 체험관",
+  "short_name": "의림예술제",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#7a1f2b",
+  "icons": [
+    {"src": "icons/192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>의림예술제 · 2학년 7반 타임슬립 역사 체험관</title>
+<link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#7a1f2b">
+<link rel="icon" type="image/png" href="icons/192.png"><link rel="apple-touch-icon" href="icons/192.png"><meta name="apple-mobile-web-app-title" content="의림예술제">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,"Malgun Gothic",sans-serif;background:#f6f1e7;color:#2b2118}
@@ -45,6 +47,12 @@ h2{font-size:22px;margin:0 0 16px;border-left:6px solid #7a1f2b;padding-left:12p
 .card div{padding:14px 16px 18px}
 .card b{display:block;font-size:13px;color:#b8742a;margin-bottom:4px}
 .card span{font-size:18px;font-weight:700;line-height:1.35}
+.how{margin-bottom:36px}
+.how ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.how li{counter-increment:n;position:relative;background:#fff;border:1px solid #e5d8c2;border-radius:12px;padding:14px 16px 14px 58px;font-size:16px;line-height:1.5;word-break:keep-all}
+.how li::before{content:counter(n);position:absolute;left:14px;top:15px;width:32px;height:32px;border-radius:50%;background:#7a1f2b;color:#fff;font-weight:700;display:grid;place-items:center}
+.how li b{display:block;font-size:18px;color:#7a1f2b}
+@media(max-width:739px){.how ol{grid-template-columns:1fr;gap:10px}}
 .teacher{margin-top:44px}
 .teacher-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;max-width:856px}
 .teacher a{display:flex;gap:14px;align-items:center;background:#fff;border-radius:10px;padding:10px;text-decoration:none;color:inherit;max-width:420px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
@@ -71,6 +79,11 @@ document.getElementById('show-qr').addEventListener('click',event=>{
 });
 </script>
 <main>
+<section class="how"><h2>이렇게 참여하세요</h2>
+<ol>
+<li><b>아래 작품 그림을 누르세요</b>누르면 바로 체험이 시작됩니다.</li>
+<li><b>내 휴대폰으로도 참여할 수 있어요</b>위쪽 QR을 카메라로 비추면 같은 작품이 열립니다.</li>
+</ol></section>
 <h2>학생 작품 전시 (1~6모둠)</h2>
 <div class="grid">
 <a class="card" href="class7/team1/"><img src="thumbs/1.jpg" alt=""><div><b>1모둠</b><span>루이 14세와 데이트하는 날</span></div></a>
