@@ -43,7 +43,7 @@ h2{font-size:22px;margin:0 0 16px;border-left:6px solid #7a1f2b;padding-left:12p
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .card{display:block;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 3px 12px rgba(0,0,0,.12);transition:transform .15s}
 .card:hover{transform:translateY(-4px)}
-.card img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#222}
+.card video{pointer-events:none;display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#222}
 .card div{padding:14px 16px 18px}
 .card b{display:block;font-size:13px;color:#b8742a;margin-bottom:4px}
 .card span{font-size:18px;font-weight:700;line-height:1.35}
@@ -86,12 +86,12 @@ document.getElementById('show-qr').addEventListener('click',event=>{
 </ol></section>
 <h2>학생 작품 전시 (1~6모둠)</h2>
 <div class="grid">
-<a class="card" href="class7/team1/"><img src="thumbs/1.jpg" alt=""><div><b>1모둠</b><span>루이 14세와 데이트하는 날</span></div></a>
-<a class="card" href="class7/team2/"><img src="thumbs/2.jpg" alt=""><div><b>2모둠</b><span>세계 여러 음식 만들기 체험</span></div></a>
-<a class="card" href="class7/team3/"><img src="thumbs/3.jpg" alt=""><div><b>3모둠</b><span>조선시대에 떨어진 현대인의 주막 알바</span></div></a>
-<a class="card" href="class7/team4/"><img src="thumbs/4.jpg" alt=""><div><b>4모둠</b><span>청나라 근대화 운동 · 태양변의신 방탈출</span></div></a>
-<a class="card" href="class7/team5/"><img src="thumbs/5.jpg" alt=""><div><b>5모둠</b><span>신라시대 의상 체험</span></div></a>
-<a class="card" href="class7/team6/"><img src="thumbs/6.jpg" alt=""><div><b>6모둠</b><span>중세 약국 (가상 게임)</span></div></a>
+<a class="card" href="class7/team1/"><video muted loop playsinline preload="none" poster="thumbs/1.jpg" src="thumbs/play-1.mp4" aria-hidden="true" tabindex="-1"></video><div><b>1모둠</b><span>루이 14세와 데이트하는 날</span></div></a>
+<a class="card" href="class7/team2/"><video muted loop playsinline preload="none" poster="thumbs/2.jpg" src="thumbs/play-2.mp4" aria-hidden="true" tabindex="-1"></video><div><b>2모둠</b><span>세계 여러 음식 만들기 체험</span></div></a>
+<a class="card" href="class7/team3/"><video muted loop playsinline preload="none" poster="thumbs/3.jpg" src="thumbs/play-3.mp4" aria-hidden="true" tabindex="-1"></video><div><b>3모둠</b><span>조선시대에 떨어진 현대인의 주막 알바</span></div></a>
+<a class="card" href="class7/team4/"><video muted loop playsinline preload="none" poster="thumbs/4.jpg" src="thumbs/play-4.mp4" aria-hidden="true" tabindex="-1"></video><div><b>4모둠</b><span>청나라 근대화 운동 · 태양변의신 방탈출</span></div></a>
+<a class="card" href="class7/team5/"><video muted loop playsinline preload="none" poster="thumbs/5.jpg" src="thumbs/play-5.mp4" aria-hidden="true" tabindex="-1"></video><div><b>5모둠</b><span>신라시대 의상 체험</span></div></a>
+<a class="card" href="class7/team6/"><video muted loop playsinline preload="none" poster="thumbs/6.jpg" src="thumbs/play-6.mp4" aria-hidden="true" tabindex="-1"></video><div><b>6모둠</b><span>중세 약국 (가상 게임)</span></div></a>
 </div>
 <section class="teacher"><h2>지도교사 제작 예시</h2>
 <div class="teacher-list">
@@ -100,4 +100,15 @@ document.getElementById('show-qr').addEventListener('click',event=>{
 </div></section>
 </main>
 <footer>의림예술제 · 2학년 7반 역사 전시</footer>
+<script>
+// 화면에 보이는 작품만 재생한다. 움직임 줄이기를 켠 기기에는 정지 그림만 보인다.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const shown=new Set(),play=()=>shown.forEach(v=>v.play().catch(()=>{}));
+  const seen=new IntersectionObserver(list=>{for(const {target:v,isIntersecting:on} of list){if(on)shown.add(v);else{shown.delete(v);v.pause()}}play()},{threshold:.3});
+  document.querySelectorAll('.card video').forEach(v=>seen.observe(v));
+  addEventListener('pageshow',play);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()});
+}
+</script>
+<script src="idle.js"></script>
 </body></html>
