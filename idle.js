@@ -1,7 +1,22 @@
+// 모둠 작품의 돌아가기 버튼과, 전시 태블릿 자동 복귀.
 // 전시 태블릿(바탕화면 아이콘으로 연 화면)에서 30초 동안 조작이 없으면 예술제 메인으로 돌아간다.
 // 지도교사 게임은 주소가 달라서 메인이 붙여 준 kiosk 표시로 구별한다. 휴대전화·일반 브라우저에는 적용하지 않는다.
 (() => {
   const home = '/uiyeo-2612-grade2/', LIMIT = 30, WARN = 10;
+  // 모둠 작품 위에 돌아가기 줄을 붙인다(모든 기기). 화면을 그만큼 내려서 작품을 가리지 않는다.
+  if (location.pathname.startsWith(home + 'class7/')) {
+    const bar = document.createElement('nav'), back = document.createElement('a');
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;height:52px;z-index:2147483000;display:flex;align-items:center;padding:0 10px;background:#7a1f2b';
+    back.style.cssText = 'display:flex;align-items:center;min-height:42px;padding:0 18px;border-radius:21px;background:#fff;color:#7a1f2b;font:700 17px/1 system-ui,"Malgun Gothic",sans-serif;text-decoration:none';
+    back.href = home;
+    back.textContent = '← 예술제로 돌아가기';
+    back.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); location.replace(home); });
+    bar.append(back);
+    document.body.append(bar);
+    document.documentElement.style.cssText += ';padding-top:52px;scroll-padding-top:52px';
+    // 스크롤할 때 위에 붙는 그림·점수판이 이 줄에 가리지 않게 한다.
+    document.querySelectorAll('body *').forEach(e => { if (getComputedStyle(e).position === 'sticky') e.style.top = '52px'; });
+  }
   if (!matchMedia('(display-mode: standalone)').matches && !navigator.standalone && !new URLSearchParams(location.search).has('kiosk')) return;
   const main = [home, home + 'index.html'].includes(location.pathname);
   if (main) document.querySelectorAll('a[href*="from=festival"]').forEach(a => { a.href += '&kiosk'; });
