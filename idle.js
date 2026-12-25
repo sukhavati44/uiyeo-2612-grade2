@@ -20,6 +20,23 @@
   if (!matchMedia('(display-mode: standalone)').matches && !navigator.standalone && !new URLSearchParams(location.search).has('kiosk')) return;
   const main = [home, home + 'index.html'].includes(location.pathname);
   if (main) document.querySelectorAll('a[href*="from=festival"]').forEach(a => { a.href += '&kiosk'; });
+  if (main) {
+    // 앱을 고정한 채 첫 화면에서 뒤로가기를 하면 앱이 닫히려다 멈춘다. 메인 기록을 여러 겹 깔고, 뒤로 가면 맨 위로 되돌린다.
+    // 크롬은 사용자가 누르기 전에 만든 기록을 건너뛰므로 반드시 누른 순간에 깐다. 그래서 처음 한 번은 시작 화면을 누르게 한다.
+    const TOP = 6;
+    const guard = () => { if (history.state?.guard === TOP) return; history.replaceState({ guard: 0 }, ''); for (let i = 1; i <= TOP; i++) history.pushState({ guard: i }, ''); };
+    const up = () => { const g = history.state?.guard; if (g < TOP) history.go(TOP - g); };
+    addEventListener('popstate', up);
+    addEventListener('pageshow', up);
+    document.addEventListener('click', guard, true);
+    if (!sessionStorage.getItem('started')) {
+      const start = document.createElement('button');
+      start.textContent = '화면을 눌러 시작하세요';
+      start.style.cssText = 'position:fixed;inset:0;width:100%;z-index:2147483000;border:0;background:#7a1f2bf2;color:#fff;font:700 32px/1.4 system-ui,"Malgun Gothic",sans-serif';
+      start.onclick = () => { sessionStorage.setItem('started', '1'); start.remove(); };
+      document.body.append(start);
+    }
+  }
   let last = Date.now(), box;
   const touch = () => { last = Date.now(); if (box) { box.remove(); box = null; } };
   const watch = target => ['pointerdown', 'pointermove', 'pointerup', 'touchmove', 'keydown', 'wheel'].forEach(e => target.addEventListener(e, touch, { capture: true, passive: true }));
