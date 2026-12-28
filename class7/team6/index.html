@@ -233,6 +233,7 @@ function react(ok){
   r.className="bubble react "+(ok?"good":"bad");
   r.textContent = ok ? "😊 “고맙습니다, 약사님! 한결 나아졌어요.”" : "😖 “으악, 이 약은 아닌 것 같아요! 몸이 이상해요…”";
   $("face").textContent = ok ? "😊" : "😖";
+  r.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function nextPatient(){
   var due=null;
