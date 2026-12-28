@@ -20,6 +20,11 @@
   if (!matchMedia('(display-mode: standalone)').matches && !navigator.standalone && !new URLSearchParams(location.search).has('kiosk')) return;
   const main = [home, home + 'index.html'].includes(location.pathname);
   if (main) document.querySelectorAll('a[href*="from=festival"]').forEach(a => { a.href += '&kiosk'; });
+  // 시작 화면을 누른 뒤, 화면이 켜져 있을 때만 튼다. 브라우저가 자동재생을 막으면 다음에 화면을 누를 때 튼다.
+  const music = () => {
+    if (document.hidden || !sessionStorage.getItem('started')) return;
+    document.getElementById('bgm').play().catch(e => { if (e.name === 'NotAllowedError') document.addEventListener('click', music, { once: true }); });
+  };
   if (main) {
     // 앱을 고정한 채 첫 화면에서 뒤로가기를 하면 앱이 닫히려다 멈춘다. 메인 기록을 여러 겹 깔고, 뒤로 가면 맨 위로 되돌린다.
     // 크롬은 사용자가 누르기 전에 만든 기록을 건너뛰므로 반드시 누른 순간에 깐다. 그래서 처음 한 번은 시작 화면을 누르게 한다.
@@ -33,9 +38,10 @@
       const start = document.createElement('button');
       start.textContent = '화면을 눌러 시작하세요';
       start.style.cssText = 'position:fixed;inset:0;width:100%;z-index:2147483000;border:0;background:#7a1f2bf2;color:#fff;font:700 32px/1.4 system-ui,"Malgun Gothic",sans-serif';
-      start.onclick = () => { sessionStorage.setItem('started', '1'); start.remove(); };
+      start.onclick = () => { sessionStorage.setItem('started', '1'); start.remove(); music(); };
       document.body.append(start);
     }
+    addEventListener('pageshow', music);
   }
   let last = Date.now(), box;
   const touch = () => { last = Date.now(); if (box) { box.remove(); box = null; } };
@@ -48,7 +54,7 @@
   const timer = setInterval(() => {
     const left = LIMIT - Math.floor((Date.now() - last) / 1000);
     if (main) {
-      if (left <= 0) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); scrollTo({ top: 0, behavior: 'smooth' }); touch(); }
+      if (left <= 0) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); scrollTo({ top: 0, behavior: 'smooth' }); music(); touch(); }
       return;
     }
     if (left <= 0) { clearInterval(timer); location.replace(home); return; }   // 한 번만 이동: 되풀이하면 느린 망에서 이동이 계속 취소된다

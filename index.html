@@ -38,6 +38,7 @@ header p{margin:0;font-size:clamp(16px,2.4vw,20px);opacity:.95}
  header p{word-break:keep-all;text-wrap:balance}
  .qr-open{display:flex;align-items:center;justify-content:center;gap:4px;position:static;transform:none;width:fit-content;margin:16px auto 0;padding:0 16px 0 0}
 }
+#sound{justify-self:center;margin-top:14px;min-height:44px;padding:0 20px;border:1px solid #fff;border-radius:22px;background:#0003;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
 main{max-width:1040px;margin:0 auto;padding:32px 20px 24px}
 h2{font-size:22px;margin:0 0 16px;border-left:6px solid #7a1f2b;padding-left:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
@@ -63,6 +64,7 @@ h2{font-size:22px;margin:0 0 16px;border-left:6px solid #7a1f2b;padding-left:12p
 footer{text-align:center;padding:24px;font-size:13px;color:#7b6c5b}
 </style></head><body>
 <header><small>2026 의림예술제</small><h1>타임슬립 역사 체험관</h1><p>2학년 7반 역사 · 우리가 직접 만든 역사 속 하루로 들어오세요</p>
+<button id="sound" type="button">♪ 음악 켜기</button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
 <a class="qr-open" id="show-qr" href="festival-qr.png" aria-haspopup="dialog" aria-controls="qr-view"><img src="festival-qr.png" width="1696" height="1696" alt="전시 첫 화면 접속용"><span><b>내 폰으로 접속</b>QR 크게 보기</span></a>
 </header>
 <dialog id="qr-view" aria-labelledby="qr-title">
@@ -110,5 +112,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()});
 }
 </script>
-<script src="idle.js?v=3"></script>
+<script>
+// 배경음악. 전시 태블릿에서는 idle.js가 저절로 켜고, 다른 기기에서는 단추로 켠다.
+const bgm=document.getElementById('bgm'),sound=document.getElementById('sound');
+let resume=false;
+sound.onclick=()=>bgm.paused?bgm.play().catch(()=>{}):bgm.pause();
+bgm.onplay=bgm.onpause=()=>{sound.textContent=bgm.paused?'♪ 음악 켜기':'♪ 음악 끄기'};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){resume=!bgm.paused;bgm.pause()}
+  else if(resume)bgm.play().catch(()=>{});
+});
+</script>
+<script src="idle.js?v=4"></script>
 </body></html>
