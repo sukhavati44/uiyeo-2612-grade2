@@ -25,6 +25,7 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .face{font-size:54px;line-height:1;background:#d9c28f;border:3px solid #7a5530;border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;flex:none}
 .who{font-weight:700;color:#5a2f12}
 .bubble{background:#fffaf0;border:3px solid #7a5530;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:19px}
+.bubble.react.good{background:#e5f4d6;border-color:#4e7a3a;color:#2f6b1e}.bubble.react.bad{background:#ffe4dc;border-color:#a02a1a;color:#8a2210}
 .bubble.me{background:#e5f0db;border-color:#4e7a3a}
 .choices button{display:block;width:100%;margin-top:8px;text-align:left;background:#6b4a2a}
 .plant{background:#fffbe8;border:2px solid #b89a5a;border-radius:8px;padding:12px 14px;margin:0 0 10px;font-size:16px}
@@ -90,6 +91,7 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
     <div class="bubble" id="pSay"></div>
     <div class="bubble me hidden" id="mSay"></div>
     <div class="bubble hidden" id="pSay2"></div>
+    <div class="bubble react hidden" id="react"></div>
     <div class="choices" id="choices"></div>
   </div>
 
@@ -226,6 +228,12 @@ function lines(p,key){
   return list.map(function(t,i){return (i===0?"첫째, ":"둘째, ")+t}).join(" ");
 }
 
+function react(ok){
+  var r=$("react"), p=st.cur;
+  r.className="bubble react "+(ok?"good":"bad");
+  r.textContent = ok ? "😊 “고맙습니다, 약사님! 한결 나아졌어요.”" : "😖 “으악, 이 약은 아닌 것 같아요! 몸이 이상해요…”";
+  $("face").textContent = ok ? "😊" : "😖";
+}
 function nextPatient(){
   var due=null;
   st.pend.forEach(function(x){x.wait--});
@@ -247,6 +255,7 @@ function nextPatient(){
     p = {who:role.who, face:role.face, remaining:ids, revisit:false, comp:null};
   }
   st.cur = p; st.pick=null; st.tp=st.left; st.phase="talk";
+  $("react").className="bubble react hidden";
   $("face").textContent = p.face;
   $("who").textContent = p.who + (p.revisit?" (재방문)":"");
   $("symptomTag").textContent = "";
@@ -333,10 +342,10 @@ $("brewBtn").onclick=function(){
     msg.className="msg good";
     if(p.remaining.length===0){
       st.cured++; st.phase="done";
-      msg.textContent="✅ 성공! 환자: “고맙습니다, 약사님! 한결 나아졌어요.” (+"+pts+"점"+(bonus?" · 빠른 조제 보너스 "+bonus:"")+")";
+      react(true); msg.textContent="✅ 성공! (+"+pts+"점"+(bonus?" · 빠른 조제 보너스 "+bonus:"")+")";
       updateHud(); nextButton();
     }else{
-      msg.textContent="✅ 한 가지 해결! (+"+pts+"점) 환자: “고마워요. 그런데 아직 불편한 곳이 "+p.remaining.length+"가지 남았어요.” 남은 단서를 다시 떠올려 보세요.";
+      react(true); msg.textContent="✅ 한 가지 해결! (+"+pts+"점) 아직 불편한 곳이 "+p.remaining.length+"가지 남았어요. 남은 단서를 다시 떠올려 보세요.";
       st.pick=null;renderBowl();
       $("symptomTag").textContent="불편한 곳: 아직 "+p.remaining.length+"가지 남음";
       $("pSay2").textContent="“"+lines(p,"c1")+"”";$("pSay2").classList.remove("hidden");
@@ -355,7 +364,7 @@ $("brewBtn").onclick=function(){
     }
     st.log.push("잘못 고름 · "+p.who+(p.revisit?"(재방문)":"")+" · "+plant.n+" -20점");
     msg.className="msg bad";
-    msg.innerHTML="❌ 환자: “으악, 약이 이상해요! 몸이 더 이상해졌어요…” (-20점)"+again+"<div class=\"sfx\">🔊 (멀리 병원 쪽에서 비명 소리가 들려요! ~아악~ · 게임 속 효과음)</div>";
+    react(false); msg.innerHTML="❌ 잘못 골랐어요 (-20점)"+again+"<div class=\"sfx\">🔊 (멀리 병원 쪽에서 비명 소리가 들려요! ~아악~ · 게임 속 효과음)</div>";
     updateHud(); scream(); nextButton();
   }
 };
