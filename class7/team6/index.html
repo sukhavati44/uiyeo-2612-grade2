@@ -274,7 +274,7 @@ function answer(i,text){
   var p = st.cur;
   $("mSay").textContent = "약사: “"+text+"”";$("mSay").classList.remove("hidden");
   var p2 = $("pSay2");
-  p2.textContent = i===0 ? "“"+lines(p,"c2")+"”" : "“네, 잘 부탁드립니다, 약사님.”";
+  p2.textContent = i===0 ? "“"+lines(p,"c2")+"”" : "“네, 잘 부탁드립니다, 약사님. 그리고 한 가지 더 말씀드리면… "+lines(p,"c2")+"”";
   p2.classList.remove("hidden");
   $("symptomTag").textContent = "불편한 곳: 약 "+p.remaining.length+"가지 (무슨 증상인지는 단서로 추리!)";
   $("choices").innerHTML="";
