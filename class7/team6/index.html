@@ -30,6 +30,7 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .plant{background:#fffbe8;border:2px solid #b89a5a;border-radius:8px;padding:12px 14px;margin:0 0 10px;font-size:16px}
 .plant.sel{border-color:#8b2a1d;background:#fff0d6;box-shadow:0 0 0 3px #8b2a1d}
 .plant h3{margin:0;font-size:20px;color:#5a2f12}.plant h3 span{font-size:26px;margin-right:4px}
+.plant h3 small.sci{font-size:12px;font-weight:400;font-style:italic;color:#6a5a3a;margin:0;white-space:normal}
 .plant .sci{font-style:italic;color:#6a5a3a;font-size:15px;margin:0 0 6px}
 .plant p{margin:6px 0}
 .plant .hist b{color:#2a5a7a}.plant .fx b{color:#8b2a1d}
@@ -46,6 +47,7 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
 .sfx{font-size:15px;color:#7a2a1a;font-style:italic}
 .score-list{padding-left:20px}
 .srcbox{font-size:15px}.srcbox li{margin-bottom:4px}.srcbox a{color:#2a5a7a;word-break:break-all}
+.srcmini{margin-top:18px;font-size:12px;color:#6a5a3a}.srcmini summary{cursor:pointer;font-size:12px}.srcmini p{margin:4px 0}.srcmini ul{padding-left:16px;margin:4px 0}.srcmini li{margin-bottom:2px;font-size:11px}.srcmini a{color:#4a6a8a;word-break:break-all}
 .foot{color:#c9b58a;text-align:center;font-size:14px;margin:14px}
 </style>
 </head>
@@ -108,13 +110,13 @@ button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
   <div class="bubble" id="endText"></div>
   <ul class="score-list" id="endList"></ul>
   <button class="big" id="againBtn">다시 시작</button>
+  <details class="srcmini"><summary>자료 출처</summary>
+    <p>약초의 이름·학명과 "전통적 쓰임"은 유럽의약품청(EMA) 약초위원회(HMPC)의 식물별 요약 페이지(2026-12 확인)를 참고했어요. "전통적 사용"은 오랜 사용 경험에 근거한다는 뜻이며, 효과가 입증됐다는 뜻이 아니에요. 게임 효과는 이 게임 안에서만 쓰는 설정이에요.</p>
+    <ul id="srcList"></ul>
+  </details>
 </section>
 
-<section class="card srcbox">
-  <h2>📚 자료 출처</h2>
-  <p>약초의 이름·학명과 "전통적 쓰임" 설명은 유럽의약품청(EMA) 약초위원회(HMPC)의 식물별 요약 페이지(2026-12 확인)를 참고했어요. "전통적 사용"은 오랜 사용 경험에 근거한다는 뜻이며, 임상시험으로 효과가 입증됐다는 뜻이 아니에요. 게임 효과는 이 게임 안에서만 쓰는 설정이에요.</p>
-  <ul id="srcList"></ul>
-</section>
+
 
 <p class="foot">2학년 7반 6모둠 · 중세 약국 (가상 게임)</p>
 </main>
@@ -291,11 +293,9 @@ function buildShelf(){
   PLANTS.forEach(function(p){
     var d=document.createElement("div");d.className="plant";d.id="pl_"+p.id;
     d.innerHTML =
-      "<h3><span>"+p.e+"</span>"+esc(p.n)+"</h3>"+
-      "<div class=\"sci\">학명: "+esc(p.sci)+" · 쓰는 부위: "+esc(p.part)+"</div>"+
+      "<h3><span>"+p.e+"</span>"+esc(p.n)+" <small class=\"sci\">"+esc(p.sci)+"</small></h3>"+
       "<p class=\"hist\"><b>📚 전통적 쓰임(자료):</b> "+esc(p.hist)+"</p>"+
-      "<p class=\"fx\"><b>🎮 게임 효과(게임 설정):</b> "+esc(p.fxText)+"</p>"+
-      "<div class=\"src\">출처: EMA 약초 요약 · "+esc(p.src)+"</div>";
+      "<p class=\"fx\"><b>🎮 게임 효과(게임 설정):</b> "+esc(p.fxText)+"</p>";
     var b=document.createElement("button");b.textContent="이 약 고르기";
     b.onclick=function(){ if(st.over||st.phase!=="work") return; st.pick=p.id; renderBowl(); };
     d.appendChild(b);
