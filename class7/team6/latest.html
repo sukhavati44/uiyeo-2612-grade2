@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중세 약국 (가상 게임) · 2학년 7반 6모둠</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#3b2a1d;color:#2b1d12;font-family:Georgia,"Batang","Malgun Gothic",serif;line-height:1.55;font-size:18px}
+main{max-width:640px;margin:auto;padding:0 0 40px}
+.sign{background:repeating-linear-gradient(90deg,#5a3b24 0 38px,#4d3220 38px 40px);color:#f6e7c1;text-align:center;padding:22px 16px 16px;border-bottom:8px solid #2a1a0e}
+.sign h1{margin:0;font-size:clamp(28px,7vw,40px);letter-spacing:.04em}
+.sign p{margin:4px 0 0;font-size:16px;color:#e8d3a2}
+.notice{background:#fff3c4;color:#4a3410;border:3px dashed #a8741a;margin:14px;padding:12px 14px;font-size:16px;border-radius:8px}
+.card{background:#f1e2bd;background-image:linear-gradient(#f5e9c8,#ead8ab);margin:14px;padding:16px;border:4px double #7a5530;border-radius:10px;box-shadow:0 3px 0 #1f130a}
+h2{margin:0 0 8px;font-size:22px;color:#5a2f12}
+button{font:inherit;cursor:pointer;border:3px solid #5a3b24;background:#8b5a2b;color:#fff6dc;border-radius:10px;padding:12px 14px;min-height:50px;font-weight:700}
+button:hover{background:#a36b35}button:disabled{opacity:.45;cursor:default}
+.big{display:block;width:100%;font-size:20px;margin-top:10px}
+.hud{display:flex;gap:8px;margin:14px;position:sticky;top:0;z-index:5}
+.hud div{flex:1;background:#2a1a0e;color:#f6e7c1;border:3px solid #7a5530;border-radius:10px;padding:6px 6px;text-align:center;font-size:15px;white-space:nowrap}
+.hud b{display:block;font-size:26px;color:#ffd467}
+.bar{height:10px;background:#2a1a0e;margin:0 14px;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#d99a2b;transition:width .25s linear}
+.patient{display:flex;gap:12px;align-items:center}
+.face{font-size:54px;line-height:1;background:#d9c28f;border:3px solid #7a5530;border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;flex:none}
+.who{font-weight:700;color:#5a2f12}
+.symkw{font-size:20px;margin-top:2px}
+.need{margin:10px 0 0;font-size:17px}
+.symkw span,.kw span,.need span{display:inline-block;background:#ffe9a8;border:2px solid #b8861a;border-radius:16px;padding:2px 10px;margin:0 4px 4px 0;font-weight:700;color:#5a3a08}
+.symkw span.fan,.kw span.fan,.need span.fan{background:#e6d5f7;border-color:#7a4fb0;color:#3d1f66}
+.symkw span.done,.need span.done{background:#d8ecc8;border-color:#4e7a3a;color:#2a5a1a;text-decoration:line-through}
+.sline{padding:6px 0;border-bottom:1px dashed #b89a5a}.sline:last-child{border-bottom:0}.sline.done{opacity:.45;text-decoration:line-through}
+.legend{font-size:14px;color:#4a3a22;margin:4px 0 0}
+.bubble{background:#fffaf0;border:3px solid #7a5530;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:19px}
+.hint{background:#e5f0db;border:3px solid #4e7a3a;border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:16px}
+.plant{background:#fffbe8;border:2px solid #b89a5a;border-radius:8px;padding:10px 14px;margin:0 0 10px;font-size:16px}
+.plant.sel{border-color:#8b2a1d;background:#fff0d6;box-shadow:0 0 0 3px #8b2a1d}
+.plant.off{opacity:.4}
+.plant h3{margin:0;font-size:21px;color:#5a2f12}.plant h3 span{font-size:26px;margin-right:4px}
+.kw{margin:6px 0 2px;font-size:18px}
+.plant button{width:100%;margin-top:6px;background:#6c7a52}
+.plant details{margin-top:6px;font-size:14px;color:#4a3a22}
+.plant summary{cursor:pointer;color:#2a5a7a;font-weight:700;padding:4px 0}
+.plant details p{margin:4px 0}
+.plant a{color:#2a5a7a}
+.bowl{min-height:56px;background:#4a3a2c;border:4px solid #2a1a0e;border-radius:6px 6px 40px 40px;padding:8px 12px;color:#fff6dc;font-size:19px;margin:6px 0}
+.row{display:flex;gap:8px}.row button{flex:1}
+.msg{font-weight:700;margin:10px 0 0;min-height:28px}
+.good{color:#2f6b1e}.bad{color:#a02a1a}
+.hidden{display:none}
+.score-list{padding-left:20px}
+.srcbox{font-size:15px}
+.foot{color:#c9b58a;text-align:center;font-size:14px;margin:14px}
+</style>
+</head>
+<body>
+<main>
+<header class="sign">
+  <h1>🏰 중세 약국</h1>
+  <p>중세 유럽 장터 마을의 작은 약방 · 약사가 되어 보세요</p>
+</header>
+
+<div class="notice"><b>가상의 게임입니다.</b> 환자와 증상은 모두 상상이에요. 약 카드의 낱말은 게임용이고(보라색 ✨ 낱말은 상상 속 효과), 실제 약효나 의학적 조언이 아니에요. 몸이 아프면 어른에게 알리고 병원이나 약국에 가세요.</div>
+
+<!-- 시작 화면 -->
+<section id="start" class="card">
+  <h2>게임 방법</h2>
+  <ol>
+    <li>환자는 <b>증상이 2개 이상</b>이에요. 🔑 낱말을 모두 확인해요.</li>
+    <li>약 카드마다 <b>🎮 게임 기능 낱말이 2개</b> 있어요. 같은 낱말이 있는 약을 골라요.</li>
+    <li>한 약으로 <b>증상 둘을 한 번에</b> 해결할 수도 있어요!</li>
+    <li>틀려도 괜찮아요. <b>다시 고르면</b> 돼요. <b>300초</b> 안에 많이 도와요!</li>
+  </ol>
+  <button class="big" id="startBtn">약방 문 열기</button>
+</section>
+
+<!-- 게임 화면 -->
+<section id="game" class="hidden">
+  <div class="hud">
+    <div>시간<b id="time">240</b></div>
+    <div>점수<b id="score">0</b></div>
+    <div>도운 환자<b id="cured">0</b></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+
+  <div class="card" id="talk">
+    <h2>환자</h2>
+    <div class="patient"><div class="face" id="face">🙂</div><div><div class="who" id="who">환자</div><div class="symkw" id="symkw"></div></div></div>
+    <div class="bubble" id="pSay"></div>
+    <div class="need" id="need"></div>
+    <div id="choices"></div>
+  </div>
+
+  <div class="card hidden" id="bench">
+    <h2>🌿 약 선반</h2>
+    <div class="hint">💡 약마다 🎮 게임 기능 낱말이 2개 이상 있어요. 환자의 <b>남은 증상 낱말</b>과 같은 낱말이 있는 약을 골라요. 약 하나가 증상 둘을 함께 해결할 수도 있어요. <span class="legend">노란 낱말=게임 낱말, 보라 ✨ 낱말=상상 속 효과(실제 약효 아님)</span></div>
+    <div id="shelf"></div>
+    <p style="margin:12px 0 4px;font-size:16px">고른 약</p>
+    <div class="bowl" id="bowl">아직 고르지 않았어요</div>
+    <div class="row"><button id="clearBtn">다시 고르기</button><button id="brewBtn">조제 완료!</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+</section>
+
+<!-- 끝 화면 -->
+<section id="end" class="card hidden">
+  <h2>🌙 약방 문 닫는 시간</h2>
+  <div class="bubble" id="endText"></div>
+  <ul class="score-list" id="endList"></ul>
+  <button class="big" id="againBtn">다시 시작</button>
+</section>
+
+<section class="card srcbox">
+  <h2>📚 자료 출처</h2>
+  <p>카드의 🎮 게임 기능 낱말과 ✨ 상상 낱말은 이 게임 안에서만 쓰는 설정이고 실제 약효가 아니에요. 카드의 "더 알아보기"에 적힌 약초 이름·학명·"전통적 쓰임"은 유럽의약품청(EMA) 약초위원회(HMPC)의 식물별 요약 페이지(2026-12 확인)를 참고했어요. "전통적 사용"은 오랜 사용 경험에 근거한다는 뜻이며, 효과가 입증됐다는 뜻이 아니에요. 복용법·용량·만드는 법은 없어요.</p>
+</section>
+
+<p class="foot">2학년 7반 6모둠 · 중세 약국 (가상 게임)</p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var TOTAL = 300;
+var EMA = "https://www.ema.europa.eu/en/medicines/herbal/";
+
+/* 실제 약용 식물 14종. kw는 게임용 낱말, hist·학명·출처는 '더 알아보기'에 접어 둠 */
+var PLANTS = [
+  {id:"thyme", n:"타임(백리향)", e:"🌿", kw:["기침"], sci:"Thymus vulgaris L.", part:"잎·꽃", hist:"EMA는 오랜 사용 경험(전통적 사용)을 근거로, 감기에 동반된 가래 낀 기침에 쓰여 온 약초로 정리했어요.", fx:["cough"], src:"thymi-herba"},
+  {id:"marsh", n:"마시멜로(양아욱)", e:"🌱", kw:["기침","목"], sci:"Althaea officinalis L.", part:"뿌리", hist:"EMA는 오랜 사용을 근거로, 입·목의 자극감과 그에 따른 마른기침에 쓰여 온 약초로 정리했어요.", fx:["cough"], src:"althaeae-radix"},
+  {id:"lico", n:"감초", e:"🪵", kw:["기침"], sci:"Glycyrrhiza glabra L.", part:"뿌리", hist:"EMA 최신 요약(개정 1)은 전통적 사용을 근거로, 감기에 동반된 기침에서 가래를 돕는 용도로 정리했어요.", fx:["cough"], src:"liquiritiae-radix"},
+  {id:"willow", n:"버드나무 껍질", e:"🌳", kw:["두통","열"], sci:"Salix purpurea L., S. daphnoides Vill., S. fragilis L. 등", part:"껍질", hist:"EMA는 오랜 사용을 근거로, 감기에 동반된 열과 두통에 쓰여 온 약초로 정리했어요(성인용 설명이며 일부는 제한이 있어요).", fx:["head","fever"], src:"salicis-cortex"},
+  {id:"cham", n:"카모마일(독일캐모마일)", e:"🌼", kw:["배 더부룩"], sci:"Matricaria recutita L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 배가 빵빵한 느낌이나 가벼운 배앓이 같은 경미한 소화 불편에 쓰여 온 약초로 정리했어요.", fx:["belly"], src:"matricariae-flos"},
+  {id:"mint", n:"페퍼민트(서양박하)", e:"🍃", kw:["배 더부룩","가스"], sci:"Mentha × piperita L.", part:"잎", hist:"EMA는 전통적 사용을 근거로, 소화불량과 가스 참 같은 소화 불편의 증상 완화에 쓰여 온 약초로 정리했어요.", fx:["belly"], src:"menthae-piperitae-folium"},
+  {id:"ginger", n:"생강", e:"🍠", kw:["멀미"], sci:"Zingiber officinale Roscoe", part:"뿌리줄기", hist:"EMA 최신 요약(개정 1)은 멀미로 인한 메스꺼움·구토의 예방(근거가 확립된 사용)과 멀미 증상 완화(전통적 사용)를 정리했어요.", fx:["nausea"], src:"zingiberis-rhizoma"},
+  {id:"valer", n:"발레리안(쥐오줌풀)", e:"💐", kw:["잠"], sci:"Valeriana officinalis L.", part:"뿌리", hist:"EMA는 가벼운 정신적 스트레스 증상 완화와 수면을 돕는 용도로, 오랜 사용(전통적 사용)과 일부 제품의 근거를 정리했어요. 12세 미만에게는 쓰지 않아요.", fx:["sleepless"], src:"valerianae-radix"},
+  {id:"balm", n:"레몬밤", e:"🍋", kw:["잠","마음 진정"], sci:"Melissa officinalis L.", part:"잎", hist:"EMA는 오랜 사용을 근거로, 가벼운 스트레스 증상 완화와 수면을 돕는 용도로 정리했어요(12세 초과).", fx:["sleepless"], src:"melissae-folium"},
+  {id:"lav", n:"라벤더", e:"💜", kw:["잠","편안함"], sci:"Lavandula angustifolia Mill.", part:"꽃·정유", hist:"EMA 자료에서 라벤더는 수면 장애·정신적 스트레스 분야로 분류돼요. 라벤더 정유는 오랜 사용을 근거로, 가벼운 정신적 스트레스와 수면을 돕는 용도로 정리했어요.", fx:["sleepless"], src:"lavandulae-flos"},
+  {id:"arnica", n:"아르니카", e:"🌻", kw:["멍"], sci:"Arnica montana L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 멍·삠·근육통 같은 가벼운 증상에 피부에 바르는 형태로 쓰여 온 것으로 정리했어요(겉에만 쓰며 알레르기가 생길 수 있어요).", fx:["bruise"], src:"arnicae-flos"},
+  {id:"calen", n:"카렌듈라(금잔화)", e:"🏵️", kw:["피부"], sci:"Calendula officinalis L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 햇볕에 덴 것 같은 가벼운 피부 염증과 작은 상처가 낫는 것을 돕는 용도로 정리했어요.", fx:["skin"], src:"calendulae-flos"},
+  {id:"gins", n:"인삼", e:"🥕", kw:["기운"], sci:"Panax ginseng C.A. Meyer", part:"뿌리", hist:"EMA는 전통적 사용을 근거로, 피로와 쇠약 같은 무기력 증상에 쓰여 온 약초로 정리했어요(18세 미만은 자료가 부족해요).", fx:["tired"], src:"ginseng-radix"},
+  {id:"elder", n:"엘더(서양딱총나무)", e:"🌸", kw:["감기 초기"], sci:"Sambucus nigra L.", part:"꽃", hist:"EMA는 오랜 사용을 근거로, 감기 초기 증상의 완화에 쓰여 온 약초로 정리했어요(12세 초과).", fx:["cold"], src:"sambuci-flos"}
+];
+/* 카드마다 게임 기능 2개 이상: [낱말, 해결하는 증상]. 첫 낱말은 EMA 자료의 쓰임을 게임용으로 옮긴 것, ✨ 상상 낱말은 게임 설정 */
+var FN = {
+  thyme:[["기침","cough"],["반짝","sparkle"]], marsh:[["기침","cough"],["종소리","bell"]], lico:[["기침","cough"],["꼬불","curly"]],
+  willow:[["두통","head"],["열","fever"],["둥둥","float"]], cham:[["배 더부룩","belly"],["보랏빛","purple"]], mint:[["배 더부룩","belly"],["반짝","sparkle"]],
+  ginger:[["멀미","nausea"],["둥둥","float"]], valer:[["잠","sleepless"],["종소리","bell"]], balm:[["잠","sleepless"],["으르렁","lion"]],
+  lav:[["잠","sleepless"],["보랏빛","purple"]], arnica:[["멍","bruise"],["꼬불","curly"]], calen:[["피부","skin"],["으르렁","lion"]],
+  gins:[["기운","tired"],["딸꾹","hiccup"]], elder:[["감기 초기","cold"],["딸꾹","hiccup"]]
+};
+PLANTS.forEach(function(p){ p.fn=FN[p.id].map(function(x){return {kw:x[0],sym:x[1]}}); p.fx=p.fn.map(function(x){return x.sym}); });
+var PBY = {}; PLANTS.forEach(function(p){PBY[p.id]=p});
+
+/* 가상 증상 10가지(게임 설정). kw는 약 카드의 🔑 낱말과 같은 글자 */
+var SYMS = [
+  {id:"cough", kw:"기침", say:"켁켁… 목이 간질거리고 기침이 나와요."},
+  {id:"head", kw:"두통", say:"머릿속에서 종이 댕댕 울리는 것 같아요. 머리가 아파요."},
+  {id:"fever", kw:"열", say:"몸이 난로 옆에 있는 것처럼 후끈후끈해요. 열이 나는 것 같아요."},
+  {id:"belly", kw:"배 더부룩", say:"배가 빵빵하고 속이 더부룩해요."},
+  {id:"nausea", kw:"멀미", say:"마차를 오래 탔더니 속이 울렁울렁… 멀미가 나요."},
+  {id:"sleepless", kw:"잠", say:"눈은 따가운데 이불 속에서 뒤척이기만 해요. 잠이 안 와요."},
+  {id:"bruise", kw:"멍", say:"어디에 부딪혔는지 다리에 푸른 멍이 들었어요."},
+  {id:"skin", kw:"피부", say:"볕을 오래 쬤더니 피부가 따끔따끔 붉어졌어요."},
+  {id:"tired", kw:"기운", say:"팔다리가 무거워서 기운이 하나도 없어요."},
+  {id:"cold", kw:"감기 초기", say:"으슬으슬 추워요. 감기가 막 시작되는 느낌이에요."},
+  {id:"sparkle", kw:"반짝", fan:true, say:"손끝에서 반짝이 가루가 자꾸 묻어나요. (게임 속 상상 증상)"},
+  {id:"bell", kw:"종소리", fan:true, say:"귀에서 작은 종소리가 댕댕 울려요. (게임 속 상상 증상)"},
+  {id:"curly", kw:"꼬불", fan:true, say:"머리카락이 꼬불꼬불 말려 올라가요. (게임 속 상상 증상)"},
+  {id:"purple", kw:"보랏빛", fan:true, say:"혀가 보랏빛으로 변했어요. (게임 속 상상 증상)"},
+  {id:"float", kw:"둥둥", fan:true, say:"몸이 풍선처럼 둥실둥실 떠오르려 해요. (게임 속 상상 증상)"},
+  {id:"lion", kw:"으르렁", fan:true, say:"배에서 사자 소리가 으르렁 나요. (게임 속 상상 증상)"},
+  {id:"hiccup", kw:"딸꾹", fan:true, say:"딸꾹, 딸꾹 하고 비눗방울이 나와요. (게임 속 상상 증상)"}
+];
+var SBY = {}; SYMS.forEach(function(x){SBY[x.id]=x});
+var ROLES = [
+  {who:"빵집 주인",face:"🧑‍🍳"},{who:"견습 기사",face:"🛡️"},{who:"양치기",face:"🐑"},{who:"장터 상인",face:"🧺"},
+  {who:"직조공",face:"🧵"},{who:"대장장이",face:"🔨"},{who:"정원사",face:"🌿"},{who:"성문 파수꾼",face:"🗼"},
+  {who:"방앗간 집 아이",face:"🧒"},{who:"떠돌이 악사",face:"🎻"}
+];
+
+var $ = function(id){return document.getElementById(id)};
+var st = {};
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+function startGame(){
+  st = {left:TOTAL, score:0, cured:0, roles:[], cur:null, need:[], all:[], pick:null, tp:TOTAL, tries:0, log:[], timer:null, over:false, phase:"talk"};
+  $("start").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");
+  updateHud();
+  nextPatient();
+  st.timer = setInterval(tick,1000);
+}
+function tick(){ st.left--; updateHud(); if(st.left<=0){endGame()} }
+function updateHud(){
+  $("time").textContent = Math.max(0,st.left);
+  $("score").textContent = st.score;
+  $("cured").textContent = st.cured;
+  $("bar").style.width = (Math.max(0,st.left)/TOTAL*100)+"%";
+}
+
+function chip(symId,cls){ var x=SBY[symId]; return "<span class=\""+(x.fan?"fan ":"")+(cls||"")+"\">"+(x.fan?"✨ ":"")+esc(x.kw)+"</span>"; }
+function renderPatient(){
+  var solved = st.all.filter(function(id){return st.need.indexOf(id)<0});
+  $("symkw").innerHTML = "남은 증상 "+st.need.length+"개 🔑 "+st.need.map(function(id){return chip(id)}).join("");
+  var box=$("pSay"); box.innerHTML="";
+  st.all.forEach(function(id,i){
+    var d=document.createElement("div");d.className="sline"+(st.need.indexOf(id)<0?" done":"");
+    d.textContent=(i+1)+". "+SBY[id].say; box.appendChild(d);
+  });
+  $("need").innerHTML = solved.length ? "✅ 해결한 증상: "+solved.map(function(id){return chip(id,"done")}).join("") : "";
+}
+
+function nextPatient(){
+  if(st.roles.length===0) st.roles = shuffle(ROLES);
+  var role = st.roles.pop();
+  var n = Math.random()<0.7 ? 2 : 3;
+  var ids = shuffle(SYMS).slice(0,n).map(function(x){return x.id});
+  st.cur = role; st.all = ids.slice(); st.need = ids.slice(); st.pick=null; st.tp=st.left; st.tries=0; st.phase="talk";
+  $("face").textContent = role.face;
+  $("who").textContent = role.who;
+  renderPatient();
+  $("bench").classList.add("hidden");
+  $("msg").textContent="";$("msg").className="msg";
+  buildShelf(PLANTS);
+  renderBowl();
+  var go = document.createElement("button");go.textContent="🌿 약 선반 열기";go.className="big";
+  go.onclick = function(){ st.phase="work"; $("choices").innerHTML=""; $("bench").classList.remove("hidden"); $("bench").scrollIntoView({behavior:"smooth",block:"start"}); };
+  $("choices").innerHTML="";$("choices").appendChild(go);
+}
+
+function buildShelf(list){
+  var s=$("shelf");s.innerHTML="";
+  list.forEach(function(p){
+    var d=document.createElement("div");d.className="plant";d.id="pl_"+p.id;
+    d.innerHTML =
+      "<h3><span>"+p.e+"</span>"+esc(p.n)+"</h3>"+
+      "<div class=\"kw\">🎮 게임 기능 "+p.fn.map(function(f){return chip(f.sym)}).join("")+"</div>"+
+      "<details><summary>📚 더 알아보기 (학명·자료)</summary>"+
+      "<p>학명: <i>"+esc(p.sci)+"</i> · 쓰는 부위: "+esc(p.part)+"</p>"+
+      "<p><b>전통적 쓰임(자료):</b> "+esc(p.hist)+"</p>"+"<p>※ 🎮 게임 기능은 게임 설정이에요. ✨ 상상 낱말은 실제 약효가 아니에요.</p>"+
+      "<p>출처: <a href=\""+EMA+p.src+"\" target=\"_blank\" rel=\"noopener noreferrer\">EMA 약초 요약 ("+esc(p.src)+")</a></p></details>";
+    var b=document.createElement("button");b.textContent="이 약 고르기";
+    b.onclick=function(){ if(st.over||st.phase!=="work") return; st.pick=p.id; renderBowl(); };
+    d.appendChild(b);
+    s.appendChild(d);
+  });
+}
+function renderBowl(){
+  $("bowl").textContent = st.pick ? PBY[st.pick].e+" "+PBY[st.pick].n : "아직 고르지 않았어요";
+  PLANTS.forEach(function(p){ var el=$("pl_"+p.id); if(el) el.classList.toggle("sel", st.pick===p.id); });
+}
+$("clearBtn").onclick=function(){ if(st.over||st.phase!=="work") return; st.pick=null;renderBowl();$("msg").textContent="";$("msg").className="msg"; };
+
+$("brewBtn").onclick=function(){
+  if(st.over||!st.cur||st.phase!=="work") return;
+  var msg=$("msg");
+  if(!st.pick){msg.textContent="먼저 약을 하나 골라 주세요.";msg.className="msg bad";return}
+  var plant=PBY[st.pick];
+  var hit=st.need.filter(function(id){return plant.fx.indexOf(id)>=0});
+  var el=$("pl_"+plant.id);
+  if(hit.length>0){
+    var used=st.tp-st.left, bonus=used<=40?50:(used<=80?25:0);
+    var pts=Math.max(30,100+bonus-st.tries*20)*hit.length;
+    st.score+=pts; st.tp=st.left; st.tries=0;
+    st.need=st.need.filter(function(id){return hit.indexOf(id)<0});
+    st.log.push(st.cur.who+" · "+hit.map(function(id){return SBY[id].kw}).join("+")+" · "+plant.n+" +"+pts+"점");
+    st.pick=null; renderBowl();
+    if(el){el.classList.add("off");el.querySelector("button").disabled=true}
+    renderPatient();
+    msg.className="msg good";
+    if(st.need.length===0){
+      st.cured++; st.phase="done";
+      msg.textContent="✅ 모두 해결! 환자: “고맙습니다, 약사님!” (+"+pts+"점"+(hit.length>1?" · 한 번에 "+hit.length+"개 해결!":"")+")";
+      updateHud();
+      var nb=document.createElement("button");nb.className="big";nb.textContent="다음 환자 부르기 ▶";
+      nb.onclick=function(){nextPatient();$("talk").scrollIntoView({behavior:"smooth"})};
+      $("choices").innerHTML="";$("choices").appendChild(nb);
+      nb.scrollIntoView({behavior:"smooth",block:"center"});
+    }else{
+      msg.textContent="✅ "+hit.length+"개 해결! (+"+pts+"점) 아직 증상이 "+st.need.length+"개 남았어요. 위에서 남은 🔑 낱말을 확인해요.";
+      updateHud();
+      $("talk").scrollIntoView({behavior:"smooth"});
+    }
+  }else{
+    st.tries++; st.pick=null; renderBowl();
+    if(el){el.classList.add("off");el.querySelector("button").disabled=true}
+    msg.className="msg bad";
+    msg.textContent="🙂 환자: “음, 이 약은 조금 달라요. 다시 골라 주세요!” 남은 🔑 낱말: "+st.need.map(function(id){return SBY[id].kw}).join(", ")+" (감점 없이 다시 도전!)";
+  }
+};
+
+function endGame(){
+  st.over=true;clearInterval(st.timer);
+  $("game").classList.add("hidden");$("end").classList.remove("hidden");
+  var rank = st.score>=800?"전설의 약사 🏆":st.score>=450?"솜씨 좋은 약사 🥈":st.score>=150?"견습 약사 🥉":"새내기 약사 🌱";
+  $("endText").textContent = "총점 "+st.score+"점 · 도운 환자 "+st.cured+"명 · "+rank;
+  var l=$("endList");l.innerHTML="";
+  if(st.log.length===0){var li=document.createElement("li");li.textContent="이번에는 기록이 없어요. 다시 도전해 보세요!";l.appendChild(li)}
+  st.log.forEach(function(t){var li=document.createElement("li");li.textContent=t;l.appendChild(li)});
+  window.scrollTo(0,0);
+}
+
+$("startBtn").onclick=startGame;
+$("againBtn").onclick=startGame;
+})();
+</script>
+<script src="../../idle.js?v=4"></script>
+</body>
+</html>
