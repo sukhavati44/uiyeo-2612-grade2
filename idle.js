@@ -18,6 +18,15 @@
     document.querySelectorAll('body *').forEach(e => { if (getComputedStyle(e).position === 'sticky') e.style.top = '52px'; });
   }
   if (!matchMedia('(display-mode: standalone)').matches && !navigator.standalone && !new URLSearchParams(location.search).has('kiosk')) return;
+  // 전시 중 화면이 꺼지지 않게 한다. 화면을 껐다 켜거나 절전으로 풀리면 다시 건다.
+  let lock;
+  const awake = async () => {
+    if (document.hidden || (lock && !lock.released)) return;
+    try { lock = await navigator.wakeLock.request('screen'); } catch {}   // 지원하지 않거나 절전 중이면 태블릿 설정대로 꺼진다
+  };
+  awake();
+  document.addEventListener('visibilitychange', awake);
+  document.addEventListener('click', awake);
   const main = [home, home + 'index.html'].includes(location.pathname);
   if (main) document.querySelectorAll('a[href*="from=festival"]').forEach(a => { a.href += '&kiosk'; });
   // 시작 화면을 누른 뒤, 화면이 켜져 있을 때만 튼다. 브라우저가 자동재생을 막으면 다음에 화면을 누를 때 튼다.
